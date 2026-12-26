@@ -220,11 +220,11 @@ const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 /* ---- saved state ---- */
 /* build.sh writes these two. */
-const VERSION='1.13.0',BUILT='2026-12-26';
-const DEF={setup:false,cwOn:true,sgOn:true,streamOnly:true,forMe:true,noAnime:true,newOn:true,holOn:true,qcOn:true,size:{app:1,cw:1,inp:1},every:6,sgLine:true,off:{},inOn:true,cwPoster:false,appLab:'hide',plexFirst:false,rows:[],h24:false,direct:false,order:[],hide:[],name:{},icon:{},no:[],gone:[],token:'',users:[],seerr:'',cache:{cw:{},sg:[]}};
+const VERSION='1.15.1',BUILT='2026-12-26';
+const DEF={setup:false,cwOn:true,sgOn:true,streamOnly:true,forMe:true,noAnime:true,newOn:true,holOn:true,qcOn:true,size:{app:1,cw:1,inp:1},every:6,sgLine:true,off:{},inOn:true,cwPoster:false,appLab:'hide',plexFirst:false,rows:[],h24:false,cwPlay:false,order:[],hide:[],name:{},icon:{},no:[],gone:[],token:'',users:[],seerr:'',cache:{cw:{},sg:[]}};
 let S={...DEF};try{S={...DEF,...JSON.parse(N.load())}}catch{}
 /* A copy of the settings goes in the app's folder, where it can be backed up over ADB. It leaves out the Plex sign-ins. */
-const KEEP=['cwOn','sgOn','streamOnly','forMe','noAnime','newOn','holOn','qcOn','size','every','sgLine','off','inOn','cwPoster','appLab','plexFirst','rows','h24','direct','order','hide','name','icon','no','gone','seerr'];
+const KEEP=['cwOn','sgOn','streamOnly','forMe','noAnime','newOn','holOn','qcOn','size','every','sgLine','off','inOn','cwPoster','appLab','plexFirst','rows','h24','cwPlay','order','hide','name','icon','no','gone','seerr'];
 let backT=0;
 const backup=()=>{if(!S.setup)return;const prefs={};for(const k of KEEP)prefs[k]=S[k];N.backup(JSON.stringify({id:'b'+Date.now(),prefs,profiles:S.users.filter(u=>u.on).map(u=>u.name)}))};
 const save=()=>{N.save(JSON.stringify(S));clearTimeout(backT);backT=setTimeout(backup,3000)};
@@ -363,7 +363,7 @@ async function seerrRow(){
 
 /* ---- new and seasonal titles already on Plex ---- */
 const slidePic=(s,p,w,h)=>p?`${s.url}/photo/:/transcode?width=${w}&height=${h}&minSize=1&upscale=1&url=${encodeURIComponent(p)}&X-Plex-Token=${encodeURIComponent(s.token)}`:'';
-const plexSlide=(s,u,m,why)=>({id:`p:${s.id}:${m.ratingKey}`,plex:true,key:m.ratingKey,sid:s.id,u:u.id,at:0,tv:m.type==='show',t:m.title,why,s:`${m.type==='show'?'Series':'Film'} • ${m.year||''}`,d:m.summary||'',big:slidePic(s,m.art||m.thumb,1280,720)});
+const plexSlide=(s,u,m,why)=>({id:`p:${s.id}:${m.ratingKey}`,plex:true,key:m.ratingKey,sid:s.id,u:u.id,at:0,tv:m.type==='show',t:m.title,why,s:[m.type==='show'?'Series':'Film',m.year||'',m.type==='show'&&m.childCount?`${m.childCount} season${m.childCount>1?'s':''}`:''].filter(Boolean).join(' • '),d:m.summary||'',big:slidePic(s,m.art||m.thumb,1280,720)});
 const tmdb=m=>((m.Guid||[]).map(q=>q.id).find(q=>q.startsWith('tmdb://'))||'').slice(7);
 const isAnime=m=>(m.Genre||[]).some(q=>/anime/i.test(q.tag));
 /* Facts about a title from Seerr, kept for a day. */
@@ -382,23 +382,29 @@ async function onPlex(x,u,sv){
   const o=((await http('GET',`${s.url}/library/all?type=${m.type==='show'?2:1}&includeGuids=1&guid=${encodeURIComponent(m.guid)}`,PH(s.token))).json()?.MediaContainer?.Metadata||[]).find(q=>!off(u.id,`${s.id}:${q.librarySectionID}`));
   if(o)return{s,m:o}}
  return null}
+/* Movies and whole shows added lately. A show counts from the day it joined the library, so a new episode doesn't bring back one you already had. */
 async function plexNew(){
  const u=S.users.find(u=>u.mine);if(!u||!u.token)return[];const all=[],sv=await findServers(u);
  await Promise.all(sv.map(async s=>{
   const d=(await http('GET',s.url+'/library/sections',PH(s.token))).json()?.MediaContainer?.Directory||[];
   await Promise.all(d.filter(x=>(x.type==='movie'||x.type==='show')&&!off(u.id,`${s.id}:${x.key}`)).map(async x=>{
-   const r=await http('GET',`${s.url}/library/sections/${x.key}/all?type=${x.type==='show'?2:1}&sort=addedAt:desc&includeGuids=1&X-Plex-Container-Start=0&X-Plex-Container-Size=40`,PH(s.token),'',12000);
+   const r=await http('GET',`${s.url}/library/sections/${x.key}/all?type=${x.type==='show'?2:1}&sort=addedAt:desc&includeGuids=1&X-Plex-Container-Start=0&X-Plex-Container-Size=60`,PH(s.token),'',12000);
    for(const m of r.json()?.MediaContainer?.Metadata||[])if(!m.viewCount&&!m.viewOffset&&!m.viewedLeafCount&&(m.art||m.thumb)&&!(S.noAnime&&isAnime(m)))all.push({s,m})}))}));
  const hot=S.seerr?await trending():[],rank=m=>hot.findIndex(x=>String(x.id)===tmdb(m)&&(x.mediaType==='tv')===(m.type==='show'));
  // Anything big this week that you own counts, even if it was added a while ago.
  const owned=(await Promise.all(hot.filter(x=>x.mediaInfo&&x.mediaInfo.status>=4).slice(0,24).map(x=>onPlex(x,u,sv).catch(()=>null)))).filter(Boolean),
   big=owned.filter(({m})=>!m.viewCount&&!m.viewOffset&&!m.viewedLeafCount&&(m.art||m.thumb));
  const age=q=>(Date.now()/1e3-q.m.addedAt)/86400,seen=new Set(),uniq=l=>l.filter(q=>{const k=tmdb(q.m)||q.m.guid||q.m.title;return!seen.has(k)&&seen.add(k)});
- const first=uniq(big),l=uniq(all.sort((a,b)=>b.m.addedAt-a.m.addedAt)),fresh=l.filter(q=>age(q)<45),pool=[...first,...(fresh.length>=5?fresh:l.filter(q=>age(q)<180)).slice(0,60)];
- for(let i=0;i<pool.length;i+=8)await Promise.all(pool.slice(i,i+8).map(async q=>{const f=await facts(q.m.type==='show',tmdb(q.m));q.rank=rank(q.m);q.fr=f&&f.fr?tmdb(q.m):0;q.skip=f&&f.anime&&S.noAnime;q.v=(f?buzz(f,q.rank):(q.m.audienceRating||0))-Math.min(age(q),60)*.03}));
- const out=pool.filter(q=>!q.skip).sort((a,b)=>b.v-a.v).slice(0,7);
- N.log(`plex new: ${all.length} unwatched, trending and owned ${owned.map(q=>q.m.title+(big.includes(q)?'':' (started)')).join(', ')||'none'}. top: ${out.map(q=>`${q.m.title} ${q.v.toFixed(1)} #${q.rank}`).join(' / ')}`);
- return out.map(q=>({...plexSlide(q.s,u,q.m,q.rank>=0&&q.rank<40?'Big right now, on your Plex':'New on Plex'),fr:q.fr}))}
+ const l=all.sort((a,b)=>b.m.addedAt-a.m.addedAt),show=q=>q.m.type==='show',out=[];
+ // Of each kind, what was added in the last month, or a bit longer ago when that is little.
+ const fresh=[false,true].flatMap(tv=>{const k=l.filter(q=>show(q)===tv),n=k.filter(q=>age(q)<31);return uniq(n.length>=6?n:k.filter(q=>age(q)<92)).slice(0,40)}),pool=[...fresh,...uniq(big).map(q=>({...q,old:true}))];
+ for(let i=0;i<pool.length;i+=8)await Promise.all(pool.slice(i,i+8).map(async q=>{const f=await facts(show(q),tmdb(q.m));q.rank=rank(q.m);q.fr=f&&f.fr?tmdb(q.m):0;q.skip=f&&f.anime&&S.noAnime;q.v=(f?buzz(f,q.rank):(q.m.audienceRating||0))-(q.old?0:Math.min(age(q),92)*.12)}));
+ // Popular titles would win every time, so they take turns with whatever was added last.
+ const ok=pool.filter(q=>!q.skip&&!S.no.includes(`p:${q.s.id}:${q.m.ratingKey}`)),hit=[...ok].sort((a,b)=>b.v-a.v),late=[...ok].sort((a,b)=>b.m.addedAt-a.m.addedAt);
+ const pick=(f,n)=>{const a=hit.filter(f),b=late.filter(f),o=[];while(o.length<n&&(a.length||b.length)){const q=(o.length%2?b:a).shift()||(a.shift()||b.shift());if(q&&!o.includes(q))o.push(q)}out.push(...o)};
+ pick(q=>!q.old&&!show(q),7);pick(q=>!q.old&&show(q),6);out.push(...hit.filter(q=>q.old).slice(0,2));
+ N.log(`plex new: ${all.length} unwatched, trending and owned ${owned.map(q=>q.m.title+(big.includes(q)?'':' (started)')).join(', ')||'none'}. top: ${out.map(q=>`${q.m.title} ${q.v.toFixed(1)} #${q.rank} ${Math.round(age(q))}d`).join(' / ')}`);
+ return out.map(q=>({...plexSlide(q.s,u,q.m,q.old?'Big right now, on your Plex':show(q)?'New show on your Plex':'New movie on your Plex'),old:!!q.old,fr:q.fr}))}
 /* The three biggest releases of the last month open the carousel: films, new shows and new seasons, whoever they're for.
    A film counts from the day it reached cinemas or the day it could be watched at home. */
 async function release(x){
@@ -496,9 +502,9 @@ function mix([a,b,c,q,p,m]){
  if(!a&&!b&&!c&&!q&&!p&&!m)return null;
  // Deal them out in turns, so no kind bunches up. The first list to have a title keeps it.
  const out=[],ids=new Set(),take=(l,n)=>(l||[]).filter(x=>{const k=(x.tv?'t':'m')+x.t.toLowerCase();return!ids.has(x.id)&&!ids.has(k)&&ids.add(x.id)&&ids.add(k)}).slice(0,n);
- // The month's three biggest releases come first, then the biggest title on your Plex.
- out.push(...take(m,3));const top=take(b,1);out.push(...top);const hol=take(c,3),pq=take(p,2),neu=take(b,4),sq=take(q,4),se=take(a,6);
- for(let i=0;i<6;i++){if(se[i])out.push(se[i]);if(sq[i])out.push(sq[i]);if(neu[i])out.push(neu[i]);const x=i%2?pq[(i-1)/2]:null;if(hol[i])out.push(hol[i]);if(x)out.push(x)}
+ // The month's three biggest releases come first. After them, every turn starts with a movie and a show that are new on your Plex.
+ out.push(...take(m,3));const of=f=>(b||[]).filter(f),mv=take(of(x=>!x.old&&!x.tv),6),tv=take(of(x=>!x.old&&x.tv),5),big=take(of(x=>x.old),1),hol=take(c,3),pq=take(p,2),sq=take(q,3),se=take(a,6);
+ for(let i=0;i<6;i++)for(const x of[mv[i],tv[i],i?null:big[0],se[i],sq[i],hol[i],i%2?pq[(i-1)/2]:null])if(x)out.push(x);
  return out}
 
 /* ---- refresh ---- */
@@ -707,7 +713,9 @@ function hero(){
  const B=$('#bd'),e=document.createElement('div');
  const put=()=>{if(shown!==k)return;if(swift)return B.replaceChildren(e);B.append(e);const old=()=>{while(e.previousSibling)e.previousSibling.remove()};e.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'}).onfinish=old};
  if(!x||!x.big)return put();
- const i=new Image();i.src=x.big;e.append(i);art=i.decode().then(put,()=>{i.remove();put()})}
+
+ // Without an alt, Android gives accessibility apps the address of the picture, and the Plex token is in it.
+ const i=new Image();i.alt='';i.src=x.big;e.append(i);art=i.decode().then(put,()=>{i.remove();put()})}
 const turn=d=>{const l=sgs().length;if(l<2)return;si=(si+d+l)%l;
  const b=$('#slide'),me=++spin,off=v=>({opacity:0,transform:`translateX(${v}em)`}),on={opacity:1,transform:'none'};
  b.animate([on,off(-4*d)],{duration:160,easing:'ease-in',fill:'forwards'}).onfinish=()=>{if(me!==spin)return;hero();b.getAnimations().forEach(q=>q.cancel());b.animate([off(4*d),on],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'})}};
@@ -716,7 +724,7 @@ let idle=0,visible=true;
 let was1=0;const line1=(v,ms)=>{const e=$('#dots u');if(e){if(ms&&v<was1){line1(0,0);e.offsetWidth}was1=v;e.style.transition=ms?`transform ${ms}ms linear`:'none';e.style.transform=`scaleX(${Math.min(1,v/S.every)})`}},line0=()=>line1(idle,0);
 /* The next picture loads ahead of time, so title and artwork change together. */
 let next=null;
-function preload(){const l=sgs(),x=l.length>1&&l[(si+1)%l.length];if(!x||!x.big||(next&&next.id===x.id))return;const i=new Image();next={id:x.id,i,ok:false};const n=next;i.src=x.big;i.decode().catch(()=>{}).then(()=>{n.ok=true})}
+function preload(){const l=sgs(),x=l.length>1&&l[(si+1)%l.length];if(!x||!x.big||(next&&next.id===x.id))return;const i=new Image();i.alt='';next={id:x.id,i,ok:false};const n=next;i.src=x.big;i.decode().catch(()=>{}).then(()=>{n.ok=true})}
 setInterval(()=>{if(!visible||stack.length||moving||lastId.startsWith('c:')||$('#home').classList.contains('dn'))return;
  idle+=.5;line1(idle+.5,500);preload();if(idle>=S.every&&(!next||next.ok||idle>=S.every+4)){idle=0;turn(1)}},500);
 
@@ -793,11 +801,11 @@ function carryRow(k){
 const PAGES={
  main:['Launcher settings',()=>head('Home screen')+link('sg','Suggestions',S.sgOn?'On':'Off','sg')+link('apps','Apps',hidden().length?`${hidden().length} hidden`:'','apps')+link('cw','Continue watching',S.cwOn?names(onUsers())||'No profiles on':'Off','cw')+link('inp','Inputs',S.inOn?'On':'Off','inp')+link('rows','Row order',(k=>k?`${rowName(k)[0]} first`:'')(rowsOn()[0]),'order')+
   head('General')+tog('t:h24','24-hour clock','',S.h24,icon('clock'))+row('home','Home button',N.homeOn()?'Opens this launcher':'Still opens Google TV',CHEV,icon('home'))+link('acc','Accounts','Plex and Seerr','acc')+link('about','About Homy TV','Version '+VERSION,'about')],
- cw:['Continue watching',()=>tog('t:cwOn','Show on home screen','',S.cwOn)+(S.cwOn?link('users','Profiles',names(onUsers())||'None on')+link('libs','Libraries','Choose what fills the rows')+pick('t:cwPoster','Card style','',S.cwPoster?'Posters':'Title cards')+size('cw')+pick('t:direct','Opening a show',S.direct?'Asks Plex for that show':'Opens Plex like its icon does',S.direct?'Show':'Plex'):'')],
+ cw:['Continue watching',()=>tog('t:cwOn','Show on home screen','',S.cwOn)+(S.cwOn?link('users','Profiles',names(onUsers())||'None on')+link('libs','Libraries','Choose what fills the rows')+pick('t:cwPoster','Card style','',S.cwPoster?'Posters':'Title cards')+size('cw')+pick('t:cwPlay','OK on a title',S.cwPlay?'Starts where you left off':'Plex shows its page, ready to resume',S.cwPlay?'Play':'Open page'):'')],
  rows:['Row order',()=>note('Press OK on a row, then move it up or down.')+rowsOn().map(k=>{const[t,n,i]=rowName(k);return row('ro:'+k,t,n,GRIP,i)}).join('')],
  users:['Profiles',()=>note('Each profile you turn on gets its own row.')+S.users.map(u=>tog('u:'+u.id,u.name,u.bad?'Needs to sign in again':u.lock&&!u.token?'Asks for a PIN':'',u.on,`<i class="face">${face(u)}</i>`)).join('')],
  libs:['Libraries',()=>!LIB?note('Loading your libraries…')+row('back','Back'):!LIB.length?note('Turn on a profile first.')+row('back','Back'):LIB.map(([u,l])=>(LIB.length>1?head(u.name):'')+(l.map(x=>tog(`lib:${u.id}|${x.id}`,x.name,new Set(l.map(y=>y.from)).size>1?x.from:'',!off(u.id,x.id))).join('')||note('Plex didn’t answer. Go back and try again.')+row('back','Back'))).join('')],
- sg:['Suggestions',()=>tog('t:sgOn','Show on home screen','',S.sgOn)+(S.sgOn?pick('every','Change every','',`${S.every} seconds`)+tog('t:sgLine','Timer line','Fills up until the next suggestion',S.sgLine)+head('From your Plex')+tog('t:newOn','New on Plex','Unwatched titles added lately',S.newOn)+tog('t:holOn','Holiday picks','Near the big holidays',S.holOn)+head('From Seerr')+tog('t:forMe','Based on what you watch','Mixed with what’s popular',S.forMe)+tog('t:streamOnly','Streaming only','Leaves out titles only in cinemas',S.streamOnly)+head('Plex and Seerr')+tog('t:qcOn','Québec shows and films','Crave, TOU.TV, illico+ and your Plex',S.qcOn)+tog('t:noAnime','Leave out anime','',S.noAnime):'')],
+ sg:['Suggestions',()=>tog('t:sgOn','Show on home screen','',S.sgOn)+(S.sgOn?pick('every','Change every','',`${S.every} seconds`)+tog('t:sgLine','Timer line','Fills up until the next suggestion',S.sgLine)+head('From your Plex')+tog('t:newOn','New on Plex','Movies and shows added lately',S.newOn)+tog('t:holOn','Holiday picks','Near the big holidays',S.holOn)+head('From Seerr')+tog('t:forMe','Based on what you watch','Mixed with what’s popular',S.forMe)+tog('t:streamOnly','Streaming only','Leaves out titles only in cinemas',S.streamOnly)+head('Plex and Seerr')+tog('t:qcOn','Québec shows and films','Crave, TOU.TV, illico+ and your Plex',S.qcOn)+tog('t:noAnime','Leave out anime','',S.noAnime):'')],
  apps:['Apps',()=>size('app')+pick('lab','App labels','',LABS[labs()])+link('hid','Hidden items',hidden().length?`${hidden().length} hidden`:'None')+note('To move or hide an app, hold OK on it on the home screen.')],
  inp:['Inputs',()=>tog('t:inOn','Show on home screen','',S.inOn)+(S.inOn?size('inp')+note('To rename or hide an input, hold OK on it on the home screen.'):'')],
  hid:['Hidden items',()=>{const h=hidden();return h.length?note('Choose one to put it back on the home screen.')+h.map(x=>row('unhide:'+x.id,x.label,'','<em>Show</em>')).join(''):note('Nothing is hidden.')+row('back','Back')}],
@@ -824,9 +832,14 @@ function menu(){
  if(h)box(h.label,line('nm','Name','Shown on the card',S.name[id]||h.label)+line('hide','Hide from home'));
  else if(a)box(a.label,line('open','Open')+line('mv','Move')+line('ico','Change icon')+line('hide','Hide from home')+line('info','App info'));
  else if(x)box(x.t,id[0]==='p'?line('mplex','Watch in Plex')+line('mno','Not interested'):id[0]==='c'?line('mplex','Open in Plex')+line('mrow','Move this row')+line('gone','Remove from continue watching'):line('mdet','Details and request')+line('mno','Not interested'))}
-function openPlex(x){
+/* Plex's own links, which change with its versions. Since 2026.19 Plex ignores plex://server://, and only its home page showed.
+   page opens the title's page, also after Plex has asked who is watching. A show or season needs tv/ in it. An episode or a film doesn't. */
+const plexPage=(sid,key,show)=>`plex://libraries/${encodeURIComponent(sid)}/unmatched/${show?'tv/':''}${encodeURIComponent('/library/metadata/'+key)}`;
+// The position is `offset`, in seconds: Plex ignores viewOffset here, and starts from the beginning without one.
+const plexPlay=(sid,key,min)=>`plex://watch/video?uri=${encodeURIComponent(`server://${sid}/com.plexapp.plugins.library/library/metadata/${key}`)}${min>0?'&offset='+Math.floor(min*60):''}`;
+function openPlex(x,play){
  const u=S.users.find(u=>u.id===x.u);N.toast(`${x.t}: choose ${u?u.name:'your profile'} in Plex`);
- N.plex(S.direct?`plex://server://${x.sid}/com.plexapp.plugins.library/library/metadata/${x.key}${x.plex&&x.tv?'':`?viewOffset=${Math.round(x.at*6e4)}&autoPlay=1`}`:'')}
+ N.plex(play?plexPlay(x.sid,x.key,x.at):plexPage(x.sid,x.key,x.plex&&x.tv))}
 
 /* ---- app icons ---- */
 function iconMenu(f=0){
@@ -903,7 +916,7 @@ async function act(el,dir=0){
  else if(a==='app')N.launch(id);
  else if(a==='open')N.launch(mid);
  else if(a==='info')N.info(mid);
- else if(a==='plex')openPlex(find(id));
+ else if(a==='plex')openPlex(find(id),S.cwPlay);
  else if(a==='back')back();
  else if(a==='nm'){const n=await ask('Name for this input',S.name[mid]||'');if(n!==null){if(n)S.name[mid]=n;else delete S.name[mid];save();drop();draw(mid)}}
  else if(a==='t'){S[v]=!S[v];save();clock();sizes();draw();if(v==='sgLine')hero();settings('t:'+v);if(/streamOnly|forMe|noAnime|newOn|holOn|qcOn/.test(v)){S.cache.sgAt=0;toast('Updating suggestions…');for(let i=0;busy&&i<60;i++)await new Promise(r=>setTimeout(r,500));refresh(true)}else if(v==='sgOn'||v==='cwOn')refresh(true)}
@@ -984,7 +997,7 @@ document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.
 document.addEventListener('load',e=>{if(e.target._try)e.target.style.visibility=''},true);
 const clock=()=>$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',hour12:!S.h24}).replace(/\s*[ap]\.?\s?m\.?/i,'');
 for(const k in S.cache.facts||{})if(Date.now()-S.cache.facts[k].at>864e5)delete S.cache.facts[k];
-if(S.cache.v!==15){S.cache.v=15;delete S.cache.fame;delete S.cache.facts;S.cache.sgAt=0}sizes();clock();setInterval(clock,5000);setInterval(()=>visible&&!stack.length&&refresh(true),6e5);
+if(S.cache.v!==17){S.cache.v=17;delete S.cache.fame;delete S.cache.facts;S.cache.sgAt=0}sizes();clock();setInterval(clock,5000);setInterval(()=>visible&&!stack.length&&refresh(true),6e5);
 loadLogos();loadInputs();draw();loadApps().then(()=>{if(!S.setup)return;/* Continue watching can be drawn before the apps are known. Start at the top anyway, unless someone is already moving around. */if(!stack.length&&cur&&(pressedAt<0||cur.closest('#ic')))home();refresh(true)});if(!S.setup)setup(1);
 requestAnimationFrame(()=>requestAnimationFrame(()=>{if(window.Extra&&Extra.up){Extra.up();uncover()}}));
 </script></body></html>

@@ -28,7 +28,7 @@ const TITLES=[
 const APPS=[['plex','Plex'],['netflix','Netflix'],['youtube','YouTube'],['disney-plus','Disney+'],['spotify','Spotify'],['moonlight','Moonlight'],['twitch','Twitch'],['kodi','Kodi']];
 const EP=['S2:E4 • The Crossing','S1:E3 • Low Tide','Film • 2024','S3:E1 • After Hours','S1:E6 • First Snow','Film • 2023'],AT=[22,31,64,8,40,95],LEN=[48,52,118,44,51,109],ORDER=[4,1,2,3,0,5];
 const state=()=>({setup:true,token:'T',seerr:'http://seerr',icon:Object.fromEntries(APPS.map(a=>['a-'+a[0],{b:a[0]}])),order:APPS.map(a=>'a-'+a[0]),users:[{id:'u1',name:'Alex',mine:true,on:true,token:'T'}],name:{h2:'Game console'},
- cache:{v:15,sgAt:Date.now(),apps:APPS.map(a=>({id:'a-'+a[0],label:a[1],color:'#222',icon:''})),
+ cache:{v:17,sgAt:Date.now(),apps:APPS.map(a=>({id:'a-'+a[0],label:a[1],color:'#222',icon:''})),
   cw:{u1:ORDER.map((n,i)=>({id:'c:u1:s:'+i,lib:'s:1',guid:'g'+i,key:''+i,sid:'s',u:'u1',t:TITLES[n][0],s:EP[i],d:'',at:AT[i],len:LEN[i],pic:scene(n,480,270),poster:scene(n,400,600,TITLES[n][0]),big:scene(n,1280,720),when:99-i}))},
   sg:[[0,'Big release this month','Series • 2026','A mapmaker returns to the mountain village she left as a child, and finds that every road on her old map now leads somewhere else.'],[6,'Popular now','Film • 2026','Two sisters inherit a farm at the end of a valley.'],[7,'Popular now','Series • 2025','Life on forty floors.']].map(([n,label,s,d],i)=>({id:'s:tv:'+i,mid:i+1,tv:s.startsWith('Series'),label,why:'',t:TITLES[n][0],s,d,big:scene(n,1280,720)}))}});
 (async()=>{fs.mkdirSync(OUT,{recursive:true});const b=await chromium.launch(),x=await b.newContext({viewport:{width:1280,height:720},deviceScaleFactor:1.5});

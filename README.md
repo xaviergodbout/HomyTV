@@ -11,8 +11,8 @@
 ## Your home screen
 
 - Put your apps in your own order. Hold **OK** on an app to move it, hide it, or change its icon, even to a picture from your phone.
-- Continue watching from Plex, with a row for each profile you turn on.
-- Get suggestions from your Plex server and Seerr, based on what you watch and what's popular.
+- Continue watching from Plex, with a row for each profile you turn on. Choose whether OK opens the title in Plex or plays it where you left off.
+- Get suggestions: the biggest releases of the month, movies and shows that are new on your Plex, and picks from Seerr based on what you watch.
 - Open your inputs, with your own names for them.
 - Choose the order of the rows, the size of the cards, posters or title cards, and when app labels show.
 
@@ -37,7 +37,7 @@ You need a TV or box with Android TV or Google TV (Android 7 or later). Homy TV 
 
 1. Install **Downloader** from the Play Store on the TV.
 2. In the TV's settings, allow Downloader to install unknown apps.
-3. In Downloader, enter the address of `HomyTV-1.13.0.apk` from the [latest release](../../releases/latest), then choose **Install**.
+3. In Downloader, enter the address of `HomyTV-1.15.1.apk` from the [latest release](../../releases/latest), then choose **Install**.
 
 You can also send the APK from a phone or computer with **Send Files to TV**, then open it with a file manager on the TV.
 
@@ -47,7 +47,7 @@ Turn on ADB debugging on the TV, then run these commands from the folder with th
 
 ```sh
 adb connect <TV address>
-adb install -r HomyTV-1.13.0.apk
+adb install -r HomyTV-1.15.1.apk
 ```
 
 Open Homy TV and follow the setup. The last step opens the TV's accessibility settings. Turn on **Homy TV button** there, so that the remote's **Home** button opens Homy TV.
@@ -81,10 +81,10 @@ adb shell cmd role add-role-holder --user 0 android.app.role.HOME com.google.and
 You need JDK 11 or later, Bash, and curl. On Windows, use Git Bash.
 
 ```sh
-bash build.sh 44 1.13.1
+bash build.sh 47 1.15.2
 ```
 
-The two values are the version code, which must go up with every release, and the version name. The script downloads [Apktool](https://apktool.org) and [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer), then writes `HomyTV-1.13.1.apk`. After a change in `source/java`, run `bash source/java/build.sh` first. It also needs `zip`.
+The two values are the version code, which must go up with every release, and the version name. The script downloads [Apktool](https://apktool.org) and [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer), then writes `HomyTV-1.15.2.apk`. After a change in `source/java`, run `bash source/java/build.sh` first. It also needs `zip`.
 
 The first build makes a signing key in `signing/`. Git ignores that folder. Android only installs an update signed with the same key as the installed app.
 

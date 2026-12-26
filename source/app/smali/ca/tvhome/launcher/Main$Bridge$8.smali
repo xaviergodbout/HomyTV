@@ -1,0 +1,79 @@
+.class Lca/tvhome/launcher/Main$Bridge$8;
+.super Ljava/lang/Object;
+.source "Main.java"
+
+# interfaces
+.implements Ljava/lang/Runnable;
+
+
+# annotations
+.annotation system Ldalvik/annotation/EnclosingMethod;
+    value = Lca/tvhome/launcher/Main$Bridge;->homeSettings()V
+.end annotation
+
+.annotation system Ldalvik/annotation/InnerClass;
+    accessFlags = 0x0
+    name = null
+.end annotation
+
+
+# instance fields
+.field final synthetic this$1:Lca/tvhome/launcher/Main$Bridge;
+
+
+# direct methods
+.method constructor <init>(Lca/tvhome/launcher/Main$Bridge;)V
+    .locals 0
+
+    .prologue
+    .line 395
+    iput-object p1, p0, Lca/tvhome/launcher/Main$Bridge$8;->this$1:Lca/tvhome/launcher/Main$Bridge;
+
+    invoke-direct {p0}, Ljava/lang/Object;-><init>()V
+
+    return-void
+.end method
+
+
+# virtual methods
+.method public run()V
+    .locals 3
+
+    .prologue
+    .line 396
+    iget-object v0, p0, Lca/tvhome/launcher/Main$Bridge$8;->this$1:Lca/tvhome/launcher/Main$Bridge;
+
+    iget-object v0, v0, Lca/tvhome/launcher/Main$Bridge;->this$0:Lca/tvhome/launcher/Main;
+
+    new-instance v1, Landroid/content/Intent;
+
+    const-string v2, "android.settings.ACCESSIBILITY_SETTINGS"
+
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const/4 v2, 0x0
+
+    invoke-static {v0, v1, v2}, Lca/tvhome/launcher/Main;->access$1200(Lca/tvhome/launcher/Main;Landroid/content/Intent;Ljava/lang/String;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lca/tvhome/launcher/Main$Bridge$8;->this$1:Lca/tvhome/launcher/Main$Bridge;
+
+    iget-object v0, v0, Lca/tvhome/launcher/Main$Bridge;->this$0:Lca/tvhome/launcher/Main;
+
+    new-instance v1, Landroid/content/Intent;
+
+    const-string v2, "android.settings.SETTINGS"
+
+    invoke-direct {v1, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const-string v2, "TV settings can\'t be opened"
+
+    invoke-static {v0, v1, v2}, Lca/tvhome/launcher/Main;->access$1200(Lca/tvhome/launcher/Main;Landroid/content/Intent;Ljava/lang/String;)Z
+
+    .line 397
+    :cond_0
+    return-void
+.end method

@@ -1,0 +1,12 @@
+// Quebec titles are described in French, everything else stays in English.
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(),p=await b.newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+await p.addInitScript(()=>{const js=(i,o,s=200)=>setTimeout(()=>reply(i,s,JSON.stringify(o),'c=1'),5);window.logs=[];
+ const T={11:['tv','STAT','fr','CA','STAT en anglais',{'fr-CA':'Description québécoise.',fr:'Description de France.'}],12:['movie','Le film','fr','CA','The Movie',{fr:'Seulement en français.'}],13:['tv','Sans texte','fr','CA','No Text',{}],14:['movie','Film de Paris','fr','FR','Paris Film',{fr:'De Paris.'}],15:['tv','English Show','en','US','English Show',{fr:'Pas voulu.'}]};
+ const item=id=>{const[ty,,l,,t]=T[id];return{id:+id,mediaType:ty,[ty==='tv'?'name':'title']:t,popularity:50,genreIds:[],originalLanguage:l,backdropPath:'/x',overview:'English text '+id}};
+ window.Native={load:()=>JSON.stringify({setup:true,token:'T',seerr:'http://seerr',forMe:false,newOn:false,holOn:false,qcOn:true,streamOnly:false,users:[],cache:{cw:{},sg:[]}}),save(){},backup(){},restore:()=>'',device:()=>'d',homeOn:()=>true,inputs:()=>'[]',log(x){logs.push(x)},toast(){},apps:i=>js(i,[{id:'a',label:'A',color:'#245',icon:''}]),logo:i=>js(i,{},0),
+ http:(i,m,u)=>{if(u.includes('/auth/plex'))return js(i,{});if(u.includes('/watchproviders/'))return js(i,[{id:1,name:'Crave'}]);if(u.includes('trending'))return js(i,{results:u.endsWith('=1')?[12,14,15].map(item):[]});if(u.includes('/discover/tv?language=fr'))return js(i,{results:[11,13].map(item)});if(u.includes('/discover/'))return js(i,{results:[]});
+  const q=u.match(/\/(tv|movie)\/(\d+)(?:\?language=([\w-]+))?$/),x=q&&T[q[2]];if(!x)return js(i,{},404);const o=x[1];js(i,{originalLanguage:x[2],originCountry:[x[3]],productionCountries:[{iso_3166_1:x[3]}],originalName:o,originalTitle:o,overview:x[5][q[3]]||'English text '+q[2],popularity:5})}}});
+await p.goto('file://'+__dirname+'/app/assets/home.html');await p.waitForTimeout(3000);const r=await p.evaluate(()=>Object.fromEntries(S.cache.sg.map(x=>[x.mid,x.t+' | '+x.d])));
+const w={11:'STAT | Description québécoise.',12:'Le film | Seulement en français.',13:'Sans texte | English text 13',14:'Paris Film | English text 14',15:'English Show | English text 15'};let bad=0;for(const k in w){const ok=r[k]===w[k];if(!ok)bad++;console.log(ok?'ok ':'BAD',r[k],ok?'':'wanted '+w[k])}
+console.log(bad,'bad; errors',errs,await p.evaluate(()=>logs.filter(l=>/french/.test(l))));await b.close()})()

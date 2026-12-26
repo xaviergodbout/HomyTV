@@ -1,0 +1,19 @@
+// Coming back with Home changes nothing at the top, and "See on Seerr" opens SeerrTV when it is installed.
+const OUT=require('fs').mkdtempSync(require('os').tmpdir()+'/homytv-')+'/';
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(),x=await b.newContext({viewport:{width:1280,height:720}});let bad=0;const R=(n,ok,q='')=>{if(!ok)bad++;console.log(ok?'ok ':'BAD',n,q)},errs=[];
+const open=async(seerr,links)=>{const p=await x.newPage();p.on('pageerror',e=>errs.push(String(e)));await p.addInitScript(([seerr,links])=>{const js=(i,o)=>setTimeout(()=>reply(i,200,JSON.stringify(o),''),5);window.calls=[];window.Extra={iconDir:()=>'',iconPageEnd(){},open:(a,u)=>{calls.push('open '+a+' '+u);return links}};
+ const sg=[1,2,3,4].map(n=>({id:`s:${n%2?'tv':'movie'}:${n}0`,mid:n*10,tv:!!(n%2),t:'Suggestion '+n,s:'Series',d:'Text',big:''}));
+ window.Native={load:()=>JSON.stringify({setup:true,token:'T',users:[{id:'u1',name:'Me',mine:true,on:true,token:'T'}],cache:{v:15,cw:{u1:[...Array(8)].map((_,n)=>({id:'c:u1:s:'+n,lib:'s:1',guid:'g'+n,sid:'s',u:'u1',t:'Show '+n,s:'S1 E1',d:'',at:0,len:20,pic:'',big:''}))},sgAt:Date.now(),sg}}),save(){},backup(){},restore:()=>'',device:()=>'d',homeOn:()=>true,inputs:()=>{calls.push('inputs');return'[]'},log(){},toast(){},launch:i=>calls.push('launch '+i),apps:i=>js(i,[...[...Array(6)].map((_,n)=>({id:'a'+n,label:'App '+n,color:'#245',icon:''})),...(seerr?[{id:'app.seerrtv',label:'SeerrTV',color:'#245',icon:''}]:[])]),logo(){},http(){calls.push('http')}}},[seerr,links]);
+ await p.goto('file://'+__dirname+'/app/assets/home.html');await p.waitForTimeout(500);return p};
+let p=await open(true,true);const h=()=>p.evaluate(()=>$('#hero h1').textContent),k=async(...l)=>{for(const q of l){await p.evaluate(q=>press(q),q);await p.waitForTimeout(80)}};
+await p.evaluate(()=>{si=2;hero()});R('on the third suggestion',await h()==='Suggestion 3');await k('ArrowDown','ArrowRight','ArrowRight');
+const r=await p.evaluate(async()=>{onHide();await new Promise(r=>setTimeout(r,700));last=0;busy=false;calls.length=0;let n=0;const o=new MutationObserver(l=>n+=l.length);o.observe($('#hero'),{subtree:true,childList:true,characterData:true});o.observe($('#bd'),{subtree:true,childList:true});onHome();onShow();const at=[lastId,$('#home').className,calls.join()];await new Promise(r=>setTimeout(r,1000));return{at,n,quiet:calls.length}});
+R('the top doesn’t change on return',r.n===0&&await h()==='Suggestion 3',JSON.stringify(r));R('back at the first app',r.at[0]==='a0'&&!/dn/.test(r.at[1]));R('nothing is fetched in the first second',r.quiet===0);
+await p.waitForTimeout(900);R('then everything refreshes',await p.evaluate(()=>calls.includes('inputs')&&calls.includes('http')));
+await p.evaluate(()=>{onHome()});R('Home on the home screen goes to the first suggestion',await h()==='Suggestion 1');
+await p.evaluate(()=>{go($('#slide'));press('OK')});await p.waitForTimeout(100);R('See on Seerr is there',await p.evaluate(()=>$('#det').innerText.includes('See on Seerr')));await p.screenshot({path:OUT+'see.png'});await p.evaluate(()=>{calls.length=0;act($('[data-a=see]'))});R('opens the title',await p.evaluate(()=>calls.join())==='open app.seerrtv seerrtv://tv/10');
+await p.evaluate(()=>{drop();si=1;go($('#slide'));press('OK');calls.length=0;act($('[data-a=see]'))});R('a film too',await p.evaluate(()=>calls.join())==='open app.seerrtv seerrtv://movie/20');await p.close();
+p=await open(true,false);await p.evaluate(()=>{go($('#slide'));press('OK');calls.length=0;act($('[data-a=see]'))});R('an older SeerrTV just opens',await p.evaluate(()=>calls.at(-1))==='launch app.seerrtv');await p.close();
+p=await open(false,true);await p.evaluate(()=>{go($('#slide'));press('OK')});R('no button without SeerrTV',await p.evaluate(()=>stack.join()==='det'&&!$('[data-a=see]')));
+console.log(bad,'bad; errors',errs);await b.close()})()

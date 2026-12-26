@@ -1,0 +1,72 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Quick settings</title><style>
+/* Quick settings, made to look like the panel of Google's home app. Panel.java shows it over whatever is on screen. */
+@font-face{font-family:"Google Sans Flex";font-weight:400;src:url(g400.woff2)}
+@font-face{font-family:"Google Sans Flex";font-weight:500;src:url(g500.woff2)}
+@font-face{font-family:"Google Sans Flex";font-weight:600;src:url(g600.woff2)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden;background:transparent}
+body{font:500 1.25vw/1.25 "Google Sans Flex",system-ui,sans-serif;color:#f1f3f6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;background:none;border:0;outline:0;text-align:left}
+svg{display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#dim{position:fixed;inset:0;background:#000;opacity:0;transition:opacity .22s}
+#p{position:fixed;top:1.65em;bottom:1.65em;right:2.1em;width:22.6em;border-radius:1.75em;overflow:hidden;background:linear-gradient(#3b444f,#3f4853 55%,#4a545f);display:flex;flex-direction:column;opacity:.01;will-change:transform,opacity;transform:translateX(6em);transition:transform .24s cubic-bezier(.2,.8,.2,1),opacity .18s}
+.in #p{opacity:1;transform:none}.in #dim{opacity:.45}
+.out #p{transition-duration:.15s}body:not(.in,.out) :is(#p,#dim){transition:none}
+#hd{flex:none;display:flex;justify-content:space-between;align-items:center;padding:1.75em 1.9em 1.7em 1.35em}
+#hd p{font-size:1.06em}#hd h1{font-weight:600;font-size:1.62em;line-height:1.3;margin-top:.12em;font-variant-numeric:tabular-nums}
+#hd button{position:relative;width:3.1em;height:3.1em;border-radius:50%;display:grid;place-items:center}
+#hd button::after{content:"All settings";position:absolute;top:calc(100% + .35em);left:50%;transform:translateX(-50%);white-space:nowrap;font-size:.82em;color:#f1f3f6;opacity:0}#hd .on::after{opacity:1}
+#hd svg{width:1.6em;height:1.6em}
+#t{flex:none;display:grid;grid-template-columns:1fr 1fr;gap:.6em;padding:0 1.05em 1.25em}
+.tile{position:relative;overflow:hidden;height:4.5em;border-radius:1.25em;background:#ffffff21;display:flex;align-items:center;gap:.75em;padding:0 1.15em}
+.tile svg{flex:none;width:1.4em;height:1.4em}
+.tile span,.card span{min-width:0}.tile b,.card b{display:block;font-weight:500;font-size:1.06em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+small{display:block;font-size:.8em;font-weight:500;opacity:.85;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:.15em}
+#sv{justify-content:center}#sv svg{position:absolute;inset:auto 0 0;width:100%;height:1.5em;stroke:none}#sv::before{content:"";position:absolute;left:.85em;top:.55em;width:1.35em;height:1.35em;border-radius:50%;background:#a3aebc;opacity:.75}#sv b{position:relative;margin:-.1em 0 0 1em}
+#n{flex:1;min-height:0;background:#0000001f;padding:1em 1.05em 0;overflow:hidden;position:relative}
+#n:empty{background:none}
+.card{width:100%;height:4.65em;margin-bottom:.6em;border-radius:1.25em;background:#ffffff1c;display:flex;align-items:center;gap:.85em;padding:0 1em}
+.card i{flex:none;width:2.6em;height:2.6em;border-radius:50%;background:#ffffff24;display:grid;place-items:center}.card i svg,.card i img{width:1.35em;height:1.35em;object-fit:contain}
+.none{text-align:center;padding-top:1.4em;opacity:.8}
+#l{display:none;flex:1;min-height:0;padding:.3em 1.05em 0;overflow:hidden;position:relative}#l .card{height:3.9em}
+.list #t,.list #n{display:none}.list #l{display:block}
+#f{flex:none;display:flex;align-items:center;padding:.85em 1.6em 1.15em;font-weight:600;font-size:1em;position:relative}
+#f svg{position:absolute;left:50%;margin-left:-.6em;width:1.2em;height:1.2em;opacity:0}#n:not(:empty)~#f{background:#0000001f}.list #n~#f{background:none}.more #f svg{opacity:1}
+.tile,.card,#hd button{transition:background .12s,color .12s,transform .12s}
+.on.tile,.on.card,#hd .on{background:#eef1f5;color:#262c35;transform:scale(1.025)}
+.on.card i{background:#262c351f}.on.card i img{filter:invert(.8)}#sv.on::before{background:#98a5b5}
+</style></head><body><div id="dim"></div><main id="p" aria-label="Quick settings">
+<div id="hd"><div><p id="d"></p><h1 id="c"></h1></div><button id="gear" aria-label="TV settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="2.6"/><path d="M10.100 3.500h3.800l.6 2.700 1.700 1 2.600-.8 1.900 3.300-2 1.800v2l2 1.800-1.900 3.300-2.600-.8-1.700 1-.6 2.700h-3.800l-.6-2.700-1.700-1-2.600.8-1.900-3.300 2-1.800v-2l-2-1.800 1.900-3.300 2.600.8 1.700-1z"/></svg></button></div>
+<div id="t"><button class="tile" id="sv"><svg viewBox="0 0 160 24" preserveAspectRatio="none"><path fill="#8b98a9" d="M0 13c14-6 26-8 40-3s22 8 38 6 28-13 44-14 26 8 38 12v10H0z"/><path fill="#cdd5df" d="M0 9c12 3 22 9 36 8s18-4 32-1 24 5 38-3 20-8 30-5 16 6 24 7v9H0z"/><path fill="#66727f" d="M0 11c14 5 24 10 40 9s22-3 38-1 26 1 40-5 28-3 42 3v7H0z"/></svg><b>Screensaver</b></button><button class="tile" id="net"></button><button class="tile" id="inp"><svg viewBox="0 0 24 24"><path d="M9 4.500h11v15H9M3.500 12H14M10.500 8.500L14 12l-3.500 3.500"/></svg><span><b>Inputs</b></span></button><button class="tile" id="bt"><svg viewBox="0 0 24 24"><path d="M7 7.500l10 9-5 4.500V3l5 4.500-10 9"/></svg><span><b>Bluetooth</b></span></button></div>
+<div id="n"></div><div id="l"></div><div id="f">Homy TV<svg viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></svg></div></main><script>
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"]/g,c=>`&#${c.charCodeAt()};`);let S={},NAME={},HIDE=[],tick=0;
+const svg=d=>`<svg viewBox="0 0 24 24">${d}</svg>`,WIFI=svg('<path d="M2.500 9.500a13.500 13.500 0 0 1 19 0M6 13.200a8.500 8.500 0 0 1 12 0M9.300 16.700a3.900 3.900 0 0 1 5.400 0"/><path d="M12 19.500v.01" stroke-width="2.600"/>'),WIRE=svg('<path d="M7.500 6.500L2 12l5.500 5.500M16.500 6.500L22 12l-5.500 5.500"/><path d="M8.300 12v.01M12 12v.01M15.700 12v.01" stroke-width="2.400"/>'),DEV=svg('<path d="M6 7V4h12v3M6 17v3h12v-3M8.500 9L5.500 12l3 3M15.500 9l3 3-3 3"/>'),BIN=svg('<path d="M4.500 6.500h15M9 6V4h6v2M6.500 6.500l.8 13.500h9.400l.8-13.500"/>'),BELL=svg('<path d="M6 17V11a6 6 0 0 1 12 0v6l1.500 1.500h-15zM10.500 21h3"/>'),IN=$('#inp svg').outerHTML;
+let cur=null,notes='',shut=true;
+const time=()=>{const n=new Date();$('#d').textContent=n.toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric'});$('#c').textContent=n.toLocaleTimeString('en-US',{hour:S.h24?'2-digit':'numeric',minute:'2-digit',hourCycle:S.h24?'h23':'h12'})};
+const card=(id,i,t,s)=>`<button class="card" id="${esc(id)}"><i>${i}</i><span><b>${esc(t)}</b>${s?`<small>${esc(s)}</small>`:''}</span></button>`;
+/* Up and down go from line to line, and stay in the same column where there is one. */
+const lines=()=>document.body.classList.contains('list')?[...$('#l').querySelectorAll('button')].map(b=>[b]):[[$('#gear')],[$('#sv'),$('#net')],[$('#inp'),$('#bt')],...[...$('#n').querySelectorAll('button')].map(b=>[b])];
+let col=0;
+function go(e){if(!e)return;if(cur)cur.classList.remove('on');cur=e;e.classList.add('on');const b=e.closest('#n,#l');if(b){const o=e.offsetTop-(b.clientHeight-e.offsetHeight)/2;b.scrollTo({top:Math.max(0,o),behavior:'smooth'})}else $('#n').scrollTo({top:0,behavior:'smooth'});more()}
+const more=()=>setTimeout(()=>{const b=document.body.classList.contains('list')?$('#l'):$('#n');document.body.classList.toggle('more',b.scrollTop+b.clientHeight<b.scrollHeight-8)},260);
+function draw(){
+ const n=P.network(),k=n==='cable'?[WIRE,'Ethernet']:n==='wifi'?[WIFI,'Wi‑Fi']:n?[WIRE,'Network']:[WIFI,'Network','Not connected'],h=k[0]+`<span><b>${k[1]}</b>${k[2]?`<small>${k[2]}</small>`:''}</span>`;if($('#net').dataset.h!==k.join()){$('#net').innerHTML=h;$('#net').dataset.h=k.join()}
+ const s=P.notes();if(s===notes)return;notes=s;const q=JSON.parse(s),l=q.list,had=cur&&cur.closest('#n')?cur.id:'';
+ $('#n').innerHTML=l.map(x=>card('n:'+x.key,x.icon?`<img src="${esc(x.icon)}" alt="">`:BELL,x.title||x.app,x.title?x.text||x.app:x.text)).join('')+(q.dev?card('dev',DEV,'Developer options enabled','Advanced system settings available'):'')+(l.length?card('clear',BIN,'Clear all'):'')||(q.on?'<p class="none">No notifications</p>':'');
+ if(had)go(document.getElementById(had)||[...$('#n').querySelectorAll('button')].pop()||$('#gear'));more()}
+function inputs(){const l=JSON.parse(P.inputs()).filter(i=>i.state!==2&&!HIDE.includes(i.id)).sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}));if(!l.length)return P.toast('No inputs are connected');$('#l').innerHTML=l.map(i=>card('i:'+i.id,IN,NAME[i.id]||i.label)).join('');document.body.classList.add('list');go($('#l button'))}
+function leave(){document.body.classList.remove('list');go($('#inp'))}
+/* Slides out first, then Android closes it. */
+function close(){if(shut)return;shut=true;document.body.className='out';setTimeout(()=>P.close(),150)}
+function ok(){const i=cur?.id||'';if(i==='gear')P.open('gear');else if(i==='sv'){shut=true;document.body.className='out';P.screensaver()}else if(i==='net')P.open('net');else if(i==='bt')P.open('bt');else if(i==='inp')inputs();else if(i==='dev')P.open('dev');else if(i==='clear'){P.clear('');go($('#gear'));draw()}else if(i.startsWith('i:'))P.input(i.slice(2));else if(i.startsWith('n:'))P.note(i.slice(2))}
+function press(k){if(shut)return;if(k==='Back')return document.body.classList.contains('list')?leave():close();if(k==='OK')return ok();
+ const L=lines(),r=L.findIndex(l=>l.includes(cur)),c=r<0?0:L[r].indexOf(cur);if(r<0)return go($('#gear'));
+ if(k==='ArrowLeft'||k==='ArrowRight'){const e=L[r][c+(k==='ArrowLeft'?-1:1)];if(e){col=c+(k==='ArrowLeft'?-1:1);go(e)}return}
+ if(L[r].length>1)col=c;const l=L[r+(k==='ArrowUp'?-1:k==='ArrowDown'?1:0)];if(l&&!l.includes(cur))go(l[Math.min(col,l.length-1)])}
+/* The page is loaded once and kept ready. Android calls show() while the page is still invisible, enter() once it has drawn like that, and hide() when it has taken the page away. */
+function show(){S=JSON.parse(P.saved()||'{}');NAME=S.name||{};HIDE=S.hide||[];shut=false;cur?.classList.remove('on');cur=null;notes='';document.body.className='';$('#l').innerHTML='';time();draw();go($('#gear'));col=1;clearInterval(tick);tick=setInterval(()=>{time();draw()},1000)}
+/* At opacity 0 the panel would only be painted once it slides, and a slow TV would skip the slide. So it is painted first, almost clear. */
+function enter(){requestAnimationFrame(()=>requestAnimationFrame(()=>{if(!shut)document.body.classList.add('in')}))}
+function hide(){shut=true;clearInterval(tick);document.body.className=''}
+document.fonts.load('600 20px "Google Sans Flex"').catch(()=>{}).then(()=>{if(shut){show();$('#p').getBoundingClientRect();hide()}});
+</script></body></html>

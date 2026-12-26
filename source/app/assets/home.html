@@ -1,0 +1,990 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Homy TV</title><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{color-scheme:dark;--bg:#000;--ink:#f3f3f1;--soft:#b9bbbd;--lift:#26282c;--plex:#f0b429}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 'Google Sans Flex',Outfit,system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;color:inherit;border:0;background:none;cursor:pointer;padding:0;text-align:start}
+h1,h2,p{margin:0}
+svg{display:block}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#tv{position:fixed;inset:0;overflow:hidden;background:#07080c}
+#in{position:absolute;inset:0;font-size:1.3vw}
+#tv{--m:4.6em}
+#bd,#bd div,#sh,#dim{position:absolute;inset:0}
+#bd{transition:opacity .3s}
+#bd svg{width:100%;height:100%}
+#sh{background:linear-gradient(90deg,#07080ce6,#07080c99 30%,#07080c00 58%),linear-gradient(0deg,#07080c,#07080cc7 22%,#07080c00 52%)}
+/* top bar: stays lit while the rest of the screen dims */
+#dim{z-index:3;background:#000;opacity:0;pointer-events:none;transition:opacity .2s}
+.dim #dim{opacity:.5}
+#top{position:absolute;z-index:4;inset:0 0 auto;padding:2.6em var(--m) 0;display:flex;align-items:center;gap:1em}
+#top svg,#pr svg{width:1.45em;height:1.45em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#top button,#pr button{display:grid;place-items:center;border-radius:9em;position:relative;flex:none;transition:background .15s,color .15s,box-shadow .15s}
+#tv .av,#tv button.av.on.on{background:none;color:#fff}#tv #ava,#tv #ava.on.on{background:#ffffff26}
+#tv .av.on{box-shadow:0 0 0 .2em #fff}
+#ava{width:3.6em;height:3.6em;padding:.27em}
+#tv #hm,#tv #hm.on{padding:.36em;background:#ffffff26;color:#fff}
+#hm span{display:block;border-radius:9em;padding:.38em 1.35em;font-size:1.25em;line-height:1.5;background:#ffffff2e;transition:background .15s,color .15s}
+#tv #hm.on span{background:#fff;color:#23262b}
+#ic{display:flex;gap:.55em;padding:.5em .6em;border-radius:9em;background:#ffffff26}
+#ic button{width:2.6em;height:2.6em;background:#ffffff1a}
+#ic i{position:absolute;top:calc(100% + .7em);left:50%;transform:translateX(-50%);white-space:nowrap;font-style:normal;font-weight:600;font-size:1.05em;line-height:1.2;color:#fff;text-shadow:0 0 .3em #000c;opacity:0}
+#ic .on i{opacity:1}
+#clk{font-size:1.45em;font-weight:500;font-variant-numeric:tabular-nums;margin-inline-start:auto;text-shadow:0 0 .5em #000a}
+/* profile panel */
+#pr{position:absolute;z-index:4;left:calc(var(--m) - .4em);top:7em;width:20.5em;height:7.2em;padding:0 1.9em;border-radius:1.5em;background:#ffffff26;-webkit-backdrop-filter:blur(1.2em);backdrop-filter:blur(1.2em);display:flex;align-items:center;gap:1em;opacity:0;visibility:hidden;transition:opacity .2s,visibility .2s}
+.pf #pr{opacity:1;visibility:visible}
+#pr button{width:4.2em;height:4.2em;font-size:1em}
+#pr svg{width:1.9em;height:1.9em}
+#pa{background:#ffffff2e}
+#pr b{position:absolute;top:-.05em;right:-.05em;width:1.15em;height:1.15em;border-radius:9em;background:#e8e8e8;color:#1c1f24;display:grid;place-items:center}
+#pr b svg{width:.75em;height:.75em;stroke-width:3.5}
+/* carousel */
+#hero{position:absolute;z-index:1;left:var(--m);right:var(--m);top:26%}
+#hero button{display:block;width:100%;max-width:36em}
+#src{display:block;font-weight:600;font-size:1.25em;line-height:1.4;color:#dfe0fb}
+#hero h1{font-size:2.9em;line-height:1.15;font-weight:400;text-wrap:balance}
+#hero p{margin-top:.35em;font-size:1.15em;font-weight:500;color:#eeefef}
+#hero p+p{font-size:1em;font-weight:400;color:#d3d5d6;max-width:30em}
+#go{display:inline-block;margin-top:.9em;border-radius:9em;background:#dfe6e6;color:#1c1f24;font-weight:500;font-size:1.1em;padding:.5em 1.4em}
+#hero p+p,#go{opacity:0;transition:opacity .2s}
+.hx #hero p+p,.hx #go{opacity:1}
+#tv #slide.on{background:none;color:inherit}
+#dots{position:absolute;z-index:2;right:var(--m);top:47%;display:flex;gap:.35em;align-items:baseline;overflow:hidden;border-radius:9em;padding:.42em 1.05em;background:#ffffff26;font-size:1.1em;font-weight:400;line-height:1.5;font-variant-numeric:tabular-nums;color:#ffffffcc;text-shadow:0 0 .5em #000a;will-change:transform,opacity;transition:opacity .2s,transform .28s cubic-bezier(.2,.7,.2,1)}
+#dots:empty{display:none}#dots b{font-weight:600;color:#fff}#dots u{position:absolute;left:0;right:0;bottom:0;height:.16em;background:#fff;transform-origin:0 50%;transform:scaleX(0)}
+#rows{position:absolute;z-index:1;inset:0;overflow:hidden}
+#hero{will-change:transform,opacity;transition:opacity .2s,transform .28s cubic-bezier(.2,.7,.2,1),visibility .2s}
+#home.hx #hero{transform:translateY(10vh)}#home.hx #dots{transform:translateY(var(--dy,25vh))}
+#home.dn #dots{opacity:0}
+#home.dn #hero{opacity:0;visibility:hidden;transform:translateY(-4em)}
+#in.low #bd{opacity:0}
+#pad{position:absolute;left:0;right:0;top:0;padding-bottom:4em;will-change:transform;transition:transform .28s cubic-bezier(.2,.7,.2,1)}#pad.still{transition:none}
+.sec+.sec{padding-top:3.7em}
+.sec h2{font-size:1.1em;font-weight:500;padding:0 calc(var(--m)/1.1);display:flex;gap:.6em;align-items:baseline}
+.sec h2 small{font-size:.9em;font-weight:400;color:var(--soft)}
+.r{display:flex;gap:1.5em;overflow-x:auto;scrollbar-width:none;padding:.9em var(--m) 1.1em}
+/* room for a selected card to grow, up to an extra large poster, without the row cutting its outline */
+.r.tall{padding-top:1.6em}
+.r::-webkit-scrollbar{display:none}
+.r>button{flex:none;transition:transform .15s}.cut .r>button{transition:none!important}
+.pic{display:block;position:relative;border-radius:.75em;overflow:hidden;aspect-ratio:16/9;background:var(--lift)}
+.pic svg{width:100%;height:100%}
+.app{width:12em}.card{width:15.5em}
+.app .pic{display:grid;place-items:center;font-weight:600;font-size:1.25em}
+.inp{width:12em;aspect-ratio:176/103;border-radius:.75em;background:#ffffff26;padding:.8em 1em;display:flex;flex-direction:column;justify-content:space-between;font-weight:500;transition:transform .15s}
+.inp i{width:2.1em;height:2.1em;border-radius:9em;background:#ffffff2e;display:grid;place-items:center}
+.inp svg{width:1.2em;height:1.2em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#tv .on.inp{transform:scale(1.07);background:#fff;color:#1c1f24}.on.inp i{background:#0000001f}
+.lab{display:block;margin-top:.5em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab small{display:block;font-size:1em;color:var(--soft);overflow:hidden;text-overflow:ellipsis}
+.bar{position:absolute;inset:auto .6em .55em;height:.3em;border-radius:1em;background:#ffffff59;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--plex)}
+.tag{position:absolute;top:.5em;left:.5em;background:#07080cd9;border-radius:.4em;padding:.05em .55em}
+#tv button{outline:0}
+#tv .on:is(.app,.card){transform:scale(1.07)}
+#tv .on .pic{box-shadow:0 0 0 .16em #07080c,0 0 0 .36em #fff}
+#tv .on:not(.app,.card,.inp){background:#f3f3f1;color:#07080c}
+#tv .on:not(.app,.card) small{color:#3d4045}
+.lay{position:absolute;z-index:5;inset:0;display:none}
+.lay.open{display:block}
+#set,#menu{background:#000000a6}
+.side{position:absolute;inset:0 0 0 auto;width:min(25em,92%);background:#1b1d20;padding:1.8em 1.4em;overflow-y:auto;scrollbar-width:none}
+.side h2{font-size:1.6em;font-weight:500;padding:0 .5em .5em}
+.side button{display:flex;width:100%;align-items:center;gap:1em;padding:.75em .9em;border-radius:.8em}
+.side span{flex:1}.side small{display:block;font-size:1em;color:var(--soft);line-height:1.3}
+.side div.sub{padding-inline-start:1.6em}
+.side em{font-style:normal;font-weight:500}
+#det .art,#play .art{position:absolute;inset:0}
+.art svg{width:100%;height:100%}
+#det .art::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#07080cf2 20%,#07080c40)}
+.info{position:absolute;left:var(--m);right:var(--m);bottom:3em;max-width:36em}
+.info h2{font-size:3em;line-height:1.05;font-weight:500}
+.info p{margin:.6em 0;color:#dedfdf}
+.btns{display:flex;flex-wrap:wrap;gap:.7em;margin-top:1em}
+.btns button{background:#ffffff29;border-radius:9em;padding:.6em 1.4em;font-weight:500}
+#play::after{content:"";position:absolute;inset:40% 0 0;background:linear-gradient(#0000,#000d)}
+#play .info{z-index:1;max-width:none}
+#play .info h2{font-size:1.9em}
+#play .bar{position:relative;inset:auto;margin:1em 0 .5em}
+#who{background:#1a1712}
+#who>div{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1.8em;padding:2em var(--m);text-align:center}
+#who h2{font-size:2.5em;font-weight:500;line-height:1.15}
+#who p{color:#c9c4b8}
+#who .ppl{justify-content:center}
+#tv .ppl .fc.all{opacity:1}
+#setup{background:radial-gradient(90% 90% at 85% 0,#16246e,#07080c 70%);overflow-y:auto}
+#setup>div{min-height:100%;padding:4em var(--m);display:flex;flex-direction:column;justify-content:center;gap:1.6em}
+#setup h2{font-size:2.9em;font-weight:400;line-height:1.12;text-wrap:balance}
+#setup p{font-size:1.2em;color:#d3d5d6;max-width:34em}
+#setup p small{display:block;font-size:.9em;color:var(--soft);margin-top:.4em}
+#setup .two{display:flex;align-items:center;justify-content:space-between;gap:4em}#setup .two>div:first-child{display:flex;flex-direction:column;gap:1.6em}#qr{flex:none;width:21em;height:21em;border-radius:1.4em;background:#fff;padding:1.6em;visibility:hidden}#qr svg{width:100%;height:100%}
+#code{font-size:4em;font-weight:500;letter-spacing:.18em;line-height:1.1}
+.ppl{display:flex;flex-wrap:wrap;gap:2em;padding:.5em 0}
+#tv .lay .ppl button,#tv .lay .ppl button.on{background:none;color:var(--ink);text-align:center;width:8em}
+.ppl .fc{display:grid;place-items:center;width:7em;height:7em;margin:0 auto .7em;border-radius:9em;font-size:1em;position:relative;opacity:.4;transition:opacity .15s,box-shadow .15s}
+.ppl .fc u{font-size:2.8em;text-decoration:none;font-weight:500;color:#fff}
+.ppl .yes .fc{opacity:1}
+.ppl .on .fc{box-shadow:0 0 0 .25em #07080c,0 0 0 .5em #fff}
+.ppl .fc b{position:absolute;top:0;right:0;width:1.9em;height:1.9em;border-radius:9em;background:#fff;color:#1c1f24;display:none;place-items:center}
+.ppl .yes .fc b{display:grid}
+.ppl svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:3.5;stroke-linecap:round;stroke-linejoin:round}
+#tv .lay .ppl small{display:block;font-size:1em;color:var(--soft)}
+#toast{position:absolute;z-index:9;left:50%;bottom:2em;transform:translate(-50%,1em);width:max-content;max-width:88%;background:#f3f3f1;color:#07080c;border-radius:.8em;padding:.6em 1.2em;opacity:0;transition:.2s;pointer-events:none}
+#toast.show{opacity:1;transform:translate(-50%,0)}
+
+@font-face{font-family:'Google Sans Flex';font-weight:400;src:url(g400.woff2)}
+@font-face{font-family:'Google Sans Flex';font-weight:500;src:url(g500.woff2)}
+@font-face{font-family:'Google Sans Flex';font-weight:600;src:url(g600.woff2)}
+html,body{height:100%;overflow:hidden;user-select:none}
+#bd img,.art img{width:100%;height:100%;object-fit:cover;object-position:50% 20%;display:block}
+.pic>img{width:100%;height:100%;object-fit:cover;display:block}
+.app .pic{font-size:1em}
+.ic{display:flex;align-items:center;gap:.7em;padding:0 .9em;max-width:100%}
+.ic img{width:3em;height:3em;flex:none}.ic span{font-weight:500;font-size:1.15em;line-height:1.2;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.inp span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hero h1{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+#hero p+p,.info .long{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.info .long{-webkit-line-clamp:5}
+.app{width:var(--wapp)}.card{width:var(--wcw)}.wait{flex:none}.wait .pic{animation:wait 1.4s ease-in-out infinite alternate}@keyframes wait{from{opacity:.75}to{opacity:.3}}.card.post{width:var(--wpost)}.post .pic{aspect-ratio:2/3}
+.lb .lab{text-align:center;color:var(--soft);transition:opacity .15s,color .15s}.lb.on .lab,.lb.mv .lab{color:#fff}.lb.hover:not(.on,.mv) .lab,.moving .mvs .lb:not(.mv) .lab{opacity:0}.lb .ic span{display:none}.lb .ic img{width:3.6em;height:3.6em}.lb .ch{top:calc(var(--wapp)*.28125)}
+.inp{width:var(--winp)}
+
+#in.moving #hero,#in.moving #dots,#in.moving #top,#in.moving .sec:not(.mvs){opacity:.18!important;transition:opacity .25s}
+#in.moving #bd{opacity:.35}
+.moving .mvs .app .pic{filter:brightness(.55);transition:filter .2s}
+#tv .app.mv{transform:scale(1.1);z-index:3;position:relative}#tv .app.mv .pic{filter:none;box-shadow:0 0 0 .22em #fff,0 .7em 1.6em #000d}
+.ch{position:absolute;z-index:4;top:50%;width:2em;height:2em;margin-top:-1em;border-radius:50%;background:#fff;color:#1c1f24;display:grid;place-items:center;box-shadow:0 .2em .6em #0008;transition:opacity .15s}.ch.l{left:-1em}.ch.r2{right:-1em}.ch svg{width:1.1em;height:1.1em;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+#sh::after{content:'';position:absolute;inset:0 0 auto;height:26%;background:linear-gradient(#07080cb3,#07080c66 55%,#07080c00)}
+#set,#menu{background:linear-gradient(90deg,#0002 30%,#000a)}
+.side{inset:1.8em 1.8em 1.8em auto;width:27em;border-radius:1.7em;background:#15171cf7;padding:0;font-size:.97em;box-shadow:0 1em 3em #000a;scroll-behavior:auto}
+.hd{position:sticky;top:0;z-index:2;background:#15171c;padding:1.4em 2em .6em}.hd small{color:var(--soft);font-size:1em}.side h2{font-size:1.75em;font-weight:400;padding:0;line-height:1.25}
+.bdy{padding:0 1em 1.4em}
+.side h3{margin:.8em 0 .35em;padding:0 1em;font-size:1em;font-weight:500;color:var(--soft)}.bdy>h3:first-child{margin-top:.2em}.side p{padding:.2em 1em .9em;line-height:1.4}
+.side button{min-height:3.35em;padding:.4em 1em;border-radius:1.1em;gap:.95em;background:#ffffff0f;margin-bottom:.4em}
+.side span{font-size:1.08em;line-height:1.3}.side small{font-size:.9em}
+.side .ico,.side .face{width:2.4em;height:2.4em;flex:none;border-radius:50%;display:grid;place-items:center;background:#ffffff1f;font-style:normal;overflow:hidden}
+.ico svg,.chev{width:1.25em;height:1.25em;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round;flex:none}.chev{opacity:.6}
+.face img,.face u{width:100%;height:100%;object-fit:cover;display:grid;place-items:center;text-decoration:none;color:#fff;font-weight:500}
+.on .ico{background:#0000001a}
+.grip{flex:none;opacity:.55}.grip svg{display:block;width:1.5em;height:1.5em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}.up .grip{opacity:1}
+.lifted button:not(.up),.lifted p{opacity:.4}.side button{transition:opacity .15s}#tv .side button.up{scale:1.03;box-shadow:0 .5em 1.4em #000c;position:relative;z-index:1}
+.abt{display:grid;justify-items:center;padding:2em 1em 2.2em}.abt img{height:6.500em;margin-bottom:1.1em}.abt b{font-size:1.9em;font-weight:500;line-height:1.3;margin-bottom:.25em}.abt i{font-style:normal;color:var(--soft);line-height:1.55}
+.sw{position:relative;flex:none;width:2.9em;height:1.7em;border-radius:9em;background:#ffffff2e}.sw::after{content:'';position:absolute;top:.3em;left:.3em;width:1.1em;height:1.1em;border-radius:50%;background:#c9cbcf;transition:transform .15s}.sw.yes{background:#fff}.sw.yes::after{background:#15171c;transform:translateX(1.2em)}
+.on .sw{background:#0003}.on .sw::after{background:#fff}.on .sw.yes{background:#15171c}.on .sw.yes::after{background:#fff}
+.pk{display:flex;align-items:center;gap:.6em}.on .pk::before,.on .pk::after{content:'';width:.45em;height:.45em;border:solid currentColor;border-width:.14em .14em 0 0;transform:rotate(45deg)}.on .pk::before{transform:rotate(-135deg)}
+#clk{background:#ffffff26;border-radius:9em;height:2.483em;display:grid;place-items:center;padding:0 .95em}
+#src{position:relative;display:block}#src span{display:block;transition:transform .28s cubic-bezier(.2,.7,.2,1)}#src img{position:absolute;left:0;top:50%;height:.8em;margin-top:-.4em;opacity:0;transition:opacity .2s}.hx #src img{opacity:.6}.hx #src span{transform:translateX(var(--lw,0em))}
+#hint{position:absolute;z-index:6;left:50%;bottom:1.8em;transform:translateX(-50%);background:#2a2c31;border-radius:9em;padding:.6em 1.6em;display:flex;gap:1.6em;opacity:0;pointer-events:none;transition:opacity .2s}.moving #hint{opacity:1}#hint b{font-weight:500;background:#ffffff26;border-radius:.45em;padding:.1em .55em;margin-inline-end:.45em}
+#bd,#sh,#fade{will-change:opacity}
+#fade{position:absolute;z-index:2;inset:0 0 auto;height:8em;background:linear-gradient(#07080c 87%,#07080c00);opacity:0;transition:opacity .2s;pointer-events:none}.dn #fade{opacity:1}
+.av img,.av u,.fc img,.ppl .fc>u{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;text-decoration:none;color:#fff;font-weight:500}
+.av u{font-size:1.5em}#ava svg{margin:auto}
+#pr{width:auto;min-width:20.5em}
+#det .info{max-width:none}#det .info h2,#det .info p{max-width:15em}#det .info p{max-width:36em}
+#setup .big{font-size:1.9em;color:#fff}
+.pic.lg>img{position:absolute;inset:0;margin:auto;width:74%;object-fit:contain}
+#ico{background:#07080cd9}.wide{position:absolute;inset:1.8em;border-radius:1.7em;background:#15171c;overflow-y:auto;scrollbar-width:none}.wide .hd{padding:1.6em 3em .8em}.wide .hd h2{font-size:1.75em;font-weight:400;line-height:1.25}.wide .bdy{padding:0 3em 2em}
+.wide .btns{margin:0 0 .4em}.wide h3{margin:1.4em 0 .7em;font-size:1.1em;font-weight:500;color:var(--soft)}.g5{display:grid;grid-template-columns:repeat(5,1fr);gap:1.5em;margin-bottom:1.3em}.wide .app{width:auto}.wide .app .lab{text-align:center;color:var(--soft)}.wide .app.on .lab{color:#fff}
+#snd{background:radial-gradient(90% 90% at 85% 0,#16246e,#07080c 70%);padding:4em var(--m)}#snd .two{height:100%;display:flex;align-items:center;justify-content:space-between;gap:4em}#snd h2{font-size:2.9em;font-weight:400;line-height:1.12;margin-bottom:.5em}#snd p{font-size:1.2em;color:#d3d5d6;max-width:30em;margin-bottom:.8em}#snd p.big{font-size:1.7em;color:#fff}.qr{flex:none;width:21em;height:21em;border-radius:1.4em;background:#fff;padding:1.6em}.qr svg{width:100%;height:100%}
+</style></head><body>
+<main id="tv" aria-label="TV screen"><div id="in">
+  <div id="bd"></div><div id="sh"></div>
+  <div id="home">
+    <div id="top" data-r>
+      <button id="ava" class="av" data-a="who" data-id="who" aria-label="Profile"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg></button>
+      <div id="ic"><button data-a="saver" data-id="saver" aria-label="Screensaver"><svg viewBox="0 0 24 24"><path d="M4 8h16v12H4zM8.500 8 12 4.500 15.500 8M7 17l3-4 2 2 2-3 3 5z"/></svg><i>Screensaver</i></button><button data-a="set" data-id="set" aria-label="Launcher settings"><svg viewBox="0 0 24 24"><path d="M3 6.5h9M18 6.5h3M3 17.5h3M12 17.5h9"/><circle cx="15" cy="6.5" r="2.8"/><circle cx="9" cy="17.5" r="2.8"/></svg><i>Launcher settings</i></button><button data-a="tvset" data-id="tvset" aria-label="Quick settings"><svg viewBox="0 0 24 24"><mask id="gm"><path fill="#fff" stroke="none" d="M0 0h24v24H0z"/><circle cx="18" cy="18" r="6.6" fill="#000" stroke="none"/></mask><mask id="am"><path fill="#fff" stroke="none" d="M0 0h24v24H0z"/><path stroke="#000" d="M15.4 18h5M18.4 15.8l2.2 2.2-2.2 2.2"/></mask><g mask="url(#gm)"><path d="M17.3 8.8L19.7 9.1L19.7 12.1L17.3 12.4L16.6 14.0L18.1 15.9L15.9 18.1L14.1 16.6L12.4 17.3L12.1 19.7L9.1 19.7L8.8 17.3L7.2 16.6L5.3 18.1L3.1 15.9L4.6 14.0L3.9 12.4L1.5 12.1L1.5 9.1L3.9 8.8L4.6 7.1L3.1 5.3L5.3 3.1L7.1 4.6L8.8 3.9L9.1 1.5L12.1 1.5L12.4 3.9L14.1 4.6L15.9 3.1L18.1 5.3L16.6 7.1z"/><circle cx="10.6" cy="10.6" r="2.9"/></g><circle cx="18" cy="18" r="5.3" fill="currentColor" stroke="none" mask="url(#am)"/></svg><i>Quick settings</i></button></div>
+      <span id="clk"></span></div>
+    <div id="pr" data-r></div>
+    <div id="hero"><div id="hr" data-r><button id="slide" data-a="slide" data-id="slide"><span id="src"></span><h1></h1><p></p><p></p><span id="go">View and request</span></button></div></div>
+    <div id="dots"></div>
+    <div id="fade"></div>
+    <div id="dim"></div>
+    <div id="rows"><div id="pad"></div></div>
+  </div>
+  <div class="lay" id="det"></div>
+  <div class="lay" id="set"></div>
+  <div class="lay" id="menu"></div>
+  <div class="lay" id="ico"></div>
+  <div class="lay" id="snd"></div>
+  <div id="hint"><span><b>◀ ▶</b>Move</span><span><b>OK</b>Place</span><span><b>Back</b>Cancel</span></div>
+  <div class="lay" id="setup"></div>
+  <div id="toast" role="status"></div>
+</div></main>
+<script>/* QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT license: http://www.opensource.org/licenses/mit-license.php */
+var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
+</script>
+<script>
+const $=s=>document.querySelector(s), N=window.Native;
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+
+/* ---- saved state ---- */
+/* build.sh writes these two. */
+const VERSION='1.13.0',BUILT='2026-12-26';
+const DEF={setup:false,cwOn:true,sgOn:true,streamOnly:true,forMe:true,noAnime:true,newOn:true,holOn:true,qcOn:true,size:{app:1,cw:1,inp:1},every:6,sgLine:true,off:{},inOn:true,cwPoster:false,appLab:'hide',plexFirst:false,rows:[],h24:false,direct:false,order:[],hide:[],name:{},icon:{},no:[],gone:[],token:'',users:[],seerr:'',cache:{cw:{},sg:[]}};
+let S={...DEF};try{S={...DEF,...JSON.parse(N.load())}}catch{}
+/* A copy of the settings goes in the app's folder, where it can be backed up over ADB. It leaves out the Plex sign-ins. */
+const KEEP=['cwOn','sgOn','streamOnly','forMe','noAnime','newOn','holOn','qcOn','size','every','sgLine','off','inOn','cwPoster','appLab','plexFirst','rows','h24','direct','order','hide','name','icon','no','gone','seerr'];
+let backT=0;
+const backup=()=>{if(!S.setup)return;const prefs={};for(const k of KEEP)prefs[k]=S[k];N.backup(JSON.stringify({id:'b'+Date.now(),prefs,profiles:S.users.filter(u=>u.on).map(u=>u.name)}))};
+const save=()=>{N.save(JSON.stringify(S));clearTimeout(backT);backT=setTimeout(backup,3000)};
+/* Settings to restore, if a file with them was put there. Each file is used once. S.seed holds what needs Plex or the app list first. */
+try{const r=JSON.parse(N.restore()||'null');if(r&&r.id&&r.id!==S.seedId){for(const k of KEEP)if(r.prefs&&k in r.prefs)S[k]=k==='size'?{...S.size,...r.prefs[k]}:r.prefs[k];
+ S.seedId=r.id;S.seed={profiles:r.profiles,libsOff:r.libsOff,order:r.orderLabels,hide:r.hideLabels,names:r.nameLabels,auto:!S.setup};S.cache.sgAt=0;save()}}catch(e){console.log('restore '+e)}
+const same=(a,b)=>String(a).trim().toLowerCase()===String(b).trim().toLowerCase();
+async function seedUsers(){const l=S.seed&&S.seed.profiles;if(!l)return;
+ for(const u of S.users){const want=l.some(n=>same(n,u.name));u.on=false;if(want&&(!u.lock||u.token))await turnOn(u)}
+ S.seed.wait=S.users.filter(u=>!u.on&&l.some(n=>same(n,u.name))).map(u=>u.name);delete S.seed.profiles;save()}
+async function seedLibs(){const l=S.seed&&S.seed.libsOff;if(!l)return;
+ for(const n in l){const u=S.users.find(u=>same(u.name,n)&&u.on&&u.token);if(!u)continue;const have=await libraries(u);if(!have.length)continue;
+  S.off={...S.off,[u.id]:have.filter(x=>l[n].some(t=>same(t,x.name))).map(x=>x.id)};delete l[n];S.cache.sgAt=0}
+ if(!Object.keys(l).length)delete S.seed.libsOff;save();html=''}
+function seedApps(){const q=S.seed;if(!q||!APPS.length)return;const id=(l,t)=>(l.find(a=>same(a.label,t))||{}).id;
+ if(q.order){const o=q.order.map(t=>id(APPS,t)).filter(Boolean);S.order=[...o,...S.order.filter(i=>!o.includes(i))];delete q.order}
+ if(q.hide){S.hide=[...new Set([...S.hide,...q.hide.map(t=>id(APPS,t)||id(INS,t)).filter(Boolean)])];delete q.hide}
+ if(q.names){for(const t in q.names){const i=id(INS,t);if(i)S.name[i]=q.names[t]}delete q.names}}
+
+/* ---- calls into Android ---- */
+let seq=0;const wait={};
+window.reply=(id,status,body,cookie)=>{const f=wait[id];delete wait[id];f&&f({status,body,cookie,json(){try{return JSON.parse(body)}catch{return null}}})};
+const call=f=>new Promise(ok=>{wait[++seq]=ok;f(seq)});
+const http=(method,url,headers={},body='',ms=8000)=>call(i=>N.http(i,method,url,JSON.stringify({Accept:'application/json',...headers}),body,ms));
+const ask=async(t,v='',pin=false)=>{const r=await call(i=>N.ask(i,t,v,pin));return r.status?r.body.trim():null};
+const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3500)};
+
+const off=(u,lib)=>(S.off[u]||[]).includes(lib);
+
+/* ---- Plex ---- */
+const DEV=N.device(), PH=t=>({'X-Plex-Product':'Homy TV','X-Plex-Version':'1.0','X-Plex-Client-Identifier':DEV,'X-Plex-Platform':'Android','X-Plex-Device-Name':'Homy TV launcher',...(t?{'X-Plex-Token':t}:{})});
+const TV='https://plex.tv/api/v2';
+const servers={};                       // per profile: [{id,url,token}]
+/* Servers this account owns. Libraries that friends share stay out of the launcher. */
+let ownAt=0;
+async function own(){
+ if(Date.now()-ownAt<36e5&&S.own)return S.own;
+ const r=await http('GET',TV+'/resources?includeHttps=1&includeRelay=1',PH(S.token)),l=r.status===200&&r.json();
+ if(l){S.own=l.filter(x=>x.owned&&String(x.provides).split(',').includes('server')).map(x=>x.clientIdentifier);ownAt=Date.now()}
+ return S.own||[]}
+async function findServers(u){
+ const had=servers[u.id];if(had&&Date.now()-had.at<36e5&&had.list.length)return had.list;
+ const r=await http('GET',TV+'/resources?includeHttps=1&includeRelay=1',PH(u.token));
+ if(r.status===401){u.bad=true;return[]}
+ const mine=await own(),all=(r.json()||[]).filter(x=>String(x.provides).split(',').includes('server')&&x.accessToken&&(!mine.length||mine.includes(x.clientIdentifier)));
+ const list=(await Promise.all(all.slice(0,6).map(async x=>{
+  const urls=[];for(const c of [...(x.connections||[])].sort((a,b)=>(a.relay-b.relay)||(b.local-a.local))){urls.push([c.uri,c.relay]);if(c.local&&c.address)urls.push([`http://${c.address}:${c.port}`,c.relay])}
+  // Try every address at once and keep the best one that answers.
+  const ok=await Promise.all(urls.map(async([url])=>(await http('GET',url+'/identity',PH(x.accessToken),'',4000)).status===200));
+  const i=ok.indexOf(true);return i<0?null:{id:x.clientIdentifier,name:x.name||'Plex server',url:urls[i][0],token:x.accessToken}}))).filter(Boolean);
+ servers[u.id]={at:Date.now(),list};u.bad=false;return list}
+const two=n=>`S${n.parentIndex??'?'} E${n.index??'?'}`;
+async function plexRow(u){
+ const list=await findServers(u);if(!list.length)return null;
+ const rows=await Promise.all(list.map(async s=>{
+  const get=async p=>{const r=await http('GET',s.url+p,PH(s.token));const m=r.status===200&&r.json()?.MediaContainer;return m?(m.Metadata||(m.Hub||[]).flatMap(h=>h.Metadata||[])):null};
+  let m=await get('/hubs/continueWatching/items?X-Plex-Container-Start=0&X-Plex-Container-Size=60');
+  if(!m)m=await get('/library/onDeck?X-Plex-Container-Start=0&X-Plex-Container-Size=60');
+  return m&&m.map(x=>{const ep=x.type==='episode',pic=ep?(x.thumb||x.grandparentArt||x.art):(x.art||x.thumb),big=x.art||x.grandparentArt||pic;
+   const img=(p,w,h)=>p?`${s.url}/photo/:/transcode?width=${w}&height=${h}&minSize=1&upscale=1&url=${encodeURIComponent(p)}&X-Plex-Token=${encodeURIComponent(s.token)}`:'';
+   return{id:`c:${u.id}:${s.id}:${x.ratingKey}`,lib:`${s.id}:${x.librarySectionID}`,guid:x.guid||'',key:x.ratingKey,sid:s.id,u:u.id,t:ep?x.grandparentTitle:x.title,s:ep?`${two(x)} • ${x.title}`:`Film • ${x.year||''}`,d:x.summary||'',at:(x.viewOffset||0)/6e4,len:(x.duration||0)/6e4,pic:img(pic,480,270),poster:img(ep?x.grandparentThumb||x.parentThumb:x.thumb,400,600),big:img(big,1280,720),when:x.lastViewedAt||0}})}));
+ if(rows.every(r=>!r))return null;
+ return rows.flatMap(r=>r||[]).sort((a,b)=>b.when-a.when)}
+async function libraries(u){
+ const r=await Promise.all((await findServers(u)).map(async s=>((await http('GET',s.url+'/library/sections',PH(s.token))).json()?.MediaContainer?.Directory||[]).filter(x=>x.type==='movie'||x.type==='show').map(x=>({id:`${s.id}:${x.key}`,name:x.title,from:s.name}))));
+ return r.flat()}
+async function loadUsers(){
+ const me=(await http('GET',TV+'/user',PH(S.token))).json();if(!me||!me.uuid)return false;
+ const r=(await http('GET',TV+'/home/users',PH(S.token))).json();
+ const list=(r&&(r.users||(Array.isArray(r)?r:null)))||[me];
+ S.users=list.map(x=>{const old=S.users.find(o=>o.id===x.uuid),mine=x.uuid===me.uuid;
+  return{id:x.uuid,name:x.title||x.friendlyName||x.username||'Plex user',pic:x.thumb||'',lock:!!x.protected&&!mine,mine,token:mine?S.token:old?.token||'',on:old?old.on:false}});
+ save();return true}
+async function turnOn(u){
+ if(!u.token||u.bad){
+  let pin='';if(u.lock){pin=await ask(`Plex PIN for ${u.name}`,'',true);if(!pin)return false}
+  const r=await http('POST',`${TV}/home/users/${encodeURIComponent(u.id)}/switch${pin?'?pin='+encodeURIComponent(pin):''}`,PH(S.token));
+  const t=r.json()?.authToken;if(!t){toast(r.status===0?'Plex can’t be reached':u.lock?'That PIN didn’t work':`Plex didn’t allow switching to ${u.name}`);return false}
+  u.token=t;u.bad=false;delete servers[u.id]}
+ u.on=true;return true}
+
+/* ---- Seerr ---- */
+let cookie='',seerrNote='';
+async function seerrLogin(){
+ const r=await http('POST',S.seerr+'/api/v1/auth/plex',{'Content-Type':'application/json'},JSON.stringify({authToken:S.token}));
+ if(r.status===200&&r.cookie){cookie=r.cookie;seerrNote='';return true}
+ seerrNote=r.status?`Sign-in refused (${r.status})`:'Can’t be reached';return false}
+async function seerr(method,path,body){
+ if(!S.seerr)return null;if(!cookie&&!await seerrLogin())return null;
+ const go=()=>http(method,S.seerr+'/api/v1'+path,{Cookie:cookie,...(body?{'Content-Type':'application/json'}:{})},body?JSON.stringify(body):'',12000);
+ let r=await go();if((r.status===401||r.status===403)&&await seerrLogin())r=await go();return r}
+/* Country for streaming services: the TV's language can say US while the home is in Canada, so the time zone decides first. */
+const CC=/Toronto|Vancouver|Montreal|Winnipeg|Edmonton|Halifax|St_Johns|Regina|Moncton|Whitehorse|Yellowknife|Iqaluit/.test(Intl.DateTimeFormat().resolvedOptions().timeZone)?'CA':(navigator.language.split('-')[1]||'US').toUpperCase();
+async function streams(x){
+ const c=S.cache.sp||(S.cache.sp={}),k=x.mediaType+x.id,h=c[k];if(h&&Date.now()-h[0]<1728e5)return h[1];
+ const r=await seerr('GET',`/${x.mediaType==='tv'?'tv':'movie'}/${x.id}`),d=r&&r.status===200&&r.json();if(!d)return false;
+ const p=(d.watchProviders||[]).find(w=>w.iso_3166_1===CC),ok=!!(p&&p.flatrate&&p.flatrate.length);c[k]=[Date.now(),ok];return ok}
+/* What the owner of the account watched lately, from the libraries that are switched on. */
+async function watched(){
+ const u=S.users.find(u=>u.mine);if(!u||!u.token)return[];const out=[];
+ await Promise.all((await findServers(u)).map(async s=>{
+  const d=(await http('GET',s.url+'/library/sections',PH(s.token))).json()?.MediaContainer?.Directory||[];
+  await Promise.all(d.filter(x=>(x.type==='movie'||x.type==='show')&&!off(u.id,`${s.id}:${x.key}`)).map(async x=>{const tv=x.type==='show';
+   const r=await http('GET',`${s.url}/library/sections/${x.key}/all?type=${tv?2:1}&sort=lastViewedAt:desc&includeGuids=1&X-Plex-Container-Start=0&X-Plex-Container-Size=14`,PH(s.token),'',12000);
+   for(const m of r.json()?.MediaContainer?.Metadata||[]){const g=(m.Guid||[]).map(q=>q.id).find(q=>q.startsWith('tmdb://'));
+    if(!m.lastViewedAt||!g||(S.noAnime&&(m.Genre||[]).some(q=>/anime/i.test(q.tag))))continue;
+    out.push({tv,id:g.slice(7),t:m.title,when:m.lastViewedAt})}}))}));
+ const seen=new Set();return out.sort((a,b)=>b.when-a.when).filter(x=>{const k=x.tv+x.id;return!seen.has(k)&&seen.add(k)}).slice(0,14)}
+const anime=x=>(x.genreIds||[]).includes(16)&&['ja','zh','ko'].includes(x.originalLanguage);
+const good=x=>(x.mediaType==='movie'||x.mediaType==='tv')&&x.backdropPath&&!(x.mediaInfo&&x.mediaInfo.status>=4)&&!(S.noAnime&&anime(x));
+/* What the world is watching this week, shared by every kind of suggestion for a few minutes. */
+let hotAt=0,hotP=null;
+function trending(){
+ if(!hotP||Date.now()-hotAt>3e5){hotAt=Date.now();hotP=Promise.all([1,2,3,4].map(p=>seerr('GET','/discover/trending?page='+p))).then(a=>a.flatMap(r=>r&&r.status===200&&r.json()?.results||[]))}
+ return hotP}
+async function seerrRow(){
+ const only=S.streamOnly,key=x=>x.mediaType+x.id;
+ const hot=await trending();if(!hot.length)return null;
+ let pop=hot.filter(good),mine=[],seeds=[];
+ if(S.forMe){
+  seeds=await watched();const score={},own=new Set(seeds.map(s=>(s.tv?'tv':'movie')+s.id));
+  const recs=await Promise.all(seeds.map(async s=>{const r=await seerr('GET',`/${s.tv?'tv':'movie'}/${s.id}/recommendations?page=1`);return r&&r.status===200&&r.json()?.results||[]}));
+  // Recent shows count for more, and a title that several of them point to rises to the top.
+  recs.forEach((list,i)=>list.forEach((x,j)=>{x.mediaType=x.mediaType||(seeds[i].tv?'tv':'movie');if(!good(x)||own.has(key(x))||x.voteCount<40||x.voteAverage<6)return;
+   const v=(1-i*.05)*(1-j*.035),e=score[key(x)]||(score[key(x)]={x,v:0,best:0});e.v+=v;if(v>e.best){e.best=v;e.why=seeds[i].t}}));
+  const per={};mine=Object.values(score).sort((a,b)=>b.v-a.v).filter(e=>(per[e.why]=(per[e.why]||0)+1)<=2).map(e=>({...e.x,why:e.why}));
+  // Popular titles stay in the languages you actually watch.
+  if(mine.length>=6){const n={};mine.forEach(x=>n[x.originalLanguage]=(n[x.originalLanguage]||0)+1);pop=pop.filter(x=>x.originalLanguage==='en'||n[x.originalLanguage]>=mine.length*.12)}}
+ const line=[],seen=new Set(),add=x=>{if(x&&!seen.has(key(x))&&!S.no.includes(`s:${x.mediaType}:${x.id}`)){seen.add(key(x));line.push(x)}};
+ for(let i=0,p=0;i<60;i++){if(i%3===2)add(pop[p++]);else add(mine[i-Math.floor(i/3)]||pop[p++])}
+ const l=[];for(let i=0;i<line.length&&l.length<12;i+=8){const c=line.slice(i,i+8),ok=only?await Promise.all(c.map(streams)):c;l.push(...c.filter((x,j)=>ok[j]))}
+ const sp=S.cache.sp;if(sp)for(const k in sp)if(Date.now()-sp[k][0]>1728e5)delete sp[k];
+ N.log(`seerr: ${l.length} shown (${l.filter(x=>x.why).length} from ${seeds.length} watched titles), ${line.length} candidates, country ${CC}`);
+ return l.slice(0,12).map(x=>{const tv=x.mediaType==='tv';
+  return{id:`s:${x.mediaType}:${x.id}`,mid:x.id,tv,why:x.why||'',fr:x.originalLanguage==='fr'?x.id:0,t:x.title||x.name,s:`${tv?'Series':'Film'} • ${(x.releaseDate||x.firstAirDate||'').slice(0,4)}`,d:x.overview||'',big:'https://image.tmdb.org/t/p/w1280'+x.backdropPath,req:!!(x.mediaInfo&&x.mediaInfo.status>1)}})}
+
+/* ---- new and seasonal titles already on Plex ---- */
+const slidePic=(s,p,w,h)=>p?`${s.url}/photo/:/transcode?width=${w}&height=${h}&minSize=1&upscale=1&url=${encodeURIComponent(p)}&X-Plex-Token=${encodeURIComponent(s.token)}`:'';
+const plexSlide=(s,u,m,why)=>({id:`p:${s.id}:${m.ratingKey}`,plex:true,key:m.ratingKey,sid:s.id,u:u.id,at:0,tv:m.type==='show',t:m.title,why,s:`${m.type==='show'?'Series':'Film'} • ${m.year||''}`,d:m.summary||'',big:slidePic(s,m.art||m.thumb,1280,720)});
+const tmdb=m=>((m.Guid||[]).map(q=>q.id).find(q=>q.startsWith('tmdb://'))||'').slice(7);
+const isAnime=m=>(m.Genre||[]).some(q=>/anime/i.test(q.tag));
+/* Facts about a title from Seerr, kept for a day. */
+async function facts(tv,id){
+ const c=S.cache.facts||(S.cache.facts={}),k=(tv?'tv':'movie')+id,h=c[k];if(h&&Date.now()-h.at<864e5)return h;
+ const r=id&&S.seerr?await seerr('GET',`/${tv?'tv':'movie'}/${id}`):null,d=r&&r.status===200&&r.json();if(!d)return null;
+ return c[k]={at:Date.now(),fr:d.originalLanguage==='fr',votes:d.voteCount||0,pop:d.popularity||0,date:d.releaseDate||d.firstAirDate||'',anime:anime({originalLanguage:d.originalLanguage,genreIds:(d.genres||[]).map(g=>g.id)})}}
+/* What everyone is talking about now comes first. An old favourite with many votes no longer beats a premiere. */
+const buzz=(f,rank)=>{const n=f.date?(Date.now()-new Date(f.date+'T12:00'))/864e5:9999;
+ return Math.log10(f.pop+1)*5+Math.log10(f.votes+1)*1.2+(n<45?6:n<120?3:n<365?1:0)+(rank>=0?12*(1-rank/80)+10/(rank+1):0)};
+/* The Plex copy of something Seerr says you own, from a library that is on. */
+async function onPlex(x,u,sv){
+ const key=x.mediaInfo&&x.mediaInfo.ratingKey;if(!key)return null;
+ for(const s of sv){const m=(await http('GET',`${s.url}/library/metadata/${key}?includeGuids=1`,PH(s.token))).json()?.MediaContainer?.Metadata?.[0];
+  if(!m||tmdb(m)!==String(x.id))continue;if(!off(u.id,`${s.id}:${m.librarySectionID}`))return{s,m};
+  const o=((await http('GET',`${s.url}/library/all?type=${m.type==='show'?2:1}&includeGuids=1&guid=${encodeURIComponent(m.guid)}`,PH(s.token))).json()?.MediaContainer?.Metadata||[]).find(q=>!off(u.id,`${s.id}:${q.librarySectionID}`));
+  if(o)return{s,m:o}}
+ return null}
+async function plexNew(){
+ const u=S.users.find(u=>u.mine);if(!u||!u.token)return[];const all=[],sv=await findServers(u);
+ await Promise.all(sv.map(async s=>{
+  const d=(await http('GET',s.url+'/library/sections',PH(s.token))).json()?.MediaContainer?.Directory||[];
+  await Promise.all(d.filter(x=>(x.type==='movie'||x.type==='show')&&!off(u.id,`${s.id}:${x.key}`)).map(async x=>{
+   const r=await http('GET',`${s.url}/library/sections/${x.key}/all?type=${x.type==='show'?2:1}&sort=addedAt:desc&includeGuids=1&X-Plex-Container-Start=0&X-Plex-Container-Size=40`,PH(s.token),'',12000);
+   for(const m of r.json()?.MediaContainer?.Metadata||[])if(!m.viewCount&&!m.viewOffset&&!m.viewedLeafCount&&(m.art||m.thumb)&&!(S.noAnime&&isAnime(m)))all.push({s,m})}))}));
+ const hot=S.seerr?await trending():[],rank=m=>hot.findIndex(x=>String(x.id)===tmdb(m)&&(x.mediaType==='tv')===(m.type==='show'));
+ // Anything big this week that you own counts, even if it was added a while ago.
+ const owned=(await Promise.all(hot.filter(x=>x.mediaInfo&&x.mediaInfo.status>=4).slice(0,24).map(x=>onPlex(x,u,sv).catch(()=>null)))).filter(Boolean),
+  big=owned.filter(({m})=>!m.viewCount&&!m.viewOffset&&!m.viewedLeafCount&&(m.art||m.thumb));
+ const age=q=>(Date.now()/1e3-q.m.addedAt)/86400,seen=new Set(),uniq=l=>l.filter(q=>{const k=tmdb(q.m)||q.m.guid||q.m.title;return!seen.has(k)&&seen.add(k)});
+ const first=uniq(big),l=uniq(all.sort((a,b)=>b.m.addedAt-a.m.addedAt)),fresh=l.filter(q=>age(q)<45),pool=[...first,...(fresh.length>=5?fresh:l.filter(q=>age(q)<180)).slice(0,60)];
+ for(let i=0;i<pool.length;i+=8)await Promise.all(pool.slice(i,i+8).map(async q=>{const f=await facts(q.m.type==='show',tmdb(q.m));q.rank=rank(q.m);q.fr=f&&f.fr?tmdb(q.m):0;q.skip=f&&f.anime&&S.noAnime;q.v=(f?buzz(f,q.rank):(q.m.audienceRating||0))-Math.min(age(q),60)*.03}));
+ const out=pool.filter(q=>!q.skip).sort((a,b)=>b.v-a.v).slice(0,7);
+ N.log(`plex new: ${all.length} unwatched, trending and owned ${owned.map(q=>q.m.title+(big.includes(q)?'':' (started)')).join(', ')||'none'}. top: ${out.map(q=>`${q.m.title} ${q.v.toFixed(1)} #${q.rank}`).join(' / ')}`);
+ return out.map(q=>({...plexSlide(q.s,u,q.m,q.rank>=0&&q.rank<40?'Big right now, on your Plex':'New on Plex'),fr:q.fr}))}
+/* The three biggest releases of the last month open the carousel: films, new shows and new seasons, whoever they're for.
+   A film counts from the day it reached cinemas or the day it could be watched at home. */
+async function release(x){
+ const tv=x.mediaType==='tv',c=S.cache.mon||(S.cache.mon={}),k=x.mediaType+x.id,h=c[k];if(h&&Date.now()-h.at<432e5)return h;
+ const r=await seerr('GET',`/${tv?'tv':'movie'}/${x.id}`),d=r&&r.status===200&&r.json();if(!d)return null;
+ const today=new Date().toISOString().slice(0,10),days=tv?(d.seasons||[]).filter(q=>q.seasonNumber>0).map(q=>[q.airDate,q.seasonNumber]):[[d.releaseDate,0],...(d.releases?.results||[]).filter(q=>q.iso_3166_1===CC||q.iso_3166_1==='US').flatMap(q=>(q.release_dates||[]).filter(e=>e.type>=2&&e.type<=4).map(e=>[e.release_date,0]))];
+ const out=days.filter(q=>q[0]&&q[0].slice(0,10)<=today).sort((a,b)=>a[0]<b[0]?1:-1)[0],p=(d.watchProviders||[]).find(w=>w.iso_3166_1===CC);
+ return c[k]={at:Date.now(),date:out?out[0].slice(0,10):'',season:out?out[1]:0,pop:d.popularity||0,votes:d.voteCount||0,stream:!!(p&&p.flatrate&&p.flatrate.length)}}
+async function bigMonth(){
+ if(!S.seerr)return[];
+ const day=n=>new Date(Date.now()-n*864e5).toISOString().slice(0,10),get=async q=>{const r=await seerr('GET',q);return r&&r.status===200&&r.json()?.results||[]};
+ const[hot,mv,tv]=await Promise.all([trending(),get(`/discover/movies?page=1&sortBy=popularity.desc&primaryReleaseDateGte=${day(31)}&primaryReleaseDateLte=${day(0)}`),get(`/discover/tv?page=1&sortBy=popularity.desc&firstAirDateGte=${day(31)}&firstAirDateLte=${day(0)}`)]);
+ mv.forEach(x=>x.mediaType='movie');tv.forEach(x=>x.mediaType='tv');
+ const key=x=>x.mediaType+x.id,rank={},seen=new Set();hot.forEach((x,i)=>rank[key(x)]=i);
+ // Talk shows, news, reality and soaps are always popular, but they aren't releases. Other languages count once the whole world is watching.
+ const all=[...hot,...mv,...tv].filter(x=>{const k=key(x),n=rank[k]??99;if(seen.has(k))return false;seen.add(k);
+  return(x.mediaType==='movie'||x.mediaType==='tv')&&x.backdropPath&&!(S.noAnime&&anime(x))&&!(x.genreIds||[]).some(g=>[10763,10764,10766,10767].includes(g))&&(['en','fr'].includes(x.originalLanguage)||n<10)&&!(x.mediaType==='movie'&&(x.releaseDate||'')<day(270))});
+ const pool=[];for(let i=0;i<all.length;i+=8)await Promise.all(all.slice(i,i+8).map(async x=>{const f=await release(x);if(f&&f.date>=day(31))pool.push({x,f,v:buzz({...f,date:''},rank[key(x)]??-1)})}));
+ pool.sort((a,b)=>b.v-a.v);
+ const u=S.users.find(u=>u.mine),sv=u&&u.token?await findServers(u):[],out=[],why=[];
+ for(const{x,f,v}of pool){if(out.length>=3)break;const t=x.title||x.name,label=f.season>1?'New season this month':'Big release this month',say=w=>why.push(`${t} ${v.toFixed(1)} ${f.date}${w}`);
+  if(S.no.includes('s:'+x.mediaType+':'+x.id)){say(' (not interested)');continue}
+  const q=x.mediaInfo&&x.mediaInfo.status>=4?await onPlex(x,u,sv).catch(()=>null):null;
+  if(q){const m=q.m,done=m.type==='show'?m.leafCount&&m.viewedLeafCount>=m.leafCount:m.viewCount;if(done||m.viewOffset||S.no.includes(`p:${q.s.id}:${m.ratingKey}`)){say(' (seen)');continue}
+   out.push({...plexSlide(q.s,u,m,''),label:label+', on your Plex',fr:x.originalLanguage==='fr'?x.id:0});say(' (Plex)');continue}
+  if(S.streamOnly&&!f.stream){say(' (not streaming)');continue}
+  out.push({id:`s:${x.mediaType}:${x.id}`,mid:x.id,tv:x.mediaType==='tv',label,why:'',fr:x.originalLanguage==='fr'?x.id:0,t,s:`${x.mediaType==='tv'?'Series':'Film'} • ${f.season>1?'Season '+f.season:f.date.slice(0,4)}`,d:x.overview||'',big:'https://image.tmdb.org/t/p/w1280'+x.backdropPath,req:!!(x.mediaInfo&&x.mediaInfo.status>1)});say('')}
+ for(const k in S.cache.mon||{})if(Date.now()-S.cache.mon[k].at>864e5)delete S.cache.mon[k];
+ N.log(`month: ${all.length} candidates, ${pool.length} released, in order: ${why.join(' / ')||'none'}`);return out}
+/* The holiday we're close to, if any: [name, first day, last day, TMDB keyword]. */
+function holiday(d=new Date()){
+ const y=d.getFullYear(),t=new Date(y,d.getMonth(),d.getDate()),a=y%19,b=Math.floor(y/100),c=y%100,e=(19*a+b-Math.floor(b/4)-Math.floor((b-Math.floor((b+8)/25)+1)/3)+15)%30,f=(32+2*(b%4)+2*Math.floor(c/4)-e-c%4)%7,g=Math.floor((a+11*e+22*f)/451),n=e+f-7*g+114,easter=new Date(y,Math.floor(n/31)-1,n%31+1);
+ return[['Valentine’s Day',new Date(y,1,7),new Date(y,1,14),"valentine's day"],['Easter',new Date(+easter-6048e5),easter,'easter'],['Halloween',new Date(y,9,8),new Date(y,9,31),'halloween'],['Christmas',new Date(y,10,24),new Date(y,11,28),'christmas'],['New Year',new Date(y,11,29),new Date(y,11,31),"new year's eve"],['New Year',new Date(y,0,1),new Date(y,0,2),"new year's eve"]].find(h=>t>=h[1]&&t<=h[2])||null}
+async function plexHoliday(){
+ const h=holiday(),u=S.users.find(u=>u.mine);if(!h||!u||!u.token||!S.seerr)return[];
+ const w=(await seerr('GET','/search/keyword?query='+encodeURIComponent(h[3])))?.json()?.results?.find(k=>k.name.toLowerCase()===h[3]);if(!w){N.log('holiday: keyword not found');return[]}
+ const pages=await Promise.all([1,2,3,4,5,6].map(p=>seerr('GET',`/discover/movies?page=${p}&sortBy=popularity.desc&keywords=${w.id}`)));
+ const have=pages.flatMap(r=>r&&r.status===200&&r.json()?.results||[]).filter(x=>x.mediaInfo&&x.mediaInfo.status>=4&&x.mediaInfo.ratingKey);
+ const sv=await findServers(u),out=[];
+ // Seerr knows which of them you own. Plex gives the artwork, and the copy from a library that is on.
+ for(const x of have.slice(0,24)){if(out.length>=5)break;const q=await onPlex(x,u,sv);if(q)out.push({...plexSlide(q.s,u,q.m,`${h[0]} on your Plex`),fr:x.originalLanguage==='fr'?x.id:0})}
+ N.log(`holiday: ${h[0]}, ${have.length} owned, ${out.length} kept`);return out}
+/* ---- Quebec: made in Canada, in French ---- */
+async function fromQc(type,id){
+ const c=S.cache.qc||(S.cache.qc={}),k=type+id,h=c[k];if(h&&Date.now()-h[0]<2592e6)return h[1];
+ const r=await seerr('GET',`/${type}/${id}`),d=r&&r.status===200&&r.json();if(!d)return false;
+ const where=[...(d.originCountry||[]),...(d.productionCountries||[]).map(p=>p.iso_3166_1)],ok=d.originalLanguage==='fr'&&where.includes('CA')&&where[0]!=='FR';
+ c[k]=[Date.now(),ok];return ok}
+const QC=[['Crave',/^crave/i],['ICI TOU.TV',/tou\.?\s?tv/i],['illico+',/illico/i]];
+async function qcStreaming(){
+ if(!S.seerr)return[];
+ const get=async p=>{const r=await seerr('GET',p);return r&&r.status===200&&r.json()||null},since=new Date(Date.now()-7884e7).toISOString().slice(0,10),lists=[];
+ for(const type of['tv','movies']){
+  const all=await get(`/watchproviders/${type}?watchRegion=CA`)||[],date=type==='tv'?'firstAirDateGte':'primaryReleaseDateGte';
+  await Promise.all(QC.map(async([name,re])=>{
+   const ids=all.filter(p=>re.test(p.name)).map(p=>p.id);if(!ids.length)return;
+   const base=`/discover/${type}?language=fr&watchRegion=CA&watchProviders=${ids.join('%7C')}&sortBy=popularity.desc`,out=[];
+   // New titles first. If a service has few, its most popular Quebec ones fill in.
+   for(const extra of[`&${date}=${since}`,'']){for(const page of[1,2]){if(out.length>=5)break;
+     for(const x of(await get(`${base}${extra}&page=${page}`))?.results||[]){
+      x.mediaType=type==='tv'?'tv':'movie';if(out.length>=5||!x.backdropPath||(x.mediaInfo&&x.mediaInfo.status>=4)||out.some(y=>y.id===x.id)||S.no.includes(`s:${x.mediaType}:${x.id}`))continue;
+      if(await fromQc(x.mediaType,x.id))out.push(x)}}}
+   N.log(`quebec ${type} ${name}: ${ids.length} provider ids, ${out.length} kept`);lists.push([name,type,out])}))}
+ lists.sort((a,b)=>QC.findIndex(q=>q[0]===a[0])-QC.findIndex(q=>q[0]===b[0])||(a[1]==='tv'?-1:1));
+ const l=[],seen=new Set();for(let i=0;i<5;i++)for(const[name,,out]of lists){const x=out[i];if(x&&!seen.has(x.mediaType+x.id)){seen.add(x.mediaType+x.id);l.push([x,name])}}
+ return l.slice(0,8).map(([x,name])=>{const tv=x.mediaType==='tv';return{id:`s:${x.mediaType}:${x.id}`,mid:x.id,tv,label:`Québec on ${name}`,why:'',fr:x.id,t:x.title||x.name,s:`${tv?'Series':'Film'} • ${(x.releaseDate||x.firstAirDate||'').slice(0,4)}`,d:x.overview||'',big:'https://image.tmdb.org/t/p/w1280'+x.backdropPath,req:!!(x.mediaInfo&&x.mediaInfo.status>1)}})}
+async function qcPlex(){
+ const u=S.users.find(u=>u.mine);if(!u||!u.token||!S.seerr)return[];const all=[];
+ await Promise.all((await findServers(u)).map(async s=>{
+  const d=(await http('GET',s.url+'/library/sections',PH(s.token))).json()?.MediaContainer?.Directory||[];
+  await Promise.all(d.filter(x=>(x.type==='movie'||x.type==='show')&&!off(u.id,`${s.id}:${x.key}`)).map(async x=>{
+   const r=await http('GET',`${s.url}/library/sections/${x.key}/all?type=${x.type==='show'?2:1}&sort=addedAt:desc&includeGuids=1&X-Plex-Container-Start=0&X-Plex-Container-Size=200`,PH(s.token),'',15000);
+   for(const m of r.json()?.MediaContainer?.Metadata||[])if(!m.viewCount&&!m.viewOffset&&!m.viewedLeafCount&&(m.art||m.thumb)&&tmdb(m)&&(!m.Country||m.Country.some(c=>/canada/i.test(c.tag))))all.push({s,m})}))}));
+ const seen=new Set(),l=all.sort((a,b)=>b.m.addedAt-a.m.addedAt).filter(q=>{const k=q.m.guid||q.m.title;return!seen.has(k)&&seen.add(k)}).slice(0,120),out=[];
+ for(let i=0;i<l.length&&out.length<5;i+=8){const ok=await Promise.all(l.slice(i,i+8).map(q=>fromQc(q.m.type==='show'?'tv':'movie',tmdb(q.m))));out.push(...l.slice(i,i+8).filter((q,j)=>ok[j]))}
+ N.log(`quebec plex: ${all.length} possible, ${out.length} kept`);
+ return out.slice(0,5).map(q=>({...plexSlide(q.s,u,q.m,'Québec on your Plex'),fr:tmdb(q.m)}))}
+/* Titles made in Quebec, in French, are described in French: Canadian French first, then any French. Without one, the text stays as it was.
+   Seerr quietly answers in English when it has no French text, so that answer is compared with the English one. */
+async function french(tv,id){
+ const c=S.cache.fr||(S.cache.fr={}),k=(tv?'tv':'movie')+id,h=c[k];if(h&&Date.now()-h.at<(h.d?2592e6:1728e5))return h;
+ const get=async l=>{const r=await seerr('GET',`/${tv?'tv':'movie'}/${id}?language=${l}`);return r&&r.status===200&&r.json()||null};
+ const en=await get('en');if(!en)return null;const has=q=>q&&q.overview&&q.overview.trim()!==(en.overview||'').trim();
+ let f=await get('fr-CA');if(!has(f))f=await get('fr');
+ return c[k]={at:Date.now(),t:en.originalTitle||en.originalName||'',d:has(f)?f.overview:''}}
+async function inFrench(l){
+ await Promise.all((l||[]).filter(x=>x.fr).map(async x=>{try{const tv=x.tv,id=x.fr;if(!await fromQc(tv?'tv':'movie',id))return;const f=await french(tv,id);if(!f)return;if(f.t)x.t=f.t;if(f.d)x.d=f.d}catch(e){N.log('french '+e)}}));
+ const n=(l||[]).filter(x=>x.fr);if(n.length)N.log('french: '+n.map(x=>`${x.t} ${S.cache.fr?.[(x.tv?'tv':'movie')+x.fr]?.d?'yes':'no text'}`).join(' / '));return l}
+/* early is called with what is ready so far, each time one of the lists arrives. */
+async function suggest(early){
+ const got=[null,null,null,null,null,null];
+ await Promise.all([S.seerr&&seerrRow,S.newOn&&plexNew,S.holOn&&plexHoliday,S.qcOn&&qcStreaming,S.qcOn&&qcPlex,S.seerr&&bigMonth].map((f,i)=>f&&f().then(inFrench).then(r=>{got[i]=r;if(early&&r&&r.length)early(mix(got))},e=>N.log('suggest '+e))));
+ return got.some(Boolean)?mix(got):null}
+function mix([a,b,c,q,p,m]){
+ if(!a&&!b&&!c&&!q&&!p&&!m)return null;
+ // Deal them out in turns, so no kind bunches up. The first list to have a title keeps it.
+ const out=[],ids=new Set(),take=(l,n)=>(l||[]).filter(x=>{const k=(x.tv?'t':'m')+x.t.toLowerCase();return!ids.has(x.id)&&!ids.has(k)&&ids.add(x.id)&&ids.add(k)}).slice(0,n);
+ // The month's three biggest releases come first, then the biggest title on your Plex.
+ out.push(...take(m,3));const top=take(b,1);out.push(...top);const hol=take(c,3),pq=take(p,2),neu=take(b,4),sq=take(q,4),se=take(a,6);
+ for(let i=0;i<6;i++){if(se[i])out.push(se[i]);if(sq[i])out.push(sq[i]);if(neu[i])out.push(neu[i]);const x=i%2?pq[(i-1)/2]:null;if(hol[i])out.push(hol[i]);if(x)out.push(x)}
+ return out}
+
+/* ---- refresh ---- */
+/* The apps of last time are drawn at once when the TV starts, and checked right after. */
+let APPS=S.cache.apps||[],INS=[],busy=false,last=0;
+/* Every row shows up as soon as it's ready. None of them waits for the slowest one. */
+let again=false,finding=false;
+// New content waits for a pause in the presses, so rows are never rebuilt under a moving selection.
+let later=0;const redraw=()=>{clearTimeout(later);if(stack.length)return;const w=pressedAt+700-performance.now();if(w>0)later=setTimeout(redraw,w);else draw()};
+async function refresh(force){
+ if(!S.setup)return;if(busy){if(force)again=true;return}if(!force&&Date.now()-last<20000)return;busy=true;last=Date.now();
+ try{
+  finding=S.sgOn&&!S.cache.sg.length&&!!(S.seerr||S.token);await seedLibs();redraw();heroSig='';hero();
+  const sugg=suggestions();
+  await Promise.all(S.users.filter(u=>u.on&&S.token).map(async u=>{const r=await plexRow(u).catch(e=>{N.log('row '+e);return null});if(r)S.cache.cw[u.id]=r;else if(!S.cache.cw[u.id])S.cache.cw[u.id]=[];redraw()}));save();
+  // The rows can refresh again while the suggestions are still being picked.
+  busy=false;if(again){again=false;refresh(true)}
+  await sugg}
+ catch(e){console.log('refresh '+e);busy=false}
+ redraw()}
+let picking=false;
+async function suggestions(){
+ if(picking||!S.sgOn||(!S.seerr&&!S.token)||(Date.now()-(S.cache.sgAt||0)<72e5&&S.cache.sg.length))return;
+ // -1 means being picked. A setting that changes meanwhile puts it back to 0, and then they are picked again.
+ picking=true;S.cache.sgAt=-1;const first=!S.cache.sg.length;let ok=false;
+ const put=l=>{const now=slide()?.id;S.cache.sg=l;si=Math.max(0,sgs().findIndex(x=>x.id===now));redraw();heroSig='';hero()};
+ try{
+  // The first time, there is nothing to show yet, so new titles join the ones already on screen as they are found.
+  const r=await suggest(first?l=>{const have=new Set(S.cache.sg.map(x=>x.id));put([...S.cache.sg,...l.filter(x=>!have.has(x.id))])}:null);
+  if(r){put(r);ok=true}}
+ catch(e){N.log('suggestions '+e)}
+ picking=false;finding=false;heroSig='';hero();const redo=S.cache.sgAt===0;if(!redo)S.cache.sgAt=ok?Date.now():0;save();if(redo)return suggestions()}
+async function loadApps(){const r=await call(i=>N.apps(i));APPS=r.json()||APPS;S.cache.apps=APPS;
+ const ids=APPS.map(a=>a.id),fresh=APPS.filter(a=>!S.order.includes(a.id)).sort((a,b)=>(b.id===PLEXAPP)-(a.id===PLEXAPP)||a.label.localeCompare(b.label)).map(a=>a.id);
+ S.order=[...S.order.filter(i=>ids.includes(i)),...fresh];seedApps();save();redraw()}
+const PLEXAPP='com.plexapp.android';
+const loadInputs=()=>{try{INS=JSON.parse(N.inputs()).filter(i=>i.state!==2).sort((a,b)=>a.label.localeCompare(b.label,undefined,{numeric:true}))}catch{}};
+
+/* ---- home ---- */
+let cur=null,lastId='',stack=[],shown='';
+const apps=()=>S.order.filter(i=>!S.hide.includes(i)).map(i=>APPS.find(a=>a.id===i)).filter(Boolean);
+const watching=()=>S.cwOn?S.users.filter(u=>u.on):[];
+const cws=u=>{const seen=new Set();   // switched-on libraries only, and never the same episode twice
+ return(S.cache.cw[u]||[]).filter(x=>{if((S.own&&S.own.length&&!S.own.includes(x.sid))||off(u,x.lib)||S.gone.includes(x.id+'@'+Math.round(x.at)))return false;const k=x.guid||x.t+'|'+x.s;return!seen.has(k)&&seen.add(k)}).slice(0,25)};
+const sgs=()=>S.sgOn?S.cache.sg.filter(x=>!S.no.includes(x.id)):[];
+const find=id=>S.users.flatMap(u=>S.cache.cw[u.id]||[]).find(x=>x.id===id)||S.cache.sg.find(x=>x.id===id);
+const left=x=>x.at>0&&x.len?`${Math.max(1,Math.round(x.len-x.at))} min left`:x.len?`${Math.round(x.len)} min`:'';
+/* Poster view shows the show's cover. Without one, the wide picture is cropped to fit. */
+const card=x=>`<button class="card${S.cwPoster?' post':''}" data-id="${esc(x.id)}" data-a="plex"><span class="pic">${(S.cwPoster&&x.poster)||x.pic?`<img src="${esc(S.cwPoster&&x.poster||x.pic)}" alt="">`:''}${x.at>0&&x.len?`<span class="bar"><i style="width:${Math.min(100,x.at/x.len*100)}%"></i></span>`:''}</span><span class="lab">${esc(x.t)}<small>${esc([x.s.startsWith('S')?x.s.split(' • ')[0]:'',left(x)].filter(Boolean).join(' • '))}</small></span></button>`;
+const sec=(t,s,b)=>`<section class="sec"><h2>${t}${s?` <small>${esc(s)}</small>`:''}</h2><div class="r${b.includes('class="card')?' tall':''}" data-r>${b}</div></section>`;
+const X=window.Extra,LOGOS=[
+ ['youtube','YouTube','#fff',0.3],
+ ['youtube-music','YouTube Music','#0f0f0f',0.55],
+ ['youtube-kids','YouTube Kids','#fff',0.5],
+ ['youtube-tv','YouTube TV','#fff',0.5],
+ ['netflix','Netflix','#000',0.27],
+ ['prime-video','Prime Video','#fff',0.42],
+ ['disney-plus','Disney+','#0b1c44',0.8],
+ ['apple-tv','Apple TV','#000',0.7],
+ ['hbo-max','HBO Max','#000',0.85],
+ ['hbo','HBO','#000',0.55],
+ ['paramount-plus','Paramount+','#0064ff',0.5],
+ ['hulu','Hulu','#0b0c0f',0.85],
+ ['peacock','Peacock','#fff',0.42],
+ ['tubi','Tubi','#7408ff',0.85],
+ ['pluto-tv','Pluto TV','#000',0.9],
+ ['crunchyroll','Crunchyroll','#ff5e00',0.5],
+ ['mubi','Mubi','#001489',0.4],
+ ['shudder','Shudder','#000',0.55],
+ ['starz','Starz','#000',0.85],
+ ['discovery-plus','Discovery+','#0a1550',0.7],
+ ['cbc-gem','CBC Gem','#e6182d',0.55],
+ ['cbc','CBC','#fff',0.55],
+ ['bbc-iplayer','BBC iPlayer','#0f0f0f',0.5],
+ ['sling','Sling TV','#fff',0.85],
+ ['fubo','Fubo','#0b0c0f',0.75],
+ ['dazn','DAZN','#0c161c',0.55],
+ ['espn','ESPN','#fff',0.55],
+ ['f1','F1','#e10600',0.75],
+ ['nba','NBA','#fff',0.6],
+ ['nhl','NHL','#000',0.6],
+ ['plex','Plex','#1f2326',0.8],
+ ['plexamp','Plexamp','#1f2326',0.55],
+ ['jellyfin','Jellyfin','#0b0b1a',0.55],
+ ['emby','Emby','#101010',0.55],
+ ['kodi','Kodi','#10181d',0.55],
+ ['vlc','VLC','#fff',0.55],
+ ['infuse','Infuse','#17120e',0.55],
+ ['stremio','Stremio','#120f22',0.55],
+ ['seerr','Seerr','#111827',0.55],
+ ['spotify','Spotify','#121212',0.27],
+ ['apple-music','Apple Music','#fff',0.55],
+ ['tidal','Tidal','#000',0.4],
+ ['deezer','Deezer','#0f0d13',0.5],
+ ['amazon-music','Amazon Music','#0c1b33',0.85],
+ ['qobuz','Qobuz','#fff',0.55],
+ ['soundcloud','SoundCloud','#f50',0.5],
+ ['pandora','Pandora','#fff',0.5],
+ ['tunein','TuneIn','#14d8cc',0.5],
+ ['iheartradio','iHeartRadio','#fff',0.55],
+ ['audible','Audible','#121212',0.5],
+ ['twitch','Twitch','#9146ff',0.55],
+ ['tiktok','TikTok','#000',0.55],
+ ['vimeo','Vimeo','#1ab7ea',0.5],
+ ['dailymotion','Dailymotion','#0d0d0d',0.5],
+ ['facebook','Facebook','#fff',0.6],
+ ['steam','Steam','#171a21',0.6],
+ ['moonlight','Moonlight','linear-gradient(29deg,#1f1f1f,#3e3e3e)',0.60],
+ ['xbox','Xbox','#107c10',0.6],
+ ['playstation','PlayStation','#0070d1',0.55],
+ ['nvidia','NVIDIA','#0b0b0b',0.5],
+ ['google-play','Google Play','#fff',0.55],
+ ['google-photos','Google Photos','#fff',0.6],
+ ['chrome','Chrome','#fff',0.6],
+ ['firefox','Firefox','#20123a',0.6],
+ ['home-assistant','Home Assistant','#fff',0.6],
+ ['speedtest','Speedtest','#141526',0.55],
+ ['tailscale','Tailscale','#1f1e1e',0.55],
+ ['proton-vpn','Proton VPN','#1b1340',0.55],
+ ['surfshark','Surfshark','#1c1c28',0.55]];
+/* An app's picture. S.icon holds the ones you changed: {b} is a logo that comes with the launcher, {f} a whole picture and {i} a small icon with its own colour and name, both kept in the icons folder. */
+const lost=new Set(),logoPic=([f,,c,h])=>`<span class="pic lg" style="background:${c}"><img src="icons/${f}.svg" style="height:${h*100}%" alt=""></span>`;
+const appPic=a=>`<span class="pic"${a.banner?'':` style="background:${esc(a.color)}"`}>${a.banner?`<img src="${esc(a.banner)}" alt="">`:`<span class="ic"><img src="${esc(a.icon)}" alt=""><span>${esc(a.label)}</span></span>`}</span>`;
+function pic(a){
+ const c=S.icon[a.id],l=c&&c.b&&LOGOS.find(l=>l[0]===c.b);if(!c||lost.has(a.id)||(c.b&&!l))return appPic(a);if(l)return logoPic(l);
+ const u=X.iconDir()+(c.f||c.i);return appPic(c.f?{banner:u}:{icon:u,color:c.c,label:c.l}).replace('<img ',`<img onerror="lost.add('${esc(a.id)}');draw()" `)}
+/* The app's name under its picture: never, only on the selected app, or always. Its line is there in both last cases, so nothing moves. */
+const LABS={hide:'Hide',hover:'Show on hover',show:'Show'},labs=()=>LABS[S.appLab]?S.appLab:'hide';
+const tile=a=>{const l=labs();return`<button class="app${l==='hide'?'':' lb '+l}" data-a="app" data-id="${esc(a.id)}" aria-label="${esc(a.label)}">${pic(a)}${l==='hide'?'':`<span class="lab">${esc(a.label)}</span>`}</button>`};
+let html='',moving=null;
+const SZ=['Small','Medium','Large','Extra large'],W={app:[10,12,14,16.5],cw:[15.5,19,22.5,26],post:[8.5,10,11.5,13.5],inp:[10,12,14,16.5]};
+/* Posters are tall, so they stay smaller when their row sits first, under the suggestion's text. */
+const POST1=[7.5,8.5,9.3,10];let postTop=false;
+/* The rows from top to bottom: apps, inputs, and one for each Plex profile, by its id. A profile that is new goes below the other profiles.
+   Rows that are switched off keep their place. plexFirst is the older setting, used until the rows are moved. */
+function rowOrder(){
+ const us=S.users.map(u=>u.id),l=(S.rows.length?S.rows:S.plexFirst?[...us,'apps','inp']:['apps',...us,'inp']).filter(k=>k==='apps'||k==='inp'||us.includes(k));
+ for(const k of['apps',...us,'inp'])if(!l.includes(k)){if(k==='apps')l.unshift(k);else if(k==='inp')l.push(k);else{const i=Math.max(l.findLastIndex(q=>us.includes(q)),us.some(q=>l.includes(q))?-1:l.indexOf('apps'));l.splice(i+1,0,k)}}
+ return l}
+const insOn=()=>INS.filter(i=>!S.hide.includes(i.id)),rowsOn=()=>rowOrder().filter(k=>k==='apps'?apps().length:k==='inp'?S.inOn&&insOn().length:watching().some(u=>u.id===k));
+const sizes=()=>{for(const k in W)$('#tv').style.setProperty('--w'+k,(k==='post'&&postTop?POST1:W[k])[S.size[k==='post'?'cw':k]??1]+'em')};
+function draw(id=lastId){
+ if(moving)return;
+ const w=watching(),A=apps().length?sec('Your apps','',apps().map(tile).join('')):'',
+  P=Object.fromEntries(w.filter(u=>cws(u.id).length||(S.setup&&!S.cache.cw[u.id])).map(u=>[u.id,sec('Continue watching',w.length>1?`Plex • ${u.name}`:'Plex',cws(u.id).map(card).join('')||`<div class="card wait${S.cwPoster?' post':''}"><span class="pic"></span></div>`.repeat(5))])),
+  ins=insOn(),G=S.inOn&&ins.length?sec('Inputs','',ins.map(i=>`<button class="inp" data-a="inp" data-id="${esc(i.id)}"><span>${esc(S.name[i.id]||i.label)}</span><i><svg viewBox="0 0 24 24"><path d="M9 4h11v16H9M3 12h11M10 8l4 4-4 4"/></svg></i></button>`).join('')):'';
+ const l=rowOrder().map(k=>[k,k==='apps'?A:k==='inp'?G:P[k]]).filter(q=>q[1]),h=l.map(q=>q[1]).join(''),pt=!!l.length&&l[0][0] in P;if(pt!==postTop){postTop=pt;sizes()}
+ $('#pr').innerHTML=S.users.filter(u=>u.on).slice(0,4).map(u=>`<button class="av" data-a="jump" data-id="u:${esc(u.id)}" aria-label="${esc(u.name)}">${face(u)}<b><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></b></button>`).join('')+ADD;
+ const me=S.users.find(u=>u.mine);$('#ava').innerHTML=me?face(me):PERSON;
+ // Rows keep their place by name, and a title that has gone hands over to its neighbour in the same row.
+ const was=cur&&cur.closest('.r'),key=was&&rowKey(was),n=was?[...was.querySelectorAll('button')].indexOf(cur):0,fresh=h!==html;
+ if(fresh){const pad=$('#pad');pad.classList.add('cut');requestAnimationFrame(()=>requestAnimationFrame(()=>pad.classList.remove('cut')));const keep={};document.querySelectorAll('.r').forEach(r=>keep[rowKey(r)]=at(r));html=h;$('#pad').innerHTML=h;document.querySelectorAll('.r').forEach(r=>{const x=keep[rowKey(r)];if(x){r.scrollLeft=x;r._to=r.scrollLeft}})}
+ if(stack.length)return;
+ let e=byId(id);if(!e&&id===lastId&&key){const r=[...document.querySelectorAll('.r')].find(r=>rowKey(r)===key),b=r?[...r.querySelectorAll('button')]:[];e=b[Math.min(n,b.length-1)]}
+ e=e||$('#pad button')||$('#ic button');const r=e.closest('.r'),x=r&&at(r);
+ go(e,fresh||e!==cur,!!r&&e.offsetLeft>=x-2&&e.offsetLeft+e.offsetWidth<=x+r.clientWidth+2)}
+const home=()=>{draw();go($('#pad button')||$('#ic button'),true)};
+const byId=id=>[...document.querySelectorAll('#home [data-id]')].find(e=>e.dataset.id===id);
+const COL=['#1d25e8','#c2410c','#0f8a5f','#8b2fc9','#b3164b','#0e7490'];
+const face=u=>u.pic?`<img src="${esc(u.pic)}" alt="">`:`<u style="background:${COL[Math.max(0,S.users.indexOf(u))%COL.length]}">${esc(u.name[0])}</u>`;
+/* Move mode: the tile is picked up and stays put on screen while the row glides underneath it. */
+function lift(id){
+ drop();draw(id);const e=byId(id),a=APPS.find(a=>a.id===id);if(!e)return;moving={e,order:[...S.order],name:a?a.label:''};
+ e.insertAdjacentHTML('beforeend','<i class="ch l"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></i><i class="ch r2"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></i>');
+ e.classList.add('mv');e.closest('.sec').classList.add('mvs');$('#in').classList.add('moving');settle(e);place()}
+function place(){
+ const e=moving.e,all=[...e.parentNode.children],i=all.indexOf(e);
+ e.closest('.sec').querySelector('h2').innerHTML=`Moving ${esc(moving.name)} <small>${i+1} of ${all.length}</small>`;
+ e.querySelector('.l').style.opacity=i?1:.25;e.querySelector('.r2').style.opacity=i<all.length-1?1:.25}
+/* Jump to the new layout, then play every visible tile from where it was: one smooth motion. */
+function settle(e,change){
+ const row=e.parentNode,tiles=()=>[...row.children].filter(t=>{const q=t.getBoundingClientRect();return q.right>-innerWidth*.3&&q.left<innerWidth*1.3});
+ const was=new Map(tiles().map(t=>[t,t.getBoundingClientRect().left]));if(change)change();
+ const step=e.offsetWidth+1.5*EM();row.scrollLeft=e.offsetLeft-4.6*EM()-2*step;
+ for(const t of tiles()){const x=was.get(t);if(x===undefined)continue;const d=x-t.getBoundingClientRect().left;if(Math.abs(d)>1)t.animate([{translate:`${d}px 0`},{translate:'0 0'}],{duration:240,easing:'cubic-bezier(.2,.8,.2,1)'})}}
+function carry(k){
+ const e=moving.e;
+ if(k==='ArrowLeft'||k==='ArrowRight'){const n=k==='ArrowLeft'?e.previousElementSibling:e.nextElementSibling;
+  if(!n){e.animate([{translate:'0 0'},{translate:k==='ArrowLeft'?'-.7em 0':'.7em 0'},{translate:'0 0'}],{duration:220});return}
+  settle(e,()=>k==='ArrowLeft'?e.parentNode.insertBefore(e,n):e.parentNode.insertBefore(n,e));return place()}
+ if(k!=='OK'&&k!=='Back')return;
+ if(k==='OK'){const v=[...e.parentNode.children].map(b=>b.dataset.id);S.order=[...v,...S.order.filter(i=>!v.includes(i))];save()}else S.order=moving.order;
+ moving=null;html='';$('#in').classList.remove('moving');draw(e.dataset.id)}
+const PERSON=`<svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c1-4 4-6 8-6s7 2 8 6"/></svg>`,ADD=`<button id="pa" data-a="add" data-id="add" aria-label="Add a profile"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.6"/><path d="M2.5 19v-1.5c0-2.2 3-3.5 6.5-3.5s6.500 1.300 6.500 3.500V19zM19 7.500v6M16 10.500h6"/></svg></button>`;
+const layer=()=>stack.length?$('#'+stack[stack.length-1]):$('#home');
+
+let si=0,spin=0,heroSig='';
+const slide=()=>{const l=sgs();return l.length?l[si%l.length]:null};
+/* Small white marks that show where a big suggestion comes from. */
+const LOGO={};
+async function loadLogos(){for(const[k,from]of[['plex',PLEXAPP],['seerr',S.seerr&&S.seerr+'/android-chrome-192x192.png']])if(from){const r=await call(i=>N.logo(i,from));if(r.status)LOGO[k]=r.json()}heroSig='';hero()}
+const logo=k=>LOGO[k]?`<img src="${esc(LOGO[k].src)}" alt="${k==='plex'?'Plex':'Seerr'}">`:'';
+/* art is the picture on its way. swift skips the fade, for when nobody can see it. */
+let art=0,swift=false;
+function hero(){
+ if($('#home').classList.contains('dn'))return;
+ const c=lastId.startsWith('c:')&&find(lastId),x=c||slide(),l=sgs();
+ const sig=(x?x.id+(x.req?1:0):finding?'finding':'')+'|'+l.length+'|'+(c?1:0)+l.indexOf(x)+(S.sgLine?'-':'');if(sig===heroSig)return;heroSig=sig;
+ const w8=!x&&finding;$('#hr').style.display=slide()||w8?'':'none';$('#hero').style.visibility=x||w8?'':'hidden';$('#go').style.display=x?'':'none';
+ const lk=x&&(c||x.plex)?'plex':'seerr';$('#src').style.setProperty('--lw',LOGO[lk]?(LOGO[lk].ratio*.8+.34).toFixed(2)+'em':'0em');$('#src').innerHTML=x?logo(lk)+`<span>${esc(c?'Continue watching':x.label?x.label:x.plex?x.why:x.why?`Because you watched ${x.why}`:'Popular now')}</span>`:'';$('#go').textContent=x&&x.plex?'Watch in Plex':'View and request';
+ $('#hero h1').textContent=x?x.t:w8?'Finding suggestions for you…':'';const[p1,p2]=document.querySelectorAll('#hero p');p1.textContent=x?x.s+(x.req?' • Requested':''):w8?'This only takes a while the first time.':'';p2.textContent=x?x.d:'';
+ $('#dots').innerHTML=c||!x||l.length<2?'':`<b>${l.indexOf(x)+1}</b><span>/</span><span>${l.length}</span>${S.sgLine?'<u></u>':''}`;line0();
+ // Beside the big version of a suggestion, the counter sits level with its button.
+ const G=$('#go'),D=$('#dots');if(D.offsetHeight)D.style.setProperty('--dy',Math.round($('#hero').offsetTop+G.offsetTop+G.offsetHeight/2+innerHeight*.1-D.offsetTop-D.offsetHeight/2)+'px');
+ const k=x?x.id:'rest';if(k===shown)return;shown=k;
+ const B=$('#bd'),e=document.createElement('div');
+ const put=()=>{if(shown!==k)return;if(swift)return B.replaceChildren(e);B.append(e);const old=()=>{while(e.previousSibling)e.previousSibling.remove()};e.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'}).onfinish=old};
+ if(!x||!x.big)return put();
+ const i=new Image();i.src=x.big;e.append(i);art=i.decode().then(put,()=>{i.remove();put()})}
+const turn=d=>{const l=sgs().length;if(l<2)return;si=(si+d+l)%l;
+ const b=$('#slide'),me=++spin,off=v=>({opacity:0,transform:`translateX(${v}em)`}),on={opacity:1,transform:'none'};
+ b.animate([on,off(-4*d)],{duration:160,easing:'ease-in',fill:'forwards'}).onfinish=()=>{if(me!==spin)return;hero();b.getAnimations().forEach(q=>q.cancel());b.animate([off(4*d),on],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'})}};
+let idle=0,visible=true;
+/* The line under the counter fills up until the next suggestion, and stands still whenever the carousel does. */
+let was1=0;const line1=(v,ms)=>{const e=$('#dots u');if(e){if(ms&&v<was1){line1(0,0);e.offsetWidth}was1=v;e.style.transition=ms?`transform ${ms}ms linear`:'none';e.style.transform=`scaleX(${Math.min(1,v/S.every)})`}},line0=()=>line1(idle,0);
+/* The next picture loads ahead of time, so title and artwork change together. */
+let next=null;
+function preload(){const l=sgs(),x=l.length>1&&l[(si+1)%l.length];if(!x||!x.big||(next&&next.id===x.id))return;const i=new Image();next={id:x.id,i,ok:false};const n=next;i.src=x.big;i.decode().catch(()=>{}).then(()=>{n.ok=true})}
+setInterval(()=>{if(!visible||stack.length||moving||lastId.startsWith('c:')||$('#home').classList.contains('dn'))return;
+ idle+=.5;line1(idle+.5,500);preload();if(idle>=S.every&&(!next||next.ok||idle>=S.every+4)){idle=0;turn(1)}},500);
+
+const EM=()=>innerWidth*.013;
+/* Each row keeps its own place. Coming into a row lands on the item last used there, or else on the one at its left edge, and the row doesn't scroll. */
+const used={},rowKey=r=>r.closest('.sec')?.querySelector('h2')?.textContent||'',at=r=>r._to??r.scrollLeft;
+function entry(r){
+ const bs=[...r.querySelectorAll('button')],x=at(r),seen=b=>b.offsetLeft>=x-2&&b.offsetLeft+b.offsetWidth<=x+r.clientWidth+2,was=bs.find(b=>b.dataset.id===used[rowKey(r)]);
+ if(was&&seen(was))return was;const edge=b=>Math.abs(b.offsetLeft-x-4.6*EM());return bs.reduce((a,b)=>edge(b)<edge(a)-2?b:a)}
+function go(el,still,stay){
+ if(!el)return;if(cur)cur.classList.remove('on');cur=el;el.classList.add('on');
+ const how=still?'auto':'smooth',r=el.closest('.r');
+ if(r){used[rowKey(r)]=el.dataset.id;if(!stay){const to=Math.min(Math.max(0,el.offsetLeft-4.6*EM()),r.scrollWidth-r.clientWidth);r._to=to;if(Math.abs(r.scrollLeft-to)>1)r.scrollTo({left:to,behavior:how})}}
+ const side=el.closest('.side,.wide');if(side)side.scrollTop=el.offsetTop-side.clientHeight/2;
+ if(!stack.length){lastId=el.dataset.id;
+  const R=$('#pad'),H=$('#home'),s=el.closest('.sec'),dn=!!s&&s!==$('.sec'),pf=lastId==='who'||!!el.closest('#pr');
+  H.classList.toggle('dn',dn);$('#in').classList.toggle('low',dn);H.classList.toggle('pf',pf);H.classList.toggle('hx',lastId==='slide');H.classList.toggle('dim',pf||!!el.closest('#ic'));
+  // Only this one layer moves, so the TV never has to lay the page out again mid-slide.
+  const em=EM(),gap=s&&!s.nextElementSibling?3.5*em:em,y=dn?7.6*em-Math.max(0,s.offsetTop+s.offsetHeight+gap-(innerHeight-7.6*em)):lastId==='slide'?innerHeight*.825:Math.min(innerHeight*.575,s&&s.querySelector('.post')?innerHeight-s.offsetTop-s.offsetHeight+.4*em:1e9);
+  R.classList.toggle('still',!!still);R.style.transform=`translate3d(0,${Math.round(y)}px,0)`;hero()}}
+function move(k){
+ // Only flipping through by hand restarts the wait. Browsing the rows doesn't.
+ if(!stack.length&&lastId==='slide'&&/Left|Right/.test(k)){idle=0;return turn(k==='ArrowLeft'?-1:1)}
+ // Rows with a few choices change with left and right, as well as with OK.
+ if(cur&&cur.classList.contains('lr')&&/Left|Right/.test(k))return void act(cur,k==='ArrowLeft'?-1:1);
+ const L=layer(),rows=[...L.querySelectorAll('[data-r]')].filter(r=>r.offsetParent&&(r.id!=='pr'||$('#home').classList.contains('pf'))&&r.querySelector('button')),ri=rows.findIndex(r=>r.contains(cur));
+ if(ri<0)return go(L.querySelector('button'));
+ const bs=[...rows[ri].querySelectorAll('button')],i=bs.indexOf(cur);
+ if(k==='ArrowLeft')return go(bs[i-1]);if(k==='ArrowRight')return go(bs[i+1]);
+ const t=rows[ri+(k==='ArrowUp'?-1:1)];if(!t)return;
+ if(cur.closest('.ppl'))return go(t.querySelector('button'));
+ if(t.id==='hr')return go($('#slide'));if(t.id==='top')return go($(cur.closest('#pr')?'#ava':'#ic button:last-child'));if(t.id==='pr')return go($('#pr button'));
+ if(t.classList.contains('r'))return go(entry(t),false,true);
+ const x=cur.getBoundingClientRect(),m=x.left+x.width/2,d=b=>{const q=b.getBoundingClientRect();return Math.abs(q.left+q.width/2-m)};
+ go([...t.querySelectorAll('button')].reduce((a,b)=>d(b)<d(a)?b:a))}
+
+/* ---- layers ---- */
+let item=null,mid='';
+const show=(id,h,f=0)=>{const e=$('#'+id);e.innerHTML=h;if(!stack.includes(id))stack.push(id);e.classList.add('open');const b=e.querySelectorAll('button');go(b[f]||b[0])};
+const drop=()=>{stack.forEach(i=>$('#'+i).classList.remove('open'));stack=[]};
+function back(){
+ if(stack[stack.length-1]==='setup'&&!S.setup){if(step>1)setup(step-1);return}
+ if(!stack.length){if(lastId!==$('#pad button')?.dataset.id)go($('#pad button')||$('#ic button'));return}
+ polling=0;if(stack[stack.length-1]==='set'&&trail.length)return upPage();
+ const top=stack.pop();$('#'+top).classList.remove('open');if(top==='snd'){sending(false);if(stack.includes('ico'))return go($('#ico [data-a=isend]'))}draw()}
+const line=(a,t,s,v)=>row(a,t,s,v?`<em>${esc(v)}</em>`:'');
+const IC={sg:'<path d="M12 3.500l2.300 5.700 5.700 2.300-5.700 2.300L12 19.500l-2.300-5.700L4 11.500l5.700-2.300z"/>',apps:'<path d="M4.500 4.500h6v6h-6zM13.500 4.500h6v6h-6zM4.500 13.500h6v6h-6zM13.500 13.500h6v6h-6z"/>',cw:'<circle cx="12" cy="12" r="8.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z"/>',inp:'<path d="M9 5h11v14H9M3.500 12H14M10.500 8.500L14 12l-3.500 3.500"/>',order:'<path d="M4 6h16M4 12h16M4 18h16"/>',acc:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/>',home:'<path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',about:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.700v.01"/>'};
+const icon=k=>k?`<i class="ico"><svg viewBox="0 0 24 24">${IC[k]}</svg></i>`:'';
+const row=(a,t,s,end,ico='',cls='')=>`<div data-r><button class="${cls}" data-a="${esc(a)}">${ico}<span>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</span>${end||''}</button></div>`;
+const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
+const link=(p,t,s,k)=>row('pg:'+p,t,s,CHEV,icon(k)), tog=(a,t,s,on,ico)=>row(a,t,s,`<i class="sw${on?' yes':''}"></i>`,ico),
+ pick=(a,t,s,v,ico)=>row(a,t,s,`<em class="pk">${esc(v)}</em>`,ico,'lr'), head=t=>`<h3>${esc(t)}</h3>`, note=t=>`<p>${esc(t)}</p>`;
+const size=k=>pick('z:'+k,'Card size','',SZ[S.size[k]??1]);
+const onUsers=()=>S.users.filter(u=>u.on), names=l=>l.map(x=>x.name).join(', ');
+const hidden=()=>S.hide.map(i=>APPS.find(a=>a.id===i)||INS.find(a=>a.id===i)).filter(Boolean);
+const rowName=k=>{const u=S.users.find(u=>u.id===k);return k==='apps'?['Apps','',icon('apps')]:k==='inp'?['Inputs','',icon('inp')]:['Continue watching',u?u.name:'',u?`<i class="face">${face(u)}</i>`:'']};
+const GRIP='<i class="grip"><svg viewBox="0 0 24 24"><path class="g1" d="M7 9l5-5 5 5"/><path class="g2" d="M7 15l5 5 5-5"/></svg></i>';
+/* Moving a row in Launcher settings works like moving an app: OK picks it up, up and down carry it, OK places it and Back puts it back. */
+let rowUp=null;
+const ends=()=>{const l=[...rowUp.d.parentNode.querySelectorAll('[data-a^="ro:"]')],i=l.indexOf(cur);cur.querySelector('.g1').style.opacity=i?1:.25;cur.querySelector('.g2').style.opacity=i<l.length-1?1:.25};
+function pickUp(k){settings('ro:'+k);const d=cur.parentNode;rowUp={k,d,at:[...d.parentNode.children].indexOf(d)};cur.classList.add('up');$('#set .bdy').classList.add('lifted');ends()}
+function carryRow(k){
+ const{d}=rowUp,up=k==='ArrowUp';
+ if(up||k==='ArrowDown'){const n=up?d.previousElementSibling:d.nextElementSibling;
+  if(!n||!n.matches('[data-r]')){d.animate([{translate:'0 0'},{translate:up?'0 -.4em':'0 .4em'},{translate:'0 0'}],{duration:200});return}
+  const all=[d,n],was=all.map(e=>e.offsetTop);up?n.before(d):n.after(d);
+  all.forEach((e,i)=>e.animate([{translate:`0 ${was[i]-e.offsetTop}px`},{translate:'0 0'}],{duration:180,easing:'cubic-bezier(.2,.8,.2,1)'}));
+  const side=d.closest('.side');side.scrollTop=cur.offsetTop-side.clientHeight/2;return ends()}
+ if(k!=='OK'&&k!=='Back')return;
+ // The rows on screen trade places among themselves, so one that is switched off stays where it was.
+ if(k==='OK'){const v=[...d.parentNode.querySelectorAll('[data-a^="ro:"]')].map(b=>b.dataset.a.slice(3));S.rows=rowOrder().map(q=>v.includes(q)?null:q);let i=0;S.rows=S.rows.map(q=>q===null?v[i++]:q);save()}
+ const f='ro:'+rowUp.k;rowUp=null;draw();settings(f)}
+/* Quick settings, for when Google's own panel is gone with its home app. Each screen lists where it can be, best first, because every maker puts it somewhere else. Only the ones this TV has are shown. */
+const PAGES={
+ main:['Launcher settings',()=>head('Home screen')+link('sg','Suggestions',S.sgOn?'On':'Off','sg')+link('apps','Apps',hidden().length?`${hidden().length} hidden`:'','apps')+link('cw','Continue watching',S.cwOn?names(onUsers())||'No profiles on':'Off','cw')+link('inp','Inputs',S.inOn?'On':'Off','inp')+link('rows','Row order',(k=>k?`${rowName(k)[0]} first`:'')(rowsOn()[0]),'order')+
+  head('General')+tog('t:h24','24-hour clock','',S.h24,icon('clock'))+row('home','Home button',N.homeOn()?'Opens this launcher':'Still opens Google TV',CHEV,icon('home'))+link('acc','Accounts','Plex and Seerr','acc')+link('about','About Homy TV','Version '+VERSION,'about')],
+ cw:['Continue watching',()=>tog('t:cwOn','Show on home screen','',S.cwOn)+(S.cwOn?link('users','Profiles',names(onUsers())||'None on')+link('libs','Libraries','Choose what fills the rows')+pick('t:cwPoster','Card style','',S.cwPoster?'Posters':'Title cards')+size('cw')+pick('t:direct','Opening a show',S.direct?'Asks Plex for that show':'Opens Plex like its icon does',S.direct?'Show':'Plex'):'')],
+ rows:['Row order',()=>note('Press OK on a row, then move it up or down.')+rowsOn().map(k=>{const[t,n,i]=rowName(k);return row('ro:'+k,t,n,GRIP,i)}).join('')],
+ users:['Profiles',()=>note('Each profile you turn on gets its own row.')+S.users.map(u=>tog('u:'+u.id,u.name,u.bad?'Needs to sign in again':u.lock&&!u.token?'Asks for a PIN':'',u.on,`<i class="face">${face(u)}</i>`)).join('')],
+ libs:['Libraries',()=>!LIB?note('Loading your libraries…')+row('back','Back'):!LIB.length?note('Turn on a profile first.')+row('back','Back'):LIB.map(([u,l])=>(LIB.length>1?head(u.name):'')+(l.map(x=>tog(`lib:${u.id}|${x.id}`,x.name,new Set(l.map(y=>y.from)).size>1?x.from:'',!off(u.id,x.id))).join('')||note('Plex didn’t answer. Go back and try again.')+row('back','Back'))).join('')],
+ sg:['Suggestions',()=>tog('t:sgOn','Show on home screen','',S.sgOn)+(S.sgOn?pick('every','Change every','',`${S.every} seconds`)+tog('t:sgLine','Timer line','Fills up until the next suggestion',S.sgLine)+head('From your Plex')+tog('t:newOn','New on Plex','Unwatched titles added lately',S.newOn)+tog('t:holOn','Holiday picks','Near the big holidays',S.holOn)+head('From Seerr')+tog('t:forMe','Based on what you watch','Mixed with what’s popular',S.forMe)+tog('t:streamOnly','Streaming only','Leaves out titles only in cinemas',S.streamOnly)+head('Plex and Seerr')+tog('t:qcOn','Québec shows and films','Crave, TOU.TV, illico+ and your Plex',S.qcOn)+tog('t:noAnime','Leave out anime','',S.noAnime):'')],
+ apps:['Apps',()=>size('app')+pick('lab','App labels','',LABS[labs()])+link('hid','Hidden items',hidden().length?`${hidden().length} hidden`:'None')+note('To move or hide an app, hold OK on it on the home screen.')],
+ inp:['Inputs',()=>tog('t:inOn','Show on home screen','',S.inOn)+(S.inOn?size('inp')+note('To rename or hide an input, hold OK on it on the home screen.'):'')],
+ hid:['Hidden items',()=>{const h=hidden();return h.length?note('Choose one to put it back on the home screen.')+h.map(x=>row('unhide:'+x.id,x.label,'','<em>Show</em>')).join(''):note('Nothing is hidden.')+row('back','Back')}],
+ about:['About Homy TV',()=>`<div class="abt"><img src="logo.png" alt=""><b>Homy TV</b><i>Version ${esc(VERSION)}</i><i>${new Date(BUILT+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</i></div>`+row('back','Back')],
+ acc:['Accounts',()=>row('setup','Plex',S.users.find(u=>u.mine)?.name||(S.token?'Connected':'Not connected'),CHEV)+row('seerr','Seerr',seerrNote||S.seerr||'Not connected',CHEV)+note('Choosing Plex runs the setup again. Your choices are kept.')]};
+let page='main',trail=[],drawn='';
+/* Draws the current page. f is the row to land on. */
+function settings(f){
+ const[t,b]=PAGES[page],up=trail.length?PAGES[trail[trail.length-1]][0]:'',old=$('#set .side'),y=old&&drawn===page?old.scrollTop:0;
+ show('set',`<div class="side"><div class="hd">${up?`<small>${esc(up)}</small>`:''}<h2>${esc(t)}</h2></div><div class="bdy">${b()}</div></div>`);
+ const side=$('#set .side');side.scrollTop=y;const e=f&&[...side.querySelectorAll('button')].find(b=>b.dataset.a===f);if(e)go(e);
+ if(drawn!==page){const d=settings.back?-1:1;$('#set .bdy').animate([{opacity:0,transform:`translateX(${1.6*d}em)`},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'})}
+ settings.back=false;drawn=page}
+function openPage(p){trail.push(page);page=p;settings();if(p==='libs')loadLibs()}
+function upPage(){const was=page;page=trail.pop();settings.back=true;settings('pg:'+was);if(was==='libs')refresh(true)}
+async function loadLibs(){LIB=null;const us=onUsers(),l=await Promise.all(us.map(libraries));LIB=us.map((u,i)=>[u,l[i]]);if(page==='libs'&&stack.includes('set'))settings()}
+let LIB=null;
+/* SeerrTV opens a title from seerrtv://movie/<TMDB id> or seerrtv://tv/<TMDB id>. A version that doesn't know these links just opens. */
+const SEERRTV='app.seerrtv';
+const detail=(f=0)=>show('det',`<div class="art">${item.big?`<img src="${esc(item.big)}" alt="">`:''}</div><div class="info"><h2>${esc(item.t)}</h2><p>${esc(item.s)}${item.req?' • Requested':''}</p><p class="long">${esc(item.d)}</p><div class="btns" data-r>${item.req?'':item.tv?'<button data-a="req:1">Request season 1</button><button data-a="req:all">Request all seasons</button>':'<button data-a="req:film">Request film</button>'}${APPS.some(a=>a.id===SEERRTV)?'<button data-a="see">See on Seerr</button>':''}<button data-a="no">Not interested</button><button data-a="back">Back</button></div></div>`,f);
+function menu(){
+ if(stack.length)return;const id=lastId==='slide'?slide()?.id:lastId;if(!id)return;mid=id;
+ const x=find(id),a=APPS.find(a=>a.id===id),h=INS.find(a=>a.id===id),box=(t,b)=>show('menu',`<div class="side"><div class="hd"><h2>${esc(t)}</h2></div><div class="bdy">${b}</div></div>`);
+ if(h)box(h.label,line('nm','Name','Shown on the card',S.name[id]||h.label)+line('hide','Hide from home'));
+ else if(a)box(a.label,line('open','Open')+line('mv','Move')+line('ico','Change icon')+line('hide','Hide from home')+line('info','App info'));
+ else if(x)box(x.t,id[0]==='p'?line('mplex','Watch in Plex')+line('mno','Not interested'):id[0]==='c'?line('mplex','Open in Plex')+line('mrow','Move this row')+line('gone','Remove from continue watching'):line('mdet','Details and request')+line('mno','Not interested'))}
+function openPlex(x){
+ const u=S.users.find(u=>u.id===x.u);N.toast(`${x.t}: choose ${u?u.name:'your profile'} in Plex`);
+ N.plex(S.direct?`plex://server://${x.sid}/com.plexapp.plugins.library/library/metadata/${x.key}${x.plex&&x.tv?'':`?viewOffset=${Math.round(x.at*6e4)}&autoPlay=1`}`:'')}
+
+/* ---- app icons ---- */
+function iconMenu(f=0){
+ const a=APPS.find(a=>a.id===mid);if(!a)return drop();
+ const grid=(t,l)=>{let h=`<h3>${t}</h3>`;for(let i=0;i<l.length;i+=5)h+=`<div class="g5" data-r>${l.slice(i,i+5).join('')}</div>`;return h},
+  one=(k,p,n)=>`<button class="app" data-a="${esc(k)}">${p}<span class="lab">${esc(n)}</span></button>`,
+  there=APPS.filter(x=>x.id!==mid&&(x.banner||x.icon)).sort((x,y)=>x.label.localeCompare(y.label));
+ show('ico',`<div class="wide"><div class="hd"><small>Change icon</small><h2>${esc(a.label)}</h2></div><div class="bdy"><div class="btns" data-r><button data-a="isend">Use my own picture</button>${S.icon[mid]?'<button data-a="iorig">Back to the original icon</button>':''}</div>${grid('Well-known apps',LOGOS.map(l=>one('ib:'+l[0],logoPic(l),l[1])))}${there.length?grid('Apps on this TV',there.map(x=>one('ia:'+x.id,appPic(x),x.label))):''}</div></div>`,f)}
+function setIcon(v,say){
+ const was=S.icon[mid],file=was&&(was.f||was.i);S.icon={...S.icon};if(v)S.icon[mid]=v;else delete S.icon[mid];lost.delete(mid);save();
+ if(file)X.iconDrop(file);sending(false);drop();draw(mid);toast(say)}
+/* The phone page is open only while its QR code is on screen, and for ten minutes at most. */
+let sendT=0;
+function sending(on){
+ clearTimeout(sendT);X.iconPageEnd();if(!on)return;
+ const a=APPS.find(a=>a.id===mid),u=X.iconPage(a.label);if(!u)return toast('Connect the TV to your home network first');
+ show('snd',`<div class="two"><div><h2>Use your own picture</h2><p>Scan the QR code with your phone, then choose a picture. Your phone must be on the same Wi‑Fi as the TV.</p><p>You can also open this address in a browser:</p><p class="big">${esc(u.replace('http://',''))}</p><div class="btns" data-r><button data-a="back">Back</button></div></div><div class="qr">${qr(u)}</div></div>`);
+ sendT=setTimeout(()=>stack.includes('snd')&&back(),6e5)}
+window.onIcon=f=>{if(stack.includes('snd'))setIcon({f},'New icon saved');else X.iconDrop(f)};
+
+/* ---- first-time setup ---- */
+let step=1,polling=0;
+function setupHome(){const on=N.homeOn();
+ show('setup',`<div><h2>${on?'The Home button opens this launcher':'Make this your home screen'}</h2>${on?'<p>You’re all set.</p>':'<p>Open accessibility settings. Choose Homy TV button and turn it on. If you land on the main settings page, look under System, then Accessibility. Press Back to return here.</p><p><small>This only lets the launcher notice when Google TV’s home screen opens. It can’t read your screen.</small></p>'}<div class="btns" data-r>${on?'':'<button data-a="home">Open accessibility settings</button>'}<button data-a="su:done">${on?'Finish':'Do this later'}</button><button data-a="su:3">Back</button></div></div>`)}
+/* Drawn here on the TV. The sign-in code never goes to an outside QR service. */
+const qr=t=>{const c=qrcode(0,'M');c.addData(t);c.make();const n=c.getModuleCount();let d='';for(let y=0;y<n;y++)for(let x=0;x<n;x++)if(c.isDark(y,x))d+=`M${x} ${y}h1v1h-1z`;return`<svg viewBox="0 0 ${n} ${n}" shape-rendering="crispEdges"><path fill="#000" d="${d}"/></svg>`};
+/* With restored settings, setup skips every step that is already answered. */
+const auto=()=>S.seed&&S.seed.auto&&!S.setup;
+function finish(){S.setup=true;if(S.seed)S.seed.auto=false;polling=0;save();drop();home();refresh(true)}
+async function setup(n=1,f=0){
+ if(n===3&&auto()&&S.token&&S.seerr&&!seerrNote&&(step===2)){if(await seerrLogin()){loadLogos();n=4}}
+ if(n===4&&auto()&&N.homeOn())return finish();
+step=n;const me=polling=n===1?Date.now():0;
+ if(n===1){
+  show('setup',`<div><div class="two"><div><h2>Connect your Plex account</h2><p>Scan the QR code with your phone’s camera, then sign in to Plex. You can also go to plex.tv/link and enter this code.</p><div id="code">····</div><p id="note"></p></div><div id="qr"></div></div><div class="btns" data-r><button data-a="su:code">New code</button>${S.token?'<button data-a="su:2">Keep current account</button>':''}<button data-a="su:3">Skip Plex</button></div></div>`,S.token?1:0);
+  // Two codes: a short one to type, and a long one that the QR code carries, so scanning leaves nothing to type.
+  const[p,q]=(await Promise.all(['','?strong=true'].map(x=>http('POST',TV+'/pins'+x,PH())))).map(r=>r.json());if(polling!==me)return;
+  if(!p||!p.code){$('#note').textContent='Plex can’t be reached. Check the TV’s internet connection, then choose New code.';return}
+  $('#code').textContent=p.code;$('#note').textContent='Waiting for you to link it…';
+  $('#qr').innerHTML=qr(q&&q.code?`https://app.plex.tv/auth#?clientID=${encodeURIComponent(DEV)}&code=${encodeURIComponent(q.code)}&context%5Bdevice%5D%5Bproduct%5D=Homy%20TV`:'https://plex.tv/link');$('#qr').style.visibility='visible';
+  const ids=[p,q].filter(x=>x&&x.id).map(x=>x.id);
+  for(let i=0;i<400&&polling===me;i++){await new Promise(r=>setTimeout(r,2500));if(polling!==me)return;
+   const t=(await Promise.all(ids.map(i=>http('GET',`${TV}/pins/${i}`,PH())))).map(r=>r.json()?.authToken).find(Boolean);
+   if(t&&polling===me){polling=0;if(t!==S.token){S.token=t;S.own=null;ownAt=0;S.users=[];S.cache.cw={};cookie=''}save();return setup(2)}}
+  if(polling===me)$('#note').textContent='That code has expired. Choose New code.';return}
+ if(n===2){
+  if(!S.users.length||f===0){show('setup','<div><h2>Loading your Plex profiles…</h2><div class="btns" data-r><button data-a="su:1">Back</button></div></div>');
+   if(!await loadUsers()){if(step===2)show('setup','<div><h2>Your Plex profiles didn’t load</h2><p>Check the TV’s internet connection and try again.</p><div class="btns" data-r><button data-a="su:2">Try again</button><button data-a="su:1">Sign in again</button></div></div>');return}
+   if(step!==2||stack[stack.length-1]!=='setup')return;await seedUsers();if(!S.users.some(u=>u.on)){const u=S.users.find(u=>u.mine);if(u)u.on=true}
+   if(auto()&&S.seed.wait){const w=S.seed.wait;delete S.seed.wait;if(!w.length)return setup(3);toast(`Press OK on ${w.join(' and ')}, enter the PIN, then choose Next`)}}
+  return show('setup',`<div><h2>Whose shows do you want on the home screen?</h2><p>Each profile you turn on gets its own continue watching row. You can change this later in launcher settings.</p><div class="ppl" data-r>${S.users.map(u=>`<button class="${u.on?'yes':''}" data-a="pu:${esc(u.id)}"><span class="fc">${face(u)}<b><svg viewBox="0 0 24 24"><path d="M4 12l6 6L20 6"/></svg></b></span>${esc(u.name)}<small>${u.on?'On':u.lock&&!u.token?'Off • PIN':'Off'}</small></button>`).join('')}</div><div class="btns" data-r><button data-a="su:3">Next</button><button data-a="su:1">Back</button></div></div>`,Math.max(0,f-1))}
+ if(n===4)return setupHome();
+ show('setup',`<div><h2>Add your Seerr suggestions</h2><p>${S.token?'Enter the address you use to open Seerr at home. The launcher signs in with your Plex account.':'Seerr needs your Plex account, so connect Plex first.'}</p><p class="big">${esc(S.seerr||'No address yet')}</p><p id="note">${esc(seerrNote)}</p><div class="btns" data-r>${S.token?`<button data-a="su:url">${S.seerr?'Change address':'Enter address'}</button>`:''}<button data-a="su:4">${S.seerr?'Next':'Skip'}</button><button data-a="su:${S.token?2:1}">Back</button></div></div>`,f)}
+async function seerrUrl(){
+ let v=await ask('Seerr address, for example 192.168.1.20:5055',S.seerr||'http://');if(v===null)return false;
+ v=v.replace(/\/+$/,'').replace(/\/(api\/v1|login)$/,'');if(!v||/^https?:$/.test(v)){S.seerr='';S.cache.sg=[];seerrNote='';save();return true}
+ if(!/^https?:\/\//.test(v))v='http://'+v;S.seerr=v;S.cache.sg=[];cookie='';shown='';save();toast('Signing in to Seerr…');
+ if(await seerrLogin()){S.cache.sgAt=0;save();loadLogos();toast('Seerr is connected')}else toast('Seerr: '+seerrNote);return true}
+
+/* ---- actions ---- */
+async function act(el,dir=0){
+ const c=el.dataset.a.indexOf(':'),a=c<0?el.dataset.a:el.dataset.a.slice(0,c),v=c<0?'':el.dataset.a.slice(c+1),id=el.dataset.id;
+ if(a==='set'){page='main';trail=[];drawn='';settings()}
+ else if(a==='pg')openPage(v);
+ else if(a==='ro')pickUp(v);
+ else if(a==='mrow'){const u=find(mid).u;drop();page='rows';trail=['main'];drawn='';pickUp(u)}
+ else if(a==='slide'){item=slide();if(item)item.plex?openPlex(item):detail()}
+ else if(a==='who')go($('#pr button'));
+ else if(a==='add')setup(S.token?2:1);
+ else if(a==='jump'){const x=cws(id.slice(2))[0];x?go(byId(x.id)):toast('Nothing to continue for this profile')}
+ else if(a==='saver')X.screensaver();
+ else if(a==='tvset'){if(X.googleHome())N.settings();else X.panel()}
+ else if(a==='inp')N.input(id);
+ else if(a==='app')N.launch(id);
+ else if(a==='open')N.launch(mid);
+ else if(a==='info')N.info(mid);
+ else if(a==='plex')openPlex(find(id));
+ else if(a==='back')back();
+ else if(a==='nm'){const n=await ask('Name for this input',S.name[mid]||'');if(n!==null){if(n)S.name[mid]=n;else delete S.name[mid];save();drop();draw(mid)}}
+ else if(a==='t'){S[v]=!S[v];save();clock();sizes();draw();if(v==='sgLine')hero();settings('t:'+v);if(/streamOnly|forMe|noAnime|newOn|holOn|qcOn/.test(v)){S.cache.sgAt=0;toast('Updating suggestions…');for(let i=0;busy&&i<60;i++)await new Promise(r=>setTimeout(r,500));refresh(true)}else if(v==='sgOn'||v==='cwOn')refresh(true)}
+ else if(a==='z'){const n=S.size[v]??1;S.size={...S.size,[v]:dir?Math.max(0,Math.min(3,n+dir)):(n+1)%4};save();sizes();settings('z:'+v)}
+ else if(a==='lab'){const o=Object.keys(LABS),n=o.indexOf(labs());S.appLab=o[dir?Math.max(0,Math.min(2,n+dir)):(n+1)%3];save();draw();settings('lab')}
+ else if(a==='every'){const o=[4,6,8,12,20],n=o.indexOf(S.every);S.every=o[dir?Math.max(0,Math.min(o.length-1,n+dir)):(n+1)%o.length];idle=0;save();settings('every')}
+ else if(a==='lib'){const i=v.indexOf('|'),u=v.slice(0,i),l=v.slice(i+1),o=S.off[u]||[];S.off={...S.off,[u]:o.includes(l)?o.filter(x=>x!==l):[...o,l]};S.cache.sgAt=0;save();html='';settings(el.dataset.a)}
+ else if(a==='u'){const u=S.users.find(u=>u.id===v);if(u.on&&!u.bad)u.on=false;else if(!await turnOn(u))return;save();draw();settings('u:'+v);refresh(true)}
+ else if(a==='seerr'){if(await seerrUrl()&&stack.includes('set')){draw();settings('seerr')}}
+ else if(a==='pu'){const u=S.users.find(u=>u.id===v);if(u.on)u.on=false;else if(!await turnOn(u))return;save();if(step===2)setup(2,S.users.indexOf(u)+1)}
+ else if(a==='su'){if(v==='code')return setup(1);if(v==='url'){if(await seerrUrl()&&step===3)setup(3,S.seerr&&!seerrNote?1:0);return}
+  if(v!=='done')return setup(+v);finish()}
+ else if(a==='home')N.homeSettings();
+ else if(a==='setup'){drop();setup(1)}
+ else if(a==='unhide'){S.hide=S.hide.filter(i=>i!==v);save();draw();settings();toast('Back on the home screen')}
+ else if(a==='req'){const x=item;toast('Sending request…');const r=await seerr('POST','/request',{mediaType:x.tv?'tv':'movie',mediaId:x.mid,...(x.tv?{seasons:v==='all'?'all':[1]}:{})});
+  if(r&&(r.status===201||r.status===200||r.status===202)){x.req=true;const y=S.cache.sg.find(q=>q.id===x.id);if(y)y.req=true;save();toast(`Requested ${x.t}`);if(stack.includes('det'))detail()}
+  else toast(r&&r.json()?.message?`Seerr: ${r.json().message}`:'Seerr didn’t accept the request')}
+ else if(a==='no'||a==='mno'){S.no=[...S.no,a==='no'?item.id:mid].slice(-300);save();drop();shown='';draw();toast('Removed from suggestions')}
+ else if(a==='see'){if(!X.open(SEERRTV,`seerrtv://${item.tv?'tv':'movie'}/${item.mid||item.id.split(':')[2]}`))N.launch(SEERRTV)}
+ else if(a==='mv')lift(mid);
+ else if(a==='ico'){drop();iconMenu()}
+ else if(a==='isend')sending(true);
+ else if(a==='iorig')setIcon(null,'Original icon is back');
+ else if(a==='ib')setIcon({b:v},'New icon saved');
+ else if(a==='ia'){const x=APPS.find(a=>a.id===v),f=x&&X.iconCopy(x.banner||x.icon);if(!f)toast('This icon can’t be used');else setIcon(x.banner?{f}:{i:f,c:x.color,l:x.label},'New icon saved')}
+ else if(a==='hide'){S.hide=[...S.hide,mid];save();drop();draw();toast('Hidden. Bring it back in launcher settings, under Apps')}
+ else if(a==='gone'){const x=find(mid),u=S.users.find(u=>u.id===x.u);S.gone=[...S.gone,x.id+'@'+Math.round(x.at)].slice(-200);save();drop();draw();
+  const s=(await findServers(u)).find(s=>s.id===x.sid);if(s)http('PUT',`${s.url}/actions/removeFromContinueWatching?ratingKey=${encodeURIComponent(x.key)}`,PH(s.token))}
+ else if(a==='mplex'||a==='mdet'){const x=find(mid);drop();if(a==='mplex'){draw();openPlex(x)}else{item=x;detail()}}}
+
+/* ---- called by Android ---- */
+/* One press on the remote is one step, whatever the remote or another app does to it on the way here. All times are the ones Android stamped on the press, so a busy moment can't change the result.
+   Presses closer together than a thumb can manage are the same press arriving twice. Holding a button down starts moving only after a clear wait, then at a steady pace. */
+const K={k:'',t:-1e9,up:-1e9,base:Infinity,log:[],timer:0};let pressedAt=-1e9;
+function real(k,rep,t,down){
+ const lag=performance.now()-t;K.base=!rep&&t-K.t>2000?lag:Math.min(K.base,lag);
+ if(!rep){const gap=t-K.t;if(gap<80||(k===K.k&&t-K.up<30))return false}
+ else{const rows=/Up|Down/.test(k)&&!stack.length;
+  // Late repeats are left out, so nothing keeps moving after the button is let go.
+  if(k!==K.k||t-down<(rows?650:450)||t-K.t<(rows?300:120)||lag-K.base>200)return false}
+ K.k=k;K.t=t;return true}
+function note1(x){K.log.push(x);if(K.log.length>200)K.log.shift();clearTimeout(K.timer);K.timer=setTimeout(()=>{N.log('keys '+K.log.join(' '));K.log=[]},4000)}
+window.key=(k,rep,t,down,dev,up)=>{const n=k.slice(5,6);
+ if(up){if(k===K.k)K.up=t;note1(`${n}^${t%1e6}`);return}
+ const ok=real(k,rep,t,down);if(!rep||ok)note1(`${n}${rep||''}${ok?'':'x'}@${t%1e6}/${dev}`);
+ if(ok){pressedAt=performance.now();press(k)}};
+window.press=k=>moving?carry(k):rowUp?carryRow(k):k==='OK'?cur&&act(cur):k==='Back'?back():k==='Menu'?menu():move(k);
+/* Coming back with Home, Android first shows a picture of the home screen, because the page itself needs a moment (see Cover.java).
+   The picture is taken whenever the home screen is at its top and has been still for a second, and the page returns to the same suggestion, so taking the picture away shows no change. */
+let snapId='',snapSig='',snapWas='';
+const snapNow=()=>`${slide()?.id}|${shown}|${LOGO.plex?1:0}${LOGO.seerr?1:0}|${S.size.app}${S.size.cw}${S.size.inp}|${S.sgLine}|${document.querySelectorAll('#rows img').length}|${[...document.querySelectorAll('#rows img')].filter(i=>i.complete).length}|${html.length}`;
+setInterval(()=>{
+ if(!window.Extra||!Extra.shoot||!visible||!S.setup||stack.length||moving||cur!==$('#pad button')||performance.now()-pressedAt<1200||$('#toast').classList.contains('show')||$('#home').className||$('#bd').children.length>1){snapWas='';return}
+ const s=snapNow();if(s!==snapWas){snapWas=s;return}if(s===snapSig)return;
+ snapSig=s;snapId=slide()?.id||'';X.shoot()},1000);
+/* The pictures get the time written on them when they are shown, so Android has to know where the clock is. */
+function clockAt(){if(!window.Extra||!Extra.clockAt)return;const e=$('#clk'),q=e.getBoundingClientRect(),d=devicePixelRatio,p=S.h24?'HH:mm':'h:mm',n=new Date(),h=n.getHours(),t=(S.h24?String(h).padStart(2,'0'):h%12||12)+':'+String(n.getMinutes()).padStart(2,'0');const c=getComputedStyle(e),r=document.createRange();r.selectNodeContents(e);const l=r.getBoundingClientRect(),k=c.fontSize;
+ /* How far below its top the digits stand differs per Android version, so a hidden copy of the clock tells. An empty box in a line stands on that same line. */
+ if(clockAt.k!==k){const h=document.createElement('div');h.style.cssText='position:absolute;visibility:hidden;white-space:nowrap';for(const q of['fontFamily','fontSize','fontWeight','fontVariantNumeric','lineHeight'])h.style[q]=c[q];h.innerHTML='0:00<i style="display:inline-block"></i>';$('#top').append(h);r.selectNodeContents(h.firstChild);clockAt.up=h.lastChild.getBoundingClientRect().bottom-r.getBoundingClientRect().top;if(document.fonts.status==='loaded')clockAt.k=k;h.remove()}
+ X.clockAt(...[q.left,q.top,q.width,q.height].map(n=>Math.round(n*d)),parseFloat(c.fontSize)*d,(l.left+l.width/2)*d,Math.round((l.top+clockAt.up)*d),c.color.match(/\d+/g).slice(0,3).reduce((a,n)=>a<<8|n,255),e.textContent.trim()===t?p:'',document.elementFromPoint(q.left+q.width/2,q.top+q.height/2)===e)}
+setInterval(()=>visible&&clockAt(),1000);
+async function uncover(){if(!window.Extra||!Extra.ready)return;await Promise.race([art,new Promise(r=>setTimeout(r,1500))]);swift=false;requestAnimationFrame(()=>requestAnimationFrame(()=>X.ready()))}
+/* Coming back from an app, the suggestion on screen stays as it was, so nothing at the top has to change. Home pressed on the home screen itself goes back to the first one. */
+window.onHome=()=>{if(moving)carry('OK');if(rowUp)carryRow('OK');idle=0;if(visible){si=0;heroSig=''}else{swift=true;const i=sgs().findIndex(x=>x.id===snapId);if(i>=0)si=i;setTimeout(uncover)}if(!S.setup){if(step===4&&N.homeOn())setupHome();return}polling=0;drop();home()};
+/* Anything that takes time waits until the home screen is up and still. */
+let calm=0;
+window.onShow=()=>{visible=true;idle=0;clock();setTimeout(uncover);clearTimeout(calm);calm=setTimeout(()=>{loadInputs();redraw();refresh()},1500);if(step===4&&stack.includes('setup'))setupHome();else if(stack.includes('set')&&cur?.dataset.a==='home')settings('home')};
+window.onHide=()=>{clockAt();visible=false;clearTimeout(calm);if(stack.includes('snd'))back()};
+window.onApps=()=>loadApps();
+/* When the TV starts, the home screen can be up before the network is. Everything that couldn't load is fetched as soon as it is there. */
+let net=0;addEventListener('online',()=>{clearTimeout(net);net=setTimeout(()=>{if(!S.setup)return;html='';shown='';heroSig='';loadLogos();redraw();hero();refresh(true)},800)});
+window.onInputs=()=>{loadInputs();redraw()};
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(b){go(b);act(b)}});
+/* A picture that can't load, for example before the network is back after standby, is hidden and tried again a few times. */
+document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.closest('.pic,.av,.fc,.face'))return;i.style.visibility='hidden';
+ const n=i._try=(i._try||0)+1;if(n<7&&/^http/.test(i.src))setTimeout(()=>{if(i.isConnected){const u=i.src;i.src='';i.src=u}},[1,3,6,15,40,90][n-1]*1000)},true);
+document.addEventListener('load',e=>{if(e.target._try)e.target.style.visibility=''},true);
+const clock=()=>$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',hour12:!S.h24}).replace(/\s*[ap]\.?\s?m\.?/i,'');
+for(const k in S.cache.facts||{})if(Date.now()-S.cache.facts[k].at>864e5)delete S.cache.facts[k];
+if(S.cache.v!==15){S.cache.v=15;delete S.cache.fame;delete S.cache.facts;S.cache.sgAt=0}sizes();clock();setInterval(clock,5000);setInterval(()=>visible&&!stack.length&&refresh(true),6e5);
+loadLogos();loadInputs();draw();loadApps().then(()=>{if(!S.setup)return;/* Continue watching can be drawn before the apps are known. Start at the top anyway, unless someone is already moving around. */if(!stack.length&&cur&&(pressedAt<0||cur.closest('#ic')))home();refresh(true)});if(!S.setup)setup(1);
+requestAnimationFrame(()=>requestAnimationFrame(()=>{if(window.Extra&&Extra.up){Extra.up();uncover()}}));
+</script></body></html>

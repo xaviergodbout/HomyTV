@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="homekey">Opens Homy TV when you press the Home button. It only notices when the Google TV home screen opens. When Google\'s home is off, it also makes the remote\'s Settings button work. It ignores every other button and cannot read what is on your screen.</string>
+</resources>

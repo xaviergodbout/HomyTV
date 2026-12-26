@@ -1,0 +1,13 @@
+# The signing key and its password. Never commit these.
+signing/
+*.p12
+*.jks
+*.keystore
+password.txt
+
+# Build tools and results
+tools/
+*.apk
+source/app/build/
+source/app/dist/
+node_modules/

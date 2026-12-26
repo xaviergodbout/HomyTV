@@ -1,0 +1,1 @@
+package android.provider; /** Only the part Notes.java uses, from Android 4.2. Only for compiling. */ public class Settings { public static class Global { public static int getInt(android.content.ContentResolver c, String n, int d) { return d; } } }

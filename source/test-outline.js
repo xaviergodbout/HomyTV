@@ -1,0 +1,15 @@
+// The selected card's outline must never be cut by its row or touch the row's title, at any size or card style. Also draws the profile button.
+const OUT=require('fs').mkdtempSync(require('os').tmpdir()+'/homytv-')+'/';
+const {chromium}=require('playwright');const page=process.argv[2]||__dirname+'/app/assets/home.html',out=process.argv[3]||OUT+'o';
+(async()=>{const b=await chromium.launch();let bad=0,n=0;
+for(const post of[false,true])for(let z=0;z<4;z++){const p=await(await b.newContext({viewport:{width:1920,height:1080}})).newPage();const errs=[];p.on('pageerror',e=>errs.push(String(e)));
+await p.addInitScript(([post,z])=>{const svg=(w,h,c)=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="${w}" height="${h}"><rect width="100%" height="100%" fill="${c}"/></svg>`),js=(i,o,s=200)=>setTimeout(()=>reply(i,s,JSON.stringify(o),''),5),cw=u=>[...Array(12)].map((_,n)=>({id:`c:${u}:s:${n}`,lib:'s:1',guid:u+n,sid:'s',u,t:'Show '+n,s:'S1 E1 • x',d:'',at:0,len:20,pic:svg(320,180,'#a63'),poster:svg(200,300,'#a63'),big:''}));
+ window.Native={load:()=>JSON.stringify({setup:true,token:'T',cwPoster:post,size:{app:z,cw:z,inp:z},users:[{id:'u1',name:'Me',mine:true,on:true,token:'T',pic:svg(100,100,'#c96')},{id:'u2',name:'Jess',on:true,token:'J',pic:svg(100,100,'#9c6')}],cache:{v:15,cw:{u1:cw('u1'),u2:cw('u2')},sgAt:Date.now(),sg:[1,2].map(n=>({id:'s:tv:'+n,t:'T'+n,s:'',d:'',big:''}))}}),save(){},backup(){},restore:()=>'',device:()=>'d',homeOn:()=>true,inputs:()=>JSON.stringify([1,2,3].map(n=>({id:'h'+n,label:'HDMI '+n,state:0}))),log(){},toast(){},apps:i=>js(i,[...Array(14)].map((_,n)=>({id:'a'+n,label:'App '+n,color:'#245',icon:''}))),logo:i=>js(i,{},0),http:i=>js(i,{},0)}},[post,z]);
+await p.goto('file://'+page);await p.waitForTimeout(500);
+for(const id of['a0','c:u1:s:0','c:u2:s:0','h1']){await p.evaluate(i=>go(byId(i)),id);await p.waitForTimeout(600);n++;
+ const r=await p.evaluate(()=>{const e=EM(),x=(cur.querySelector('.pic')||cur).getBoundingClientRect(),o=cur.matches('.inp')?0:.36*1.07*e,l=cur.getBoundingClientRect(),R=cur.closest('.r').getBoundingClientRect(),h=cur.closest('.sec').querySelector('h2').getBoundingClientRect();return{room:Math.round(x.top-o-R.top),title:Math.round(x.top-o-h.bottom),titleY:Math.round(h.top),under:Math.round(R.bottom-l.bottom),below:Math.round(innerHeight-l.bottom)}});
+ const k=r.room<0||r.title<0||r.under<0||r.below<0||r.titleY<0;if(k)bad++;console.log(k?'BAD':'ok ',post?'poster':'title ',z,id,JSON.stringify(r));
+ if((z===1||z===3)&&id!=='h1')await p.screenshot({path:`${out}-${post?'poster':'title'}${z===3?'':'-'+z}${id==='c:u1:s:0'?'':'-'+id.slice(0,4).replace(/:/g,'')}.png`})}
+if(post&&z===1){await p.evaluate(()=>home());await p.waitForTimeout(400);await p.screenshot({path:out+'-top.png'});await p.evaluate(()=>go(document.querySelector('#ava')));await p.waitForTimeout(400);await p.screenshot({path:out+'-ava.png',clip:{x:0,y:0,width:700,height:320}})}
+if(errs.length){bad++;console.log(errs)}await p.close()}
+console.log(n,'checks,',bad,'bad');await b.close()})()

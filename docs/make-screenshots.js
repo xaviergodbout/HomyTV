@@ -1,4 +1,5 @@
-// Makes the pictures of the README from the app's own pages, with invented titles and drawn artwork. Usage: node docs/make-screenshots.js
+// Makes the pictures of the README from the app's own pages, with invented titles and drawn artwork. Usage: node docs/make-screenshots.js [name of one picture]
+// The game day picture has two real teams, whose logos come from the NHL's site, and an invented score.
 const {chromium}=require('playwright'),fs=require('fs'),path=require('path');
 const A='file://'+path.join(__dirname,'../source/app/assets/'),OUT=path.join(__dirname,'screenshots/');
 // One drawn landscape: sky, a sun or moon, and three layers of hills, waves or roofs.
@@ -39,9 +40,14 @@ const home=async(more={},f)=>{const p=await x.newPage();
    apps:i=>js(i,[...L.map(l=>({id:'a-'+l[0],label:l[1],color:'#222',icon:''})),{id:'app.seerrtv',label:'SeerrTV',color:'#222',icon:''}])};
   const D=Date;window.Date=class extends D{constructor(...a){a.length?super(...a):super(2026,11,26,20,30)}static now(){return D.now()}}},[{...state(),hide:['app.seerrtv'],...more},APPS]);
  await p.goto(A+'home.html');await p.waitForTimeout(1200);if(f)await f(p);await p.waitForTimeout(700);return p};
-const press=(p,...l)=>l.reduce((q,k)=>q.then(()=>p.evaluate(k=>press(k),k)).then(()=>p.waitForTimeout(320)),Promise.resolve()),shot=(p,n)=>p.screenshot({path:OUT+n+'.jpg',type:'jpeg',quality:90});
+const ONLY=process.argv[2],press=(p,...l)=>l.reduce((q,k)=>q.then(()=>p.evaluate(k=>press(k),k)).then(()=>p.waitForTimeout(320)),Promise.resolve()),shot=async(p,n)=>(!ONLY||n===ONLY)&&p.screenshot({path:OUT+n+'.jpg',type:'jpeg',quality:90});
 const page=(...l)=>p=>p.evaluate(l=>{page='main';trail=[];settings();l.forEach(q=>q.startsWith('pg:')?openPage(q.slice(3)):settings(q))},l);
 await shot(await home(),'home');
+if(!ONLY||ONLY==='game-day'){
+ const logo=async k=>'data:image/svg+xml,'+encodeURIComponent(process.env.LOGOS?fs.readFileSync(path.join(process.env.LOGOS,k+'.svg'),'utf8'):await(await fetch(`https://assets.nhle.com/logos/nhl/svg/${k}_dark.svg`)).text());
+ const team=async(id,name,city,rec,tint)=>({id,code:id,name,city,rec,tint,logo:[await logo(id)]}),s=state(),d=new Date(Date.now()-108e5),two=n=>String(n).padStart(2,'0');
+ s.cache.sport={day:`${d.getFullYear()}-${two(d.getMonth()+1)}-${two(d.getDate())}`,who:'nhl:MTL',at:Date.now(),list:[{id:'g:nhl:1',lg:'nhl',at:Date.now()-54e5,venue:'Centre Bell',state:'in',tv:['RDS','TSN2'],a:await team('CBJ','Blue Jackets','Columbus','18-18-2','002654'),h:await team('MTL','Canadiens','Montréal','20-12-8','af1e2d'),live:{a:2,h:3,n:2,k:'',c:'12:34',brk:false}}]};
+ await shot(await home({teams:[{lg:'nhl',id:'MTL',name:'Montréal Canadiens',logo:[]}],cache:s.cache},p=>press(p,'ArrowUp').then(()=>p.waitForTimeout(500))),'game-day')}
 await shot(await home({cwPoster:true},p=>press(p,'ArrowDown')),'continue-watching');
 await shot(await home({appLab:'show'},p=>press(p,'ArrowRight','ArrowRight')),'app-labels');
 await shot(await home({},p=>p.evaluate(()=>{const e=document.querySelector('#slide');go(e);item=slide();detail()})),'request');

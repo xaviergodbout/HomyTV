@@ -25,6 +25,12 @@
 
 The titles and artwork in these screenshots are made up.
 
+## Game day
+
+![Live game between the Blue Jackets and the Canadiens in the suggestions, with the score, the period and the time left](./docs/screenshots/game-day.jpg)
+
+Choose your teams in Launcher settings, under **Suggestions** > **Sport**. On the day they play, the matchup is the first suggestion. During the game, it shows the score, the period and the time left. The score in this screenshot is made up. Team names and logos belong to their owners, and Homy TV has no connection to the leagues.
+
 ## Works with SeerrTV
 
 ![Page of a suggested series with the Request and See on Seerr buttons](./docs/screenshots/request.jpg)

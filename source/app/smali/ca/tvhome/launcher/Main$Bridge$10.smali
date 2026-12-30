@@ -134,6 +134,10 @@
 
     const-string v2, "Cancel"
 
+    invoke-static {v2}, Lca/tvhome/launcher/Words;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
     new-instance v3, Lca/tvhome/launcher/Main$Bridge$10$2;
 
     invoke-direct {v3, p0}, Lca/tvhome/launcher/Main$Bridge$10$2;-><init>(Lca/tvhome/launcher/Main$Bridge$10;)V

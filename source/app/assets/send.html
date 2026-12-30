@@ -13,18 +13,21 @@ input[type=range]{width:100%;accent-color:#fff}#c{display:flex;gap:.7rem;align-i
 <div id="o" hidden><p id="zl">Size. Drag the picture to move it.</p><input id="z" type="range" min="0" max="100" aria-labelledby="zl"><p>Background</p><div id="c"></div></div>
 <div><input id="f" type="file" accept="image/*"><label class="b" for="f" id="fl">Choose a picture</label></div><button id="send" hidden>Send to TV</button></main>
 <script>
-const $=i=>document.getElementById(i),v=$('v'),x=v.getContext('2d');let im=null,z=1,px=0,py=0,bg='#000000';
+/* The QR code ends in #fr when the TV is in French. The address typed by hand has no such mark, so then the phone's language decides. */
+const FR=location.hash==='#fr'||(!location.hash&&/^fr/i.test(navigator.language)),L=(en,fr)=>FR?fr:en;
+const $=i=>document.getElementById(i),v=$('v'),x=v.getContext('2d');if(FR){document.documentElement.lang='fr';const h=document.querySelector('h1');h.textContent=document.title=h.textContent.replace('New icon for','Nouvelle icône pour');$('t').textContent='Choisissez une image de ce téléphone. Elle va directement à votre téléviseur et nulle part ailleurs.';$('zl').textContent='Taille. Glissez l’image pour la déplacer.';$('zl').nextElementSibling.nextElementSibling.textContent='Arrière-plan';$('fl').textContent='Choisir une image';$('send').textContent='Envoyer au téléviseur'}
+let im=null,z=1,px=0,py=0,bg='#000000';
 const fit=()=>Math.min(640/im.width,360/im.height)*.72,fill=()=>Math.max(640/im.width,360/im.height),scale=()=>fit()*Math.pow(fill()*2.5/fit(),z);
 function draw(){x.fillStyle=bg;x.fillRect(0,0,640,360);const s=scale(),w=im.width*s,h=im.height*s;x.imageSmoothingQuality='high';x.drawImage(im,320-w/2+px,180-h/2+py,w,h)}
 const zoomTo=s=>z=Math.log(s/fit())/Math.log(fill()*2.5/fit());
 function colours(){const c=document.createElement('canvas');c.width=c.height=9;const q=c.getContext('2d');q.drawImage(im,0,0,9,9);const d=q.getImageData(0,0,1,1).data,edge=d[3]>250?'#'+[d[0],d[1],d[2]].map(n=>n.toString(16).padStart(2,'0')).join(''):'';
  const l=[...new Set([edge,'#000000','#ffffff','#1f2326','#e50914','#0f62fe','#1db954'].filter(Boolean))];bg=edge||'#1f2326';
- $('c').textContent='';for(const k of l){const b=document.createElement('button');b.style.background=k;b.setAttribute('aria-label','Background '+k);b.setAttribute('aria-pressed',k===bg);b.onclick=()=>{bg=k;for(const e of $('c').children)e.setAttribute('aria-pressed',e===b);draw()};$('c').append(b)}}
-$('f').onchange=()=>{const f=$('f').files[0];if(!f)return;const i=new Image;i.onload=()=>{im=i;if(!i.width){i.width=i.height=512}px=py=0;colours();const r=i.width/i.height;zoomTo(r>1.35&&r<2.4?fill():fit());$('z').value=z*100;for(const e of['v','o','send'])$(e).hidden=false;$('fl').textContent='Choose another picture';$('t').textContent='This is how it will look on your TV.';draw()};
- i.onerror=()=>$('t').textContent='This file can’t be opened as a picture. Try another one.';i.src=URL.createObjectURL(f)};
+ $('c').textContent='';for(const k of l){const b=document.createElement('button');b.style.background=k;b.setAttribute('aria-label',L('Background ','Arrière-plan ')+k);b.setAttribute('aria-pressed',k===bg);b.onclick=()=>{bg=k;for(const e of $('c').children)e.setAttribute('aria-pressed',e===b);draw()};$('c').append(b)}}
+$('f').onchange=()=>{const f=$('f').files[0];if(!f)return;const i=new Image;i.onload=()=>{im=i;if(!i.width){i.width=i.height=512}px=py=0;colours();const r=i.width/i.height;zoomTo(r>1.35&&r<2.4?fill():fit());$('z').value=z*100;for(const e of['v','o','send'])$(e).hidden=false;$('fl').textContent=L('Choose another picture','Choisir une autre image');$('t').textContent=L('This is how it will look on your TV.','Voici l’allure sur votre téléviseur.');draw()};
+ i.onerror=()=>$('t').textContent=L('This file can’t be opened as a picture. Try another one.','Ce fichier ne s’ouvre pas comme image. Essayez-en un autre.');i.src=URL.createObjectURL(f)};
 $('z').oninput=()=>{z=$('z').value/100;draw()};
 let at=null;v.onpointerdown=e=>{at=[e.clientX,e.clientY];v.setPointerCapture(e.pointerId)};v.onpointermove=e=>{if(!at)return;const k=640/v.clientWidth;px+=(e.clientX-at[0])*k;py+=(e.clientY-at[1])*k;at=[e.clientX,e.clientY];draw()};v.onpointerup=v.onpointercancel=()=>at=null;
-$('send').onclick=()=>{$('send').disabled=true;$('send').textContent='Sending…';v.toBlob(async b=>{let ok=false;try{ok=(await fetch(location.pathname,{method:'POST',body:b})).ok}catch(e){}
- if(ok){$('t').textContent='Done. The new icon is on your TV. You can close this page.';for(const e of['o','send','fl'])$(e).hidden=true}
- else{$('send').disabled=false;$('send').textContent='Send to TV';$('t').textContent='The TV didn’t answer. Keep the QR code open on the TV. If it was closed, scan the new one.'}},'image/png')};
+$('send').onclick=()=>{$('send').disabled=true;$('send').textContent=L('Sending…','Envoi…');v.toBlob(async b=>{let ok=false;try{ok=(await fetch(location.pathname,{method:'POST',body:b})).ok}catch(e){}
+ if(ok){$('t').textContent=L('Done. The new icon is on your TV. You can close this page.','C’est fait. La nouvelle icône est sur votre téléviseur. Vous pouvez fermer cette page.');for(const e of['o','send','fl'])$(e).hidden=true}
+ else{$('send').disabled=false;$('send').textContent=L('Send to TV','Envoyer au téléviseur');$('t').textContent=L('The TV didn’t answer. Keep the QR code open on the TV. If it was closed, scan the new one.','Le téléviseur n’a pas répondu. Gardez le code QR ouvert sur le téléviseur. S’il a été fermé, balayez le nouveau.')}},'image/png')};
 </script></html>

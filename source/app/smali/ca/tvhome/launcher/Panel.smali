@@ -397,13 +397,17 @@
 .end method
 
 .method private say(Ljava/lang/String;)V
-    .locals 1
+    .locals 2
 
     .prologue
     .line 251
-    const/4 v0, 0x1
+    invoke-static {p1}, Lca/tvhome/launcher/Words;->t(Ljava/lang/String;)Ljava/lang/String;
 
-    invoke-static {p0, p1, v0}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    move-result-object v0
+
+    const/4 v1, 0x1
+
+    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
     move-result-object v0
 

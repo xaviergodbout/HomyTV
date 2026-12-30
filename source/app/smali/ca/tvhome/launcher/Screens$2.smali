@@ -144,6 +144,10 @@
 
     const-string v1, "This TV doesn\u2019t let Homy TV start the screensaver"
 
+    invoke-static {v1}, Lca/tvhome/launcher/Words;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     const/4 v2, 0x1
 
     invoke-static {v0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;

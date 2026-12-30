@@ -248,7 +248,7 @@ public class Panel extends Activity {
         });
     }
 
-    private void say(String t) { Toast.makeText(this, t, Toast.LENGTH_LONG).show(); }
+    private void say(String t) { Toast.makeText(this, Words.t(t), Toast.LENGTH_LONG).show(); }
 
     /** "wifi", "cable", "other", or "" when the TV is offline. Android names the one in use, so a cable wins over Wi-Fi. */
     static String network(Context c) {

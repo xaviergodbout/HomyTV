@@ -69,6 +69,10 @@
 
     const-string v1, "The Plex app isn\'t installed"
 
+    invoke-static {v1}, Lca/tvhome/launcher/Words;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v1
+
     invoke-static {v0, v1}, Lca/tvhome/launcher/Main;->access$700(Lca/tvhome/launcher/Main;Ljava/lang/String;)V
 
     .line 298
@@ -150,6 +154,10 @@
     move-result-object v1
 
     const-string v2, "Plex can\'t be opened"
+
+    invoke-static {v2}, Lca/tvhome/launcher/Words;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
 
     invoke-static {v0, v1, v2}, Lca/tvhome/launcher/Main;->access$1200(Lca/tvhome/launcher/Main;Landroid/content/Intent;Ljava/lang/String;)Z
 

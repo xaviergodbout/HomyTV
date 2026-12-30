@@ -96,7 +96,7 @@ class Screens {
                     p.edit().putString("deaf", Build.FINGERPRINT).apply();
                     done(a);
                 } else {
-                    Toast.makeText(a, "This TV doesn’t let Homy TV start the screensaver", Toast.LENGTH_LONG).show();
+                    Toast.makeText(a, Words.t("This TV doesn’t let Homy TV start the screensaver"), Toast.LENGTH_LONG).show();
                     done(a);
                 }
             }

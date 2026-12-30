@@ -1,0 +1,23 @@
+// How often new suggestions are picked, and team logos without their empty border.
+const OUT=process.env.OUT||require('fs').mkdtempSync(require('os').tmpdir()+'/homytv-')+'/';
+const {chromium}=require('playwright');
+(async()=>{const b=await chromium.launch(),x=await b.newContext({viewport:{width:1280,height:720},timezoneId:'America/Toronto'});let bad=0;const R=(n,ok,q='')=>{if(!ok)bad++;console.log(ok?'ok ':'BAD',n,ok?'':JSON.stringify(q))},errs=[];
+const H=36e5,run=async(o)=>{const p=await x.newPage();p.on('pageerror',e=>errs.push(String(e)));await p.clock.setFixedTime(new Date(o.now||'2026-10-20T12:00:00-04:00'));
+ await p.addInitScript(o=>{window.picks=0;const js=(i,q,s=200)=>setTimeout(()=>reply(i,s,typeof q==='string'?q:JSON.stringify(q),'c=1'),5),svg=(c)=>`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640"><rect x="280" y="200" width="400" height="240" fill="${c}"/></svg>`;
+  window.Extra={up(){},iconPageEnd(){}};window.Native={load:()=>JSON.stringify({setup:true,token:'T',seerr:'http://seerr',newOn:false,qcOn:false,forMe:false,streamOnly:false,users:[],teams:o.teams||[],sgFreq:o.freq,cache:{v:17,cw:{},sgAt:Date.now()-o.age,sgHol:o.hol||'',sg:[{id:'s:movie:1',mid:1,t:'Old',s:'Film',d:'',big:''}]}}),save:v=>window.saved=v,backup(){},restore:()=>'',device:()=>'d',homeOn:()=>true,inputs:()=>'[]',log(){},toast(){},apps:i=>js(i,[{id:'a',label:'A',color:'#245',icon:''}]),logo(){},
+  http:(i,m,u)=>{if(u.includes('trending')&&u.endsWith('=1'))picks++;if(u.includes('/auth/plex'))return js(i,{});if(u.endsWith('.svg'))return o.nosvg?js(i,'',0):js(i,svg(u.includes('CBJ')?'#fff':'#fc0'));
+   if(u.includes('/schedule/')){const s=(a,n)=>({abbrev:a,commonName:{default:n},placeName:{default:n},darkLogo:`https://assets.nhle.com/${a}_dark.svg`});return js(i,{gameWeek:[{date:u.slice(-10),games:[{id:1,startTimeUTC:u.slice(-10)+'T23:00:00Z',venue:{default:'Centre Bell'},gameState:'FUT',gameScheduleState:'OK',awayTeam:s('CBJ','Blue Jackets'),homeTeam:s('MTL','Canadiens')}]}]})}
+   js(i,{results:[]})}}},o);
+ await p.route(/^https?:/,r=>r.abort());await p.goto('file://'+__dirname+'/app/assets/home.html');await p.waitForTimeout(900);return p};
+const cases=[['2 hours, after 1',2,1,0],['2 hours, after 3',2,3,1],['a setting from before',undefined,3,1],['a day, after 23',24,23,0],['a day, after 25',24,25,1],['2 days, after 47',48,47,0],['2 days, after 49',48,49,1],['a week, after 6 days',168,144,0],['a week, after 8 days',168,192,1],['a month, after 29 days',720,696,0],['a month, after 31 days',720,744,1]];
+await Promise.all(cases.map(async([n,freq,h,want])=>{const p=await run({freq,age:h*H});const got=await p.evaluate(()=>picks>0?1:0);R('every '+n,got===want,got);await p.close()}));
+let p=await run({freq:720,age:48*H,hol:'Halloween',now:'2026-11-02T12:00:00-05:00'});R('Halloween picks go when Halloween is over',await p.evaluate(()=>picks>0));await p.close();
+p=await run({freq:720,age:48*H,hol:'Halloween'});R('and stay until then',await p.evaluate(()=>picks===0));await p.close();
+p=await run({freq:720,age:24*H,teams:[{lg:'nhl',id:'MTL',name:'Montréal Canadiens',logo:[]}]});R('a game still shows with suggestions once a month',await p.evaluate(()=>sgs()[0].id)==='g:nhl:1'&&await p.evaluate(()=>picks===0));
+await p.evaluate(()=>onHome());await p.waitForTimeout(900);
+const z=await p.evaluate(()=>[...document.querySelectorAll('#bd .gm img')].map(i=>{const k=Math.min(i.clientWidth/i.naturalWidth,i.clientHeight/i.naturalHeight);return[i.src.slice(0,14),(i.naturalWidth/i.naturalHeight).toFixed(2),Math.round(i.naturalWidth*k),i.clientWidth]}));
+R('the empty border is cut off and the logo fills its place',z.length===2&&z.every(q=>q[0]==='data:image/png'&&Math.abs(q[1]-1.67)<.06&&q[2]>=q[3]-1),z);await p.screenshot({path:OUT+'logos.png'});
+await p.evaluate(()=>{act({dataset:{a:'set'}});openPage('sg');settings('fq')});const v=()=>p.evaluate(()=>$('#set [data-a=fq] em').textContent);const seen=[await v()];for(const k of['ArrowRight','ArrowLeft','ArrowLeft','ArrowLeft','ArrowLeft','OK']){await p.evaluate(k=>press(k),k);seen.push(await v())}
+R('left, right and OK change it',seen.join()==='Every month,Every month,Every week,Every 2 days,Every day,Every 2 hours,Every day',seen);R('and it is saved',await p.evaluate(()=>JSON.parse(saved).sgFreq)===24);await p.waitForTimeout(250);await p.screenshot({path:OUT+'freq.png'});await p.close();
+p=await run({freq:720,age:H,nosvg:true,teams:[{lg:'nhl',id:'MTL',name:'M',logo:[]}]});await p.waitForTimeout(400);R('no logo at all: letters',await p.evaluate(()=>[...document.querySelectorAll('#bd .gm b')].map(q=>q.textContent).join())==='CBJ,MTL');await p.close();
+console.log(bad,'bad; errors',errs);await b.close();if(bad||errs.length)process.exitCode=1})()

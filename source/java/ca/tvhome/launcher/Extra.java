@@ -87,6 +87,9 @@ public class Extra {
         }
     }
 
+    /** The language chosen in Launcher settings. */
+    @JavascriptInterface public void language(String code) { Words.fr = "fr".equals(code); }
+
     /* ---- quick settings ---- */
 
     /** False once Google's home app is switched off. Its quick settings panel goes with it. */

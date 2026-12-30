@@ -68,6 +68,10 @@
 
     const-string v2, "This TV doesn\'t let the launcher switch inputs"
 
+    invoke-static {v2}, Lca/tvhome/launcher/Words;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
     invoke-static {v0, v1, v2}, Lca/tvhome/launcher/Main;->access$1200(Lca/tvhome/launcher/Main;Landroid/content/Intent;Ljava/lang/String;)Z
 
     .line 316

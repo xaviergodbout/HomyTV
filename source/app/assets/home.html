@@ -177,6 +177,15 @@ html,body{height:100%;overflow:hidden;user-select:none}
 #src{position:relative;display:block}#src span{display:block;transition:transform .28s cubic-bezier(.2,.7,.2,1)}#src img{position:absolute;left:0;top:50%;height:.8em;margin-top:-.4em;opacity:0;transition:opacity .2s}.hx #src img{opacity:.6}.hx #src span{transform:translateX(var(--lw,0em))}
 #hint{position:absolute;z-index:6;left:50%;bottom:1.8em;transform:translateX(-50%);background:#2a2c31;border-radius:9em;padding:.6em 1.6em;display:flex;gap:1.6em;opacity:0;pointer-events:none;transition:opacity .2s}.moving #hint{opacity:1}#hint b{font-weight:500;background:#ffffff26;border-radius:.45em;padding:.1em .55em;margin-inline-end:.45em}
 #bd,#sh,#fade{will-change:opacity}
+#bd .gm{overflow:hidden}#bd .gm svg{position:absolute;left:0;top:-8.334%;width:107.032%;height:108.334%;transition:transform .28s cubic-bezier(.2,.7,.2,1);will-change:transform}
+#bd .gm img,#bd .gm b{position:absolute;top:18.5%;height:29%;object-fit:contain;object-position:center;will-change:transform}#bd .gm .ga{left:53.9%;width:17.5%}#bd .gm .gh{left:75.3%;width:18.8%}
+/* The opened view: larger logos in the middle of the free space, the same distance from the line between them, which moves left to make room. */
+#bd.hx .gm svg{transform:translate(-5.98%,7.69%)}#bd.hx .gm .ga{left:37.6%;width:26.4%;top:21%;height:44%}#bd.hx .gm .gh{left:69.7%;width:24.4%;top:21%;height:44%}
+#home.hx.gd #hero{transform:translateY(5vh)}.hx.gd #hero button{max-width:26em}.hx.gd #hero h1 span{display:block}#hero p i{font-style:normal}#hero .c2,.hx.gd #hero .c1{display:none}.hx.gd #hero .c2{display:inline}
+#src .lv::before{content:"";display:inline-block;width:.6em;height:.6em;border-radius:9em;background:#ff4545;margin-right:.45em}
+/* The live score in the opened view, in the style of the counter it stands beside. */
+#sc{position:absolute;z-index:2;right:calc(var(--m) + 7.4em);bottom:19.5%;display:flex;gap:.7em;align-items:baseline;border-radius:9em;padding:.42em 1.2em;background:#ffffff26;font-size:1.1em;line-height:1.5;color:#ffffffcc;font-variant-numeric:tabular-nums;text-shadow:0 0 .5em #000a;white-space:nowrap;opacity:0;transition:opacity .2s}#sc b{color:#fff;font-weight:600}#sc span:last-child{margin-left:.5em}#sc:empty{display:none}.hx #sc{opacity:1}#bd .gm b{display:grid;place-items:center;font-size:4.6em;font-weight:600;color:#fff}
+.tm{border-radius:.7em!important;padding:.3em;background:#ffffff14!important}.tm img{display:block;width:100%;height:100%;object-fit:contain}.wide-edge img{transform:scale(1.35)}.on .tm{background:#26282c!important}
 #fade{position:absolute;z-index:2;inset:0 0 auto;height:8em;background:linear-gradient(#07080c 87%,#07080c00);opacity:0;transition:opacity .2s;pointer-events:none}.dn #fade{opacity:1}
 .av img,.av u,.fc img,.ppl .fc>u{width:100%;height:100%;border-radius:50%;object-fit:cover;display:grid;place-items:center;text-decoration:none;color:#fff;font-weight:500}
 .av u{font-size:1.5em}#ava svg{margin:auto}
@@ -197,7 +206,7 @@ html,body{height:100%;overflow:hidden;user-select:none}
       <span id="clk"></span></div>
     <div id="pr" data-r></div>
     <div id="hero"><div id="hr" data-r><button id="slide" data-a="slide" data-id="slide"><span id="src"></span><h1></h1><p></p><p></p><span id="go">View and request</span></button></div></div>
-    <div id="dots"></div>
+    <div id="dots"></div><div id="sc"></div>
     <div id="fade"></div>
     <div id="dim"></div>
     <div id="rows"><div id="pad"></div></div>
@@ -214,23 +223,32 @@ html,body{height:100%;overflow:hidden;user-select:none}
 <script>/* QR Code Generator for JavaScript, Copyright (c) 2009 Kazuhiko Arase, MIT license: http://www.opensource.org/licenses/mit-license.php */
 var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],f={},c=function(t,r){o=function(t){for(var r=new Array(t),e=0;e<t;e+=1){r[e]=new Array(t);for(var n=0;n<t;n+=1)r[e][n]=null}return r}(i=4*e+17),l(0,0),l(i-7,0),l(0,i-7),s(),h(),d(t,r),e>=7&&v(t),null==a&&(a=p(e,n,u)),w(a,r)},l=function(t,r){for(var e=-1;e<=7;e+=1)if(!(t+e<=-1||i<=t+e))for(var n=-1;n<=7;n+=1)r+n<=-1||i<=r+n||(o[t+e][r+n]=0<=e&&e<=6&&(0==n||6==n)||0<=n&&n<=6&&(0==e||6==e)||2<=e&&e<=4&&2<=n&&n<=4)},h=function(){for(var t=8;t<i-8;t+=1)null==o[t][6]&&(o[t][6]=t%2==0);for(var r=8;r<i-8;r+=1)null==o[6][r]&&(o[6][r]=r%2==0)},s=function(){for(var t=B.getPatternPosition(e),r=0;r<t.length;r+=1)for(var n=0;n<t.length;n+=1){var i=t[r],a=t[n];if(null==o[i][a])for(var u=-2;u<=2;u+=1)for(var f=-2;f<=2;f+=1)o[i+u][a+f]=-2==u||2==u||-2==f||2==f||0==u&&0==f}},v=function(t){for(var r=B.getBCHTypeNumber(e),n=0;n<18;n+=1){var a=!t&&1==(r>>n&1);o[Math.floor(n/3)][n%3+i-8-3]=a}for(n=0;n<18;n+=1){a=!t&&1==(r>>n&1);o[n%3+i-8-3][Math.floor(n/3)]=a}},d=function(t,r){for(var e=n<<3|r,a=B.getBCHTypeInfo(e),u=0;u<15;u+=1){var f=!t&&1==(a>>u&1);u<6?o[u][8]=f:u<8?o[u+1][8]=f:o[i-15+u][8]=f}for(u=0;u<15;u+=1){f=!t&&1==(a>>u&1);u<8?o[8][i-u-1]=f:u<9?o[8][15-u-1+1]=f:o[8][15-u-1]=f}o[i-8][8]=!t},w=function(t,r){for(var e=-1,n=i-1,a=7,u=0,f=B.getMaskFunction(r),c=i-1;c>0;c-=2)for(6==c&&(c-=1);;){for(var g=0;g<2;g+=1)if(null==o[n][c-g]){var l=!1;u<t.length&&(l=1==(t[u]>>>a&1)),f(n,c-g)&&(l=!l),o[n][c-g]=l,-1==(a-=1)&&(u+=1,a=7)}if((n+=e)<0||i<=n){n-=e,e=-e;break}}},p=function(t,r,e){for(var n=A.getRSBlocks(t,r),o=b(),i=0;i<e.length;i+=1){var a=e[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var u=0;for(i=0;i<n.length;i+=1)u+=n[i].dataCount;if(o.getLengthInBits()>8*u)throw"code length overflow. ("+o.getLengthInBits()+">"+8*u+")";for(o.getLengthInBits()+4<=8*u&&o.put(0,4);o.getLengthInBits()%8!=0;)o.putBit(!1);for(;!(o.getLengthInBits()>=8*u||(o.put(236,8),o.getLengthInBits()>=8*u));)o.put(17,8);return function(t,r){for(var e=0,n=0,o=0,i=new Array(r.length),a=new Array(r.length),u=0;u<r.length;u+=1){var f=r[u].dataCount,c=r[u].totalCount-f;n=Math.max(n,f),o=Math.max(o,c),i[u]=new Array(f);for(var g=0;g<i[u].length;g+=1)i[u][g]=255&t.getBuffer()[g+e];e+=f;var l=B.getErrorCorrectPolynomial(c),h=k(i[u],l.getLength()-1).mod(l);for(a[u]=new Array(l.getLength()-1),g=0;g<a[u].length;g+=1){var s=g+h.getLength()-a[u].length;a[u][g]=s>=0?h.getAt(s):0}}var v=0;for(g=0;g<r.length;g+=1)v+=r[g].totalCount;var d=new Array(v),w=0;for(g=0;g<n;g+=1)for(u=0;u<r.length;u+=1)g<i[u].length&&(d[w]=i[u][g],w+=1);for(g=0;g<o;g+=1)for(u=0;u<r.length;u+=1)g<a[u].length&&(d[w]=a[u][g],w+=1);return d}(o,n)};f.addData=function(t,r){var e=null;switch(r=r||"Byte"){case"Numeric":e=M(t);break;case"Alphanumeric":e=x(t);break;case"Byte":e=m(t);break;case"Kanji":e=L(t);break;default:throw"mode:"+r}u.push(e),a=null},f.isDark=function(t,r){if(t<0||i<=t||r<0||i<=r)throw t+","+r;return o[t][r]},f.getModuleCount=function(){return i},f.make=function(){if(e<1){for(var t=1;t<40;t++){for(var r=A.getRSBlocks(t,n),o=b(),i=0;i<u.length;i++){var a=u[i];o.put(a.getMode(),4),o.put(a.getLength(),B.getLengthInBits(a.getMode(),t)),a.write(o)}var g=0;for(i=0;i<r.length;i++)g+=r[i].dataCount;if(o.getLengthInBits()<=8*g)break}e=t}c(!1,function(){for(var t=0,r=0,e=0;e<8;e+=1){c(!0,e);var n=B.getLostPoint(f);(0==e||t>n)&&(t=n,r=e)}return r}())},f.createTableTag=function(t,r){t=t||2;var e="";e+='<table style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: "+(r=void 0===r?4*t:r)+"px;",e+='">',e+="<tbody>";for(var n=0;n<f.getModuleCount();n+=1){e+="<tr>";for(var o=0;o<f.getModuleCount();o+=1)e+='<td style="',e+=" border-width: 0px; border-style: none;",e+=" border-collapse: collapse;",e+=" padding: 0px; margin: 0px;",e+=" width: "+t+"px;",e+=" height: "+t+"px;",e+=" background-color: ",e+=f.isDark(n,o)?"#000000":"#ffffff",e+=";",e+='"/>';e+="</tr>"}return e+="</tbody>",e+="</table>"},f.createSvgTag=function(t,r,e,n){var o={};"object"==typeof arguments[0]&&(t=(o=arguments[0]).cellSize,r=o.margin,e=o.alt,n=o.title),t=t||2,r=void 0===r?4*t:r,(e="string"==typeof e?{text:e}:e||{}).text=e.text||null,e.id=e.text?e.id||"qrcode-description":null,(n="string"==typeof n?{text:n}:n||{}).text=n.text||null,n.id=n.text?n.id||"qrcode-title":null;var i,a,u,c,g=f.getModuleCount()*t+2*r,l="";for(c="l"+t+",0 0,"+t+" -"+t+",0 0,-"+t+"z ",l+='<svg version="1.1" xmlns="http://www.w3.org/2000/svg"',l+=o.scalable?"":' width="'+g+'px" height="'+g+'px"',l+=' viewBox="0 0 '+g+" "+g+'" ',l+=' preserveAspectRatio="xMinYMin meet"',l+=n.text||e.text?' role="img" aria-labelledby="'+y([n.id,e.id].join(" ").trim())+'"':"",l+=">",l+=n.text?'<title id="'+y(n.id)+'">'+y(n.text)+"</title>":"",l+=e.text?'<description id="'+y(e.id)+'">'+y(e.text)+"</description>":"",l+='<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>',l+='<path d="',a=0;a<f.getModuleCount();a+=1)for(u=a*t+r,i=0;i<f.getModuleCount();i+=1)f.isDark(a,i)&&(l+="M"+(i*t+r)+","+u+c);return l+='" stroke="transparent" fill="black"/>',l+="</svg>"},f.createDataURL=function(t,r){t=t||2,r=void 0===r?4*t:r;var e=f.getModuleCount()*t+2*r,n=r,o=e-r;return I(e,e,function(r,e){if(n<=r&&r<o&&n<=e&&e<o){var i=Math.floor((r-n)/t),a=Math.floor((e-n)/t);return f.isDark(a,i)?0:1}return 1})},f.createImgTag=function(t,r,e){t=t||2,r=void 0===r?4*t:r;var n=f.getModuleCount()*t+2*r,o="";return o+="<img",o+=' src="',o+=f.createDataURL(t,r),o+='"',o+=' width="',o+=n,o+='"',o+=' height="',o+=n,o+='"',e&&(o+=' alt="',o+=y(e),o+='"'),o+="/>"};var y=function(t){for(var r="",e=0;e<t.length;e+=1){var n=t.charAt(e);switch(n){case"<":r+="&lt;";break;case">":r+="&gt;";break;case"&":r+="&amp;";break;case'"':r+="&quot;";break;default:r+=n}}return r};return f.createASCII=function(t,r){if((t=t||1)<2)return function(t){t=void 0===t?2:t;var r,e,n,o,i,a=1*f.getModuleCount()+2*t,u=t,c=a-t,g={"██":"█","█ ":"▀"," █":"▄","  ":" "},l={"██":"▀","█ ":"▀"," █":" ","  ":" "},h="";for(r=0;r<a;r+=2){for(n=Math.floor((r-u)/1),o=Math.floor((r+1-u)/1),e=0;e<a;e+=1)i="█",u<=e&&e<c&&u<=r&&r<c&&f.isDark(n,Math.floor((e-u)/1))&&(i=" "),u<=e&&e<c&&u<=r+1&&r+1<c&&f.isDark(o,Math.floor((e-u)/1))?i+=" ":i+="█",h+=t<1&&r+1>=c?l[i]:g[i];h+="\n"}return a%2&&t>0?h.substring(0,h.length-a-1)+Array(a+1).join("▀"):h.substring(0,h.length-1)}(r);t-=1,r=void 0===r?2*t:r;var e,n,o,i,a=f.getModuleCount()*t+2*r,u=r,c=a-r,g=Array(t+1).join("██"),l=Array(t+1).join("  "),h="",s="";for(e=0;e<a;e+=1){for(o=Math.floor((e-u)/t),s="",n=0;n<a;n+=1)i=1,u<=n&&n<c&&u<=e&&e<c&&f.isDark(o,Math.floor((n-u)/t))&&(i=0),s+=i?g:l;for(o=0;o<t;o+=1)h+=s+"\n"}return h.substring(0,h.length-1)},f.renderTo2dContext=function(t,r){r=r||2;for(var e=f.getModuleCount(),n=0;n<e;n++)for(var o=0;o<e;o++)t.fillStyle=f.isDark(n,o)?"black":"white",t.fillRect(o*r,n*r,r,r)},f};t.stringToBytes=(t.stringToBytesFuncs={default:function(t){for(var r=[],e=0;e<t.length;e+=1){var n=t.charCodeAt(e);r.push(255&n)}return r}}).default,t.createStringToBytes=function(t,r){var e=function(){for(var e=S(t),n=function(){var t=e.read();if(-1==t)throw"eof";return t},o=0,i={};;){var a=e.read();if(-1==a)break;var u=n(),f=n()<<8|n();i[String.fromCharCode(a<<8|u)]=f,o+=1}if(o!=r)throw o+" != "+r;return i}(),n="?".charCodeAt(0);return function(t){for(var r=[],o=0;o<t.length;o+=1){var i=t.charCodeAt(o);if(i<128)r.push(i);else{var a=e[t.charAt(o)];"number"==typeof a?(255&a)==a?r.push(a):(r.push(a>>>8),r.push(255&a)):r.push(n)}}return r}};var r,e,n,o,i,a=1,u=2,f=4,c=8,g={L:1,M:0,Q:3,H:2},l=0,h=1,s=2,v=3,d=4,w=5,p=6,y=7,B=(r=[[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]],e=1335,n=7973,i=function(t){for(var r=0;0!=t;)r+=1,t>>>=1;return r},(o={}).getBCHTypeInfo=function(t){for(var r=t<<10;i(r)-i(e)>=0;)r^=e<<i(r)-i(e);return 21522^(t<<10|r)},o.getBCHTypeNumber=function(t){for(var r=t<<12;i(r)-i(n)>=0;)r^=n<<i(r)-i(n);return t<<12|r},o.getPatternPosition=function(t){return r[t-1]},o.getMaskFunction=function(t){switch(t){case l:return function(t,r){return(t+r)%2==0};case h:return function(t,r){return t%2==0};case s:return function(t,r){return r%3==0};case v:return function(t,r){return(t+r)%3==0};case d:return function(t,r){return(Math.floor(t/2)+Math.floor(r/3))%2==0};case w:return function(t,r){return t*r%2+t*r%3==0};case p:return function(t,r){return(t*r%2+t*r%3)%2==0};case y:return function(t,r){return(t*r%3+(t+r)%2)%2==0};default:throw"bad maskPattern:"+t}},o.getErrorCorrectPolynomial=function(t){for(var r=k([1],0),e=0;e<t;e+=1)r=r.multiply(k([1,C.gexp(e)],0));return r},o.getLengthInBits=function(t,r){if(1<=r&&r<10)switch(t){case a:return 10;case u:return 9;case f:case c:return 8;default:throw"mode:"+t}else if(r<27)switch(t){case a:return 12;case u:return 11;case f:return 16;case c:return 10;default:throw"mode:"+t}else{if(!(r<41))throw"type:"+r;switch(t){case a:return 14;case u:return 13;case f:return 16;case c:return 12;default:throw"mode:"+t}}},o.getLostPoint=function(t){for(var r=t.getModuleCount(),e=0,n=0;n<r;n+=1)for(var o=0;o<r;o+=1){for(var i=0,a=t.isDark(n,o),u=-1;u<=1;u+=1)if(!(n+u<0||r<=n+u))for(var f=-1;f<=1;f+=1)o+f<0||r<=o+f||0==u&&0==f||a==t.isDark(n+u,o+f)&&(i+=1);i>5&&(e+=3+i-5)}for(n=0;n<r-1;n+=1)for(o=0;o<r-1;o+=1){var c=0;t.isDark(n,o)&&(c+=1),t.isDark(n+1,o)&&(c+=1),t.isDark(n,o+1)&&(c+=1),t.isDark(n+1,o+1)&&(c+=1),0!=c&&4!=c||(e+=3)}for(n=0;n<r;n+=1)for(o=0;o<r-6;o+=1)t.isDark(n,o)&&!t.isDark(n,o+1)&&t.isDark(n,o+2)&&t.isDark(n,o+3)&&t.isDark(n,o+4)&&!t.isDark(n,o+5)&&t.isDark(n,o+6)&&(e+=40);for(o=0;o<r;o+=1)for(n=0;n<r-6;n+=1)t.isDark(n,o)&&!t.isDark(n+1,o)&&t.isDark(n+2,o)&&t.isDark(n+3,o)&&t.isDark(n+4,o)&&!t.isDark(n+5,o)&&t.isDark(n+6,o)&&(e+=40);var g=0;for(o=0;o<r;o+=1)for(n=0;n<r;n+=1)t.isDark(n,o)&&(g+=1);return e+=Math.abs(100*g/r/r-50)/5*10},o),C=function(){for(var t=new Array(256),r=new Array(256),e=0;e<8;e+=1)t[e]=1<<e;for(e=8;e<256;e+=1)t[e]=t[e-4]^t[e-5]^t[e-6]^t[e-8];for(e=0;e<255;e+=1)r[t[e]]=e;var n={glog:function(t){if(t<1)throw"glog("+t+")";return r[t]},gexp:function(r){for(;r<0;)r+=255;for(;r>=256;)r-=255;return t[r]}};return n}();function k(t,r){if(void 0===t.length)throw t.length+"/"+r;var e=function(){for(var e=0;e<t.length&&0==t[e];)e+=1;for(var n=new Array(t.length-e+r),o=0;o<t.length-e;o+=1)n[o]=t[o+e];return n}(),n={getAt:function(t){return e[t]},getLength:function(){return e.length},multiply:function(t){for(var r=new Array(n.getLength()+t.getLength()-1),e=0;e<n.getLength();e+=1)for(var o=0;o<t.getLength();o+=1)r[e+o]^=C.gexp(C.glog(n.getAt(e))+C.glog(t.getAt(o)));return k(r,0)},mod:function(t){if(n.getLength()-t.getLength()<0)return n;for(var r=C.glog(n.getAt(0))-C.glog(t.getAt(0)),e=new Array(n.getLength()),o=0;o<n.getLength();o+=1)e[o]=n.getAt(o);for(o=0;o<t.getLength();o+=1)e[o]^=C.gexp(C.glog(t.getAt(o))+r);return k(e,0).mod(t)}};return n}var A=function(){var t=[[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]],r=function(t,r){var e={};return e.totalCount=t,e.dataCount=r,e},e={};return e.getRSBlocks=function(e,n){var o=function(r,e){switch(e){case g.L:return t[4*(r-1)+0];case g.M:return t[4*(r-1)+1];case g.Q:return t[4*(r-1)+2];case g.H:return t[4*(r-1)+3];default:return}}(e,n);if(void 0===o)throw"bad rs block @ typeNumber:"+e+"/errorCorrectionLevel:"+n;for(var i=o.length/3,a=[],u=0;u<i;u+=1)for(var f=o[3*u+0],c=o[3*u+1],l=o[3*u+2],h=0;h<f;h+=1)a.push(r(c,l));return a},e}(),b=function(){var t=[],r=0,e={getBuffer:function(){return t},getAt:function(r){var e=Math.floor(r/8);return 1==(t[e]>>>7-r%8&1)},put:function(t,r){for(var n=0;n<r;n+=1)e.putBit(1==(t>>>r-n-1&1))},getLengthInBits:function(){return r},putBit:function(e){var n=Math.floor(r/8);t.length<=n&&t.push(0),e&&(t[n]|=128>>>r%8),r+=1}};return e},M=function(t){var r=a,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+2<r.length;)t.put(o(r.substring(n,n+3)),10),n+=3;n<r.length&&(r.length-n==1?t.put(o(r.substring(n,n+1)),4):r.length-n==2&&t.put(o(r.substring(n,n+2)),7))}},o=function(t){for(var r=0,e=0;e<t.length;e+=1)r=10*r+i(t.charAt(e));return r},i=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);throw"illegal char :"+t};return n},x=function(t){var r=u,e=t,n={getMode:function(){return r},getLength:function(t){return e.length},write:function(t){for(var r=e,n=0;n+1<r.length;)t.put(45*o(r.charAt(n))+o(r.charAt(n+1)),11),n+=2;n<r.length&&t.put(o(r.charAt(n)),6)}},o=function(t){if("0"<=t&&t<="9")return t.charCodeAt(0)-"0".charCodeAt(0);if("A"<=t&&t<="Z")return t.charCodeAt(0)-"A".charCodeAt(0)+10;switch(t){case" ":return 36;case"$":return 37;case"%":return 38;case"*":return 39;case"+":return 40;case"-":return 41;case".":return 42;case"/":return 43;case":":return 44;default:throw"illegal char :"+t}};return n},m=function(r){var e=f,n=t.stringToBytes(r),o={getMode:function(){return e},getLength:function(t){return n.length},write:function(t){for(var r=0;r<n.length;r+=1)t.put(n[r],8)}};return o},L=function(r){var e=c,n=t.stringToBytesFuncs.SJIS;if(!n)throw"sjis not supported.";!function(){var t=n("友");if(2!=t.length||38726!=(t[0]<<8|t[1]))throw"sjis not supported."}();var o=n(r),i={getMode:function(){return e},getLength:function(t){return~~(o.length/2)},write:function(t){for(var r=o,e=0;e+1<r.length;){var n=(255&r[e])<<8|255&r[e+1];if(33088<=n&&n<=40956)n-=33088;else{if(!(57408<=n&&n<=60351))throw"illegal char at "+(e+1)+"/"+n;n-=49472}n=192*(n>>>8&255)+(255&n),t.put(n,13),e+=2}if(e<r.length)throw"illegal char at "+(e+1)}};return i},D=function(){var t=[],r={writeByte:function(r){t.push(255&r)},writeShort:function(t){r.writeByte(t),r.writeByte(t>>>8)},writeBytes:function(t,e,n){e=e||0,n=n||t.length;for(var o=0;o<n;o+=1)r.writeByte(t[o+e])},writeString:function(t){for(var e=0;e<t.length;e+=1)r.writeByte(t.charCodeAt(e))},toByteArray:function(){return t},toString:function(){var r="";r+="[";for(var e=0;e<t.length;e+=1)e>0&&(r+=","),r+=t[e];return r+="]"}};return r},S=function(t){var r=t,e=0,n=0,o=0,i={read:function(){for(;o<8;){if(e>=r.length){if(0==o)return-1;throw"unexpected end of file./"+o}var t=r.charAt(e);if(e+=1,"="==t)return o=0,-1;t.match(/^\s$/)||(n=n<<6|a(t.charCodeAt(0)),o+=6)}var i=n>>>o-8&255;return o-=8,i}},a=function(t){if(65<=t&&t<=90)return t-65;if(97<=t&&t<=122)return t-97+26;if(48<=t&&t<=57)return t-48+52;if(43==t)return 62;if(47==t)return 63;throw"c:"+t};return i},I=function(t,r,e){for(var n=function(t,r){var e=t,n=r,o=new Array(t*r),i={setPixel:function(t,r,n){o[r*e+t]=n},write:function(t){t.writeString("GIF87a"),t.writeShort(e),t.writeShort(n),t.writeByte(128),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(0),t.writeByte(255),t.writeByte(255),t.writeByte(255),t.writeString(","),t.writeShort(0),t.writeShort(0),t.writeShort(e),t.writeShort(n),t.writeByte(0);var r=a(2);t.writeByte(2);for(var o=0;r.length-o>255;)t.writeByte(255),t.writeBytes(r,o,255),o+=255;t.writeByte(r.length-o),t.writeBytes(r,o,r.length-o),t.writeByte(0),t.writeString(";")}},a=function(t){for(var r=1<<t,e=1+(1<<t),n=t+1,i=u(),a=0;a<r;a+=1)i.add(String.fromCharCode(a));i.add(String.fromCharCode(r)),i.add(String.fromCharCode(e));var f,c,g,l=D(),h=(f=l,c=0,g=0,{write:function(t,r){if(t>>>r!=0)throw"length over";for(;c+r>=8;)f.writeByte(255&(t<<c|g)),r-=8-c,t>>>=8-c,g=0,c=0;g|=t<<c,c+=r},flush:function(){c>0&&f.writeByte(g)}});h.write(r,n);var s=0,v=String.fromCharCode(o[s]);for(s+=1;s<o.length;){var d=String.fromCharCode(o[s]);s+=1,i.contains(v+d)?v+=d:(h.write(i.indexOf(v),n),i.size()<4095&&(i.size()==1<<n&&(n+=1),i.add(v+d)),v=d)}return h.write(i.indexOf(v),n),h.write(e,n),h.flush(),l.toByteArray()},u=function(){var t={},r=0,e={add:function(n){if(e.contains(n))throw"dup key:"+n;t[n]=r,r+=1},size:function(){return r},indexOf:function(r){return t[r]},contains:function(r){return void 0!==t[r]}};return e};return i}(t,r),o=0;o<r;o+=1)for(var i=0;i<t;i+=1)n.setPixel(i,o,e(i,o));var a=D();n.write(a);for(var u=function(){var t=0,r=0,e=0,n="",o={},i=function(t){n+=String.fromCharCode(a(63&t))},a=function(t){if(t<0);else{if(t<26)return 65+t;if(t<52)return t-26+97;if(t<62)return t-52+48;if(62==t)return 43;if(63==t)return 47}throw"n:"+t};return o.writeByte=function(n){for(t=t<<8|255&n,r+=8,e+=1;r>=6;)i(t>>>r-6),r-=6},o.flush=function(){if(r>0&&(i(t<<6-r),t=0,r=0),e%3!=0)for(var o=3-e%3,a=0;a<o;a+=1)n+="="},o.toString=function(){return n},o}(),f=a.toByteArray(),c=0;c<f.length;c+=1)u.writeByte(f[c]);return u.flush(),"data:image/gif;base64,"+u};return t}();qrcode.stringToBytesFuncs["UTF-8"]=function(t){return function(t){for(var r=[],e=0;e<t.length;e++){var n=t.charCodeAt(e);n<128?r.push(n):n<2048?r.push(192|n>>6,128|63&n):n<55296||n>=57344?r.push(224|n>>12,128|n>>6&63,128|63&n):(e++,n=65536+((1023&n)<<10|1023&t.charCodeAt(e)),r.push(240|n>>18,128|n>>12&63,128|n>>6&63,128|63&n))}return r}(t)},function(t){"function"==typeof define&&define.amd?define([],t):"object"==typeof exports&&(module.exports=t())}(function(){return qrcode});
 </script>
-<script>
+<script src="lang.js"></script><script src="sport.js"></script><script>
 const $=s=>document.querySelector(s), N=window.Native;
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 
 /* ---- saved state ---- */
 /* build.sh writes these two. */
-const VERSION='1.15.1',BUILT='2026-12-26';
-const DEF={setup:false,cwOn:true,sgOn:true,streamOnly:true,forMe:true,noAnime:true,newOn:true,holOn:true,qcOn:true,size:{app:1,cw:1,inp:1},every:6,sgLine:true,off:{},inOn:true,cwPoster:false,appLab:'hide',plexFirst:false,rows:[],h24:false,cwPlay:false,order:[],hide:[],name:{},icon:{},no:[],gone:[],token:'',users:[],seerr:'',cache:{cw:{},sg:[]}};
+const VERSION='1.16.3',BUILT='2026-12-30';
+const DEF={setup:false,cwOn:true,sgOn:true,streamOnly:true,forMe:true,noAnime:true,newOn:true,holOn:true,qcOn:true,size:{app:1,cw:1,inp:1},every:6,sgLine:true,off:{},inOn:true,cwPoster:false,appLab:'hide',plexFirst:false,rows:[],h24:false,cwPlay:false,lang:'',spOn:true,teams:[],sgFreq:2,order:[],hide:[],name:{},icon:{},no:[],gone:[],token:'',users:[],seerr:'',cache:{cw:{},sg:[]}};
 let S={...DEF};try{S={...DEF,...JSON.parse(N.load())}}catch{}
+/* A new launcher starts in the TV's language. One that was set up before there was a choice stays in English. */
+if(!LANGS[S.lang])S.lang=!S.setup&&/^fr/i.test(navigator.language)?'fr':'en';
+/* The few texts that are part of this page keep their English version, so they can change both ways. */
+function useLang(){
+ LANG=S.lang;document.documentElement.lang=LANG;if(window.Extra&&Extra.language)Extra.language(LANG);
+ for(const e of document.querySelectorAll('#ic,#hint,#ava,#tv')){if(e.hasAttribute('aria-label')){e._en??=e.getAttribute('aria-label');e.setAttribute('aria-label',T(e._en))}if(e.id==='tv')continue;
+  for(const q of e.querySelectorAll('[aria-label]')){q._en??=q.getAttribute('aria-label');q.setAttribute('aria-label',T(q._en))}
+  const w=document.createTreeWalker(e,NodeFilter.SHOW_TEXT);for(let n;n=w.nextNode();){n._en??=n.data;n.data=T(n._en)}}}
 /* A copy of the settings goes in the app's folder, where it can be backed up over ADB. It leaves out the Plex sign-ins. */
-const KEEP=['cwOn','sgOn','streamOnly','forMe','noAnime','newOn','holOn','qcOn','size','every','sgLine','off','inOn','cwPoster','appLab','plexFirst','rows','h24','cwPlay','order','hide','name','icon','no','gone','seerr'];
+const KEEP=['cwOn','sgOn','streamOnly','forMe','noAnime','newOn','holOn','qcOn','size','every','sgLine','off','inOn','cwPoster','appLab','plexFirst','rows','h24','cwPlay','lang','spOn','teams','sgFreq','order','hide','name','icon','no','gone','seerr'];
 let backT=0;
 const backup=()=>{if(!S.setup)return;const prefs={};for(const k of KEEP)prefs[k]=S[k];N.backup(JSON.stringify({id:'b'+Date.now(),prefs,profiles:S.users.filter(u=>u.on).map(u=>u.name)}))};
 const save=()=>{N.save(JSON.stringify(S));clearTimeout(backT);backT=setTimeout(backup,3000)};
 /* Settings to restore, if a file with them was put there. Each file is used once. S.seed holds what needs Plex or the app list first. */
 try{const r=JSON.parse(N.restore()||'null');if(r&&r.id&&r.id!==S.seedId){for(const k of KEEP)if(r.prefs&&k in r.prefs)S[k]=k==='size'?{...S.size,...r.prefs[k]}:r.prefs[k];
  S.seedId=r.id;S.seed={profiles:r.profiles,libsOff:r.libsOff,order:r.orderLabels,hide:r.hideLabels,names:r.nameLabels,auto:!S.setup};S.cache.sgAt=0;save()}}catch(e){console.log('restore '+e)}
+if(!LANGS[S.lang])S.lang='en';useLang();
 const same=(a,b)=>String(a).trim().toLowerCase()===String(b).trim().toLowerCase();
 async function seedUsers(){const l=S.seed&&S.seed.profiles;if(!l)return;
  for(const u of S.users){const want=l.some(n=>same(n,u.name));u.on=false;if(want&&(!u.lock||u.token))await turnOn(u)}
@@ -249,8 +267,8 @@ let seq=0;const wait={};
 window.reply=(id,status,body,cookie)=>{const f=wait[id];delete wait[id];f&&f({status,body,cookie,json(){try{return JSON.parse(body)}catch{return null}}})};
 const call=f=>new Promise(ok=>{wait[++seq]=ok;f(seq)});
 const http=(method,url,headers={},body='',ms=8000)=>call(i=>N.http(i,method,url,JSON.stringify({Accept:'application/json',...headers}),body,ms));
-const ask=async(t,v='',pin=false)=>{const r=await call(i=>N.ask(i,t,v,pin));return r.status?r.body.trim():null};
-const toast=m=>{const e=$('#toast');e.textContent=m;e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3500)};
+const ask=async(t,v='',pin=false)=>{const r=await call(i=>N.ask(i,T(t),v,pin));return r.status?r.body.trim():null};
+const toast=m=>{const e=$('#toast');e.textContent=T(m);e.classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('show'),3500)};
 
 const off=(u,lib)=>(S.off[u]||[]).includes(lib);
 
@@ -490,8 +508,14 @@ async function french(tv,id){
  const en=await get('en');if(!en)return null;const has=q=>q&&q.overview&&q.overview.trim()!==(en.overview||'').trim();
  let f=await get('fr-CA');if(!has(f))f=await get('fr');
  return c[k]={at:Date.now(),t:en.originalTitle||en.originalName||'',d:has(f)?f.overview:''}}
+/* With the launcher in French, titles and descriptions from Seerr are fetched in French too, and kept for a month. */
+async function inTongue(x){
+ const c=S.cache.loc||(S.cache.loc={}),k=(x.tv?'tv':'movie')+x.mid;let h=c[k];
+ if(!h||Date.now()-h.at>2592e6){const r=await seerr('GET',`/${x.tv?'tv':'movie'}/${x.mid}?language=fr`),d=r&&r.status===200&&r.json();if(!d)return;h=c[k]={at:Date.now(),t:d.title||d.name||'',d:d.overview||''}}
+ if(h.t)x.t=h.t;if(h.d)x.d=h.d}
 async function inFrench(l){
- await Promise.all((l||[]).filter(x=>x.fr).map(async x=>{try{const tv=x.tv,id=x.fr;if(!await fromQc(tv?'tv':'movie',id))return;const f=await french(tv,id);if(!f)return;if(f.t)x.t=f.t;if(f.d)x.d=f.d}catch(e){N.log('french '+e)}}));
+ await Promise.all((l||[]).filter(x=>x.fr).map(async x=>{try{const tv=x.tv,id=x.fr;if(!await fromQc(tv?'tv':'movie',id))return;const f=await french(tv,id);if(!f)return;if(f.t)x.t=f.t;if(f.d)x.d=f.d;x.qc=!!f.d}catch(e){N.log('french '+e)}}));
+ if(LANG==='fr')await Promise.all((l||[]).filter(x=>x.mid&&!x.qc).map(x=>inTongue(x).catch(e=>N.log('tongue '+e))));
  const n=(l||[]).filter(x=>x.fr);if(n.length)N.log('french: '+n.map(x=>`${x.t} ${S.cache.fr?.[(x.tv?'tv':'movie')+x.fr]?.d?'yes':'no text'}`).join(' / '));return l}
 /* early is called with what is ready so far, each time one of the lists arrives. */
 async function suggest(early){
@@ -515,7 +539,7 @@ let again=false,finding=false;
 // New content waits for a pause in the presses, so rows are never rebuilt under a moving selection.
 let later=0;const redraw=()=>{clearTimeout(later);if(stack.length)return;const w=pressedAt+700-performance.now();if(w>0)later=setTimeout(redraw,w);else draw()};
 async function refresh(force){
- if(!S.setup)return;if(busy){if(force)again=true;return}if(!force&&Date.now()-last<20000)return;busy=true;last=Date.now();
+ if(!S.setup)return;refreshGames();if(busy){if(force)again=true;return}if(!force&&Date.now()-last<20000)return;busy=true;last=Date.now();
  try{
   finding=S.sgOn&&!S.cache.sg.length&&!!(S.seerr||S.token);await seedLibs();redraw();heroSig='';hero();
   const sugg=suggestions();
@@ -525,9 +549,12 @@ async function refresh(force){
   await sugg}
  catch(e){console.log('refresh '+e);busy=false}
  redraw()}
+/* How long the suggestions stay, in hours. Holiday picks don't outlive their holiday. */
+const FREQ={2:'Every 2 hours',24:'Every day',48:'Every 2 days',168:'Every week',720:'Every month'},freq=()=>FREQ[S.sgFreq]?+S.sgFreq:2;
+const stale=()=>Date.now()-(S.cache.sgAt||0)>=freq()*36e5||!!(S.cache.sgHol&&S.cache.sgHol!==holiday()?.[0]);
 let picking=false;
 async function suggestions(){
- if(picking||!S.sgOn||(!S.seerr&&!S.token)||(Date.now()-(S.cache.sgAt||0)<72e5&&S.cache.sg.length))return;
+ if(picking||!S.sgOn||(!S.seerr&&!S.token)||(!stale()&&S.cache.sg.length))return;
  // -1 means being picked. A setting that changes meanwhile puts it back to 0, and then they are picked again.
  picking=true;S.cache.sgAt=-1;const first=!S.cache.sg.length;let ok=false;
  const put=l=>{const now=slide()?.id;S.cache.sg=l;si=Math.max(0,sgs().findIndex(x=>x.id===now));redraw();heroSig='';hero()};
@@ -536,7 +563,7 @@ async function suggestions(){
   const r=await suggest(first?l=>{const have=new Set(S.cache.sg.map(x=>x.id));put([...S.cache.sg,...l.filter(x=>!have.has(x.id))])}:null);
   if(r){put(r);ok=true}}
  catch(e){N.log('suggestions '+e)}
- picking=false;finding=false;heroSig='';hero();const redo=S.cache.sgAt===0;if(!redo)S.cache.sgAt=ok?Date.now():0;save();if(redo)return suggestions()}
+ picking=false;finding=false;heroSig='';hero();const redo=S.cache.sgAt===0;if(!redo){S.cache.sgAt=ok?Date.now():0;S.cache.sgHol=ok&&S.holOn?holiday()?.[0]||'':''}save();if(redo)return suggestions()}
 async function loadApps(){const r=await call(i=>N.apps(i));APPS=r.json()||APPS;S.cache.apps=APPS;
  const ids=APPS.map(a=>a.id),fresh=APPS.filter(a=>!S.order.includes(a.id)).sort((a,b)=>(b.id===PLEXAPP)-(a.id===PLEXAPP)||a.label.localeCompare(b.label)).map(a=>a.id);
  S.order=[...S.order.filter(i=>ids.includes(i)),...fresh];seedApps();save();redraw()}
@@ -549,12 +576,12 @@ const apps=()=>S.order.filter(i=>!S.hide.includes(i)).map(i=>APPS.find(a=>a.id==
 const watching=()=>S.cwOn?S.users.filter(u=>u.on):[];
 const cws=u=>{const seen=new Set();   // switched-on libraries only, and never the same episode twice
  return(S.cache.cw[u]||[]).filter(x=>{if((S.own&&S.own.length&&!S.own.includes(x.sid))||off(u,x.lib)||S.gone.includes(x.id+'@'+Math.round(x.at)))return false;const k=x.guid||x.t+'|'+x.s;return!seen.has(k)&&seen.add(k)}).slice(0,25)};
-const sgs=()=>S.sgOn?S.cache.sg.filter(x=>!S.no.includes(x.id)):[];
-const find=id=>S.users.flatMap(u=>S.cache.cw[u.id]||[]).find(x=>x.id===id)||S.cache.sg.find(x=>x.id===id);
+const sgs=()=>S.sgOn?[...games(),...S.cache.sg].filter(x=>!S.no.includes(x.id)):[];
+const find=id=>S.users.flatMap(u=>S.cache.cw[u.id]||[]).find(x=>x.id===id)||S.cache.sg.find(x=>x.id===id)||games().find(x=>x.id===id);
 const left=x=>x.at>0&&x.len?`${Math.max(1,Math.round(x.len-x.at))} min left`:x.len?`${Math.round(x.len)} min`:'';
 /* Poster view shows the show's cover. Without one, the wide picture is cropped to fit. */
-const card=x=>`<button class="card${S.cwPoster?' post':''}" data-id="${esc(x.id)}" data-a="plex"><span class="pic">${(S.cwPoster&&x.poster)||x.pic?`<img src="${esc(S.cwPoster&&x.poster||x.pic)}" alt="">`:''}${x.at>0&&x.len?`<span class="bar"><i style="width:${Math.min(100,x.at/x.len*100)}%"></i></span>`:''}</span><span class="lab">${esc(x.t)}<small>${esc([x.s.startsWith('S')?x.s.split(' • ')[0]:'',left(x)].filter(Boolean).join(' • '))}</small></span></button>`;
-const sec=(t,s,b)=>`<section class="sec"><h2>${t}${s?` <small>${esc(s)}</small>`:''}</h2><div class="r${b.includes('class="card')?' tall':''}" data-r>${b}</div></section>`;
+const card=x=>`<button class="card${S.cwPoster?' post':''}" data-id="${esc(x.id)}" data-a="plex"><span class="pic">${(S.cwPoster&&x.poster)||x.pic?`<img src="${esc(S.cwPoster&&x.poster||x.pic)}" alt="">`:''}${x.at>0&&x.len?`<span class="bar"><i style="width:${Math.min(100,x.at/x.len*100)}%"></i></span>`:''}</span><span class="lab">${esc(x.t)}<small>${esc([x.s.startsWith('S')?x.s.split(' • ')[0]:'',T(left(x))].filter(Boolean).join(' • '))}</small></span></button>`;
+const sec=(t,s,b)=>`<section class="sec"><h2>${esc(T(t))}${s?` <small>${esc(s)}</small>`:''}</h2><div class="r${b.includes('class="card')?' tall':''}" data-r>${b}</div></section>`;
 const X=window.Extra,LOGOS=[
  ['youtube','YouTube','#fff',0.3],
  ['youtube-music','YouTube Music','#0f0f0f',0.55],
@@ -672,7 +699,7 @@ function lift(id){
  e.classList.add('mv');e.closest('.sec').classList.add('mvs');$('#in').classList.add('moving');settle(e);place()}
 function place(){
  const e=moving.e,all=[...e.parentNode.children],i=all.indexOf(e);
- e.closest('.sec').querySelector('h2').innerHTML=`Moving ${esc(moving.name)} <small>${i+1} of ${all.length}</small>`;
+ e.closest('.sec').querySelector('h2').innerHTML=`${esc(T('Moving '+moving.name))} <small>${T(`${i+1} of ${all.length}`)}</small>`;
  e.querySelector('.l').style.opacity=i?1:.25;e.querySelector('.r2').style.opacity=i<all.length-1?1:.25}
 /* Jump to the new layout, then play every visible tile from where it was: one smooth motion. */
 function settle(e,change){
@@ -701,21 +728,31 @@ const logo=k=>LOGO[k]?`<img src="${esc(LOGO[k].src)}" alt="${k==='plex'?'Plex':'
 let art=0,swift=false;
 function hero(){
  if($('#home').classList.contains('dn'))return;
- const c=lastId.startsWith('c:')&&find(lastId),x=c||slide(),l=sgs();
- const sig=(x?x.id+(x.req?1:0):finding?'finding':'')+'|'+l.length+'|'+(c?1:0)+l.indexOf(x)+(S.sgLine?'-':'');if(sig===heroSig)return;heroSig=sig;
+ const c=lastId.startsWith('c:')&&find(lastId),x=c||slide(),l=sgs(),at=x?l.findIndex(q=>q.id===x.id):-1;
+ const sig=(x?x.id+(x.req?1:0):finding?'finding':'')+'|'+l.length+'|'+(c?1:0)+at+(S.sgLine?'-':'')+LANG+(x&&x.game?x.label+x.s+x.d+x.pill+gameButton(x.game):'');if(sig===heroSig)return;heroSig=sig;
  const w8=!x&&finding;$('#hr').style.display=slide()||w8?'':'none';$('#hero').style.visibility=x||w8?'':'hidden';$('#go').style.display=x?'':'none';
- const lk=x&&(c||x.plex)?'plex':'seerr';$('#src').style.setProperty('--lw',LOGO[lk]?(LOGO[lk].ratio*.8+.34).toFixed(2)+'em':'0em');$('#src').innerHTML=x?logo(lk)+`<span>${esc(c?'Continue watching':x.label?x.label:x.plex?x.why:x.why?`Because you watched ${x.why}`:'Popular now')}</span>`:'';$('#go').textContent=x&&x.plex?'Watch in Plex':'View and request';
- $('#hero h1').textContent=x?x.t:w8?'Finding suggestions for you…':'';const[p1,p2]=document.querySelectorAll('#hero p');p1.textContent=x?x.s+(x.req?' • Requested':''):w8?'This only takes a while the first time.':'';p2.textContent=x?x.d:'';
- $('#dots').innerHTML=c||!x||l.length<2?'':`<b>${l.indexOf(x)+1}</b><span>/</span><span>${l.length}</span>${S.sgLine?'<u></u>':''}`;line0();
- // Beside the big version of a suggestion, the counter sits level with its button.
- const G=$('#go'),D=$('#dots');if(D.offsetHeight)D.style.setProperty('--dy',Math.round($('#hero').offsetTop+G.offsetTop+G.offsetHeight/2+innerHeight*.1-D.offsetTop-D.offsetHeight/2)+'px');
+ const lk=x&&x.game?'':x&&(c||x.plex)?'plex':'seerr',gb=x&&x.game&&gameButton(x.game);$('#src').style.setProperty('--lw',LOGO[lk]?(LOGO[lk].ratio*.8+.34).toFixed(2)+'em':'0em');kind(!!(x&&x.game));const sc=$('#sc'),had=sc.innerHTML;sc.innerHTML=x&&x.pill||'';if(!had&&x&&x.pill)sc.animate([{opacity:0},{}],{duration:320,easing:'ease-out'});$('#src').innerHTML=x?logo(lk)+`<span${x.live?' class="lv"':''}>${esc(T(c?'Continue watching':x.label?x.label:x.plex?x.why:x.why?`Because you watched ${x.why}`:'Popular now'))}</span>`:'';$('#go').textContent=T(gb?gb:x&&x.plex?'Watch in Plex':'View and request');$('#go').style.visibility=x&&x.game&&!gb?'hidden':'';
+ $('#hero h1')[x&&x.game?'innerHTML':'textContent']=x&&x.game?`<span>${esc(x.t1)}</span> <span>${esc(x.t2)}</span>`:x?x.t:w8?T('Finding suggestions for you…'):'';const[p1,p2]=document.querySelectorAll('#hero p');p1.textContent=x?(x.game?x.s:Tdots(x.s+(x.req?' • Requested':''))):w8?T('This only takes a while the first time.'):'';if(x&&x.s2)p1.innerHTML=`<i class="c1">${esc(x.s)}</i><i class="c2">${esc(x.s2)}</i>`;p2.textContent=x?x.d:'';
+ $('#dots').innerHTML=c||!x||l.length<2?'':`<b>${at+1}</b><span>/</span><span>${l.length}</span>${S.sgLine?'<u></u>':''}`;line0();
+ // Beside the big version of a suggestion, the counter sits just above the rows, clear of the picture.
+ const D=$('#dots');if(D.offsetHeight)D.style.setProperty('--dy',Math.round(innerHeight*.805-D.offsetTop-D.offsetHeight)+'px');
  const k=x?x.id:'rest';if(k===shown)return;shown=k;
  const B=$('#bd'),e=document.createElement('div');
  const put=()=>{if(shown!==k)return;if(swift)return B.replaceChildren(e);B.append(e);const old=()=>{while(e.previousSibling)e.previousSibling.remove()};e.animate([{opacity:0},{opacity:1}],{duration:450,easing:'ease-out'}).onfinish=old};
+ if(x&&x.game){const[g,ready]=gameArt(x.game);e.append(g);art=ready.then(put);return}
  if(!x||!x.big)return put();
 
  // Without an alt, Android gives accessibility apps the address of the picture, and the Plex token is in it.
  const i=new Image();i.alt='';i.src=x.big;e.append(i);art=i.decode().then(put,()=>{i.remove();put()})}
+/* A game's text stands a bit higher than a film's. It takes that place at once, while it is out of sight between two slides. Otherwise it would drift up or down while it slides in. */
+function kind(game){
+ const H=$('#home'),h=$('#hero');if(H.classList.contains('gd')===game)return;
+ h.style.transition='none';H.classList.toggle('gd',game);h.offsetWidth;h.style.transition=''}
+/* Logos jump to their new size in one step and then glide there from the old one, so the TV lays the page out only once. */
+function opened(on){
+ const B=$('#bd');if(B.classList.contains('hx')===on)return;
+ const l=[...B.querySelectorAll('.gm .ga,.gm .gh')],was=l.map(e=>e.getBoundingClientRect());B.classList.toggle('hx',on);
+ l.forEach((e,i)=>{const a=was[i],b=e.getBoundingClientRect();if(a.width&&b.width)e.animate([{transform:`translate(${a.left+a.width/2-b.left-b.width/2}px,${a.top+a.height/2-b.top-b.height/2}px) scale(${a.width/b.width})`},{transform:'none'}],{duration:280,easing:'cubic-bezier(.2,.7,.2,1)'})})}
 const turn=d=>{const l=sgs().length;if(l<2)return;si=(si+d+l)%l;
  const b=$('#slide'),me=++spin,off=v=>({opacity:0,transform:`translateX(${v}em)`}),on={opacity:1,transform:'none'};
  b.animate([on,off(-4*d)],{duration:160,easing:'ease-in',fill:'forwards'}).onfinish=()=>{if(me!==spin)return;hero();b.getAnimations().forEach(q=>q.cancel());b.animate([off(4*d),on],{duration:320,easing:'cubic-bezier(.2,.7,.2,1)'})}};
@@ -741,7 +778,7 @@ function go(el,still,stay){
  const side=el.closest('.side,.wide');if(side)side.scrollTop=el.offsetTop-side.clientHeight/2;
  if(!stack.length){lastId=el.dataset.id;
   const R=$('#pad'),H=$('#home'),s=el.closest('.sec'),dn=!!s&&s!==$('.sec'),pf=lastId==='who'||!!el.closest('#pr');
-  H.classList.toggle('dn',dn);$('#in').classList.toggle('low',dn);H.classList.toggle('pf',pf);H.classList.toggle('hx',lastId==='slide');H.classList.toggle('dim',pf||!!el.closest('#ic'));
+  H.classList.toggle('dn',dn);$('#in').classList.toggle('low',dn);H.classList.toggle('pf',pf);H.classList.toggle('hx',lastId==='slide');opened(lastId==='slide');H.classList.toggle('dim',pf||!!el.closest('#ic'));
   // Only this one layer moves, so the TV never has to lay the page out again mid-slide.
   const em=EM(),gap=s&&!s.nextElementSibling?3.5*em:em,y=dn?7.6*em-Math.max(0,s.offsetTop+s.offsetHeight+gap-(innerHeight-7.6*em)):lastId==='slide'?innerHeight*.825:Math.min(innerHeight*.575,s&&s.querySelector('.post')?innerHeight-s.offsetTop-s.offsetHeight+.4*em:1e9);
   R.classList.toggle('still',!!still);R.style.transform=`translate3d(0,${Math.round(y)}px,0)`;hero()}}
@@ -763,7 +800,7 @@ function move(k){
 
 /* ---- layers ---- */
 let item=null,mid='';
-const show=(id,h,f=0)=>{const e=$('#'+id);e.innerHTML=h;if(!stack.includes(id))stack.push(id);e.classList.add('open');const b=e.querySelectorAll('button');go(b[f]||b[0])};
+const show=(id,h,f=0)=>{const e=$('#'+id);e.innerHTML=h;translate(e);if(!stack.includes(id))stack.push(id);e.classList.add('open');const b=e.querySelectorAll('button');go(b[f]||b[0])};
 const drop=()=>{stack.forEach(i=>$('#'+i).classList.remove('open'));stack=[]};
 function back(){
  if(stack[stack.length-1]==='setup'&&!S.setup){if(step>1)setup(step-1);return}
@@ -771,7 +808,7 @@ function back(){
  polling=0;if(stack[stack.length-1]==='set'&&trail.length)return upPage();
  const top=stack.pop();$('#'+top).classList.remove('open');if(top==='snd'){sending(false);if(stack.includes('ico'))return go($('#ico [data-a=isend]'))}draw()}
 const line=(a,t,s,v)=>row(a,t,s,v?`<em>${esc(v)}</em>`:'');
-const IC={sg:'<path d="M12 3.500l2.300 5.700 5.700 2.300-5.700 2.300L12 19.500l-2.300-5.700L4 11.500l5.700-2.300z"/>',apps:'<path d="M4.500 4.500h6v6h-6zM13.500 4.500h6v6h-6zM4.500 13.500h6v6h-6zM13.500 13.500h6v6h-6z"/>',cw:'<circle cx="12" cy="12" r="8.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z"/>',inp:'<path d="M9 5h11v14H9M3.500 12H14M10.500 8.500L14 12l-3.500 3.500"/>',order:'<path d="M4 6h16M4 12h16M4 18h16"/>',acc:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/>',home:'<path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',about:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.700v.01"/>'};
+const IC={sg:'<path d="M12 3.500l2.300 5.700 5.700 2.300-5.700 2.300L12 19.500l-2.300-5.700L4 11.500l5.700-2.300z"/>',apps:'<path d="M4.500 4.500h6v6h-6zM13.500 4.500h6v6h-6zM4.500 13.500h6v6h-6zM13.500 13.500h6v6h-6z"/>',cw:'<circle cx="12" cy="12" r="8.500"/><path d="M10 8.500l5.500 3.500-5.500 3.500z"/>',inp:'<path d="M9 5h11v14H9M3.500 12H14M10.500 8.500L14 12l-3.500 3.500"/>',order:'<path d="M4 6h16M4 12h16M4 18h16"/>',acc:'<circle cx="12" cy="8" r="4"/><path d="M4.500 20c1-4 4-5.500 7.500-5.500s6.500 1.500 7.500 5.500"/>',sport:'<path d="M7 4h10v5a5 5 0 0 1-10 0zM7 5.500H4c0 3 1 4.500 3.300 4.800M17 5.500h3c0 3-1 4.500-3.300 4.800M12 14v3.500M8.500 20h7"/>',lang:'<circle cx="12" cy="12" r="8.500"/><path d="M3.500 12h17M12 3.500c-5 5-5 12 0 17M12 3.500c5 5 5 12 0 17"/>',home:'<path d="M4 11l8-7 8 7v9h-5.500v-6h-5v6H4z"/>',clock:'<circle cx="12" cy="12" r="8.500"/><path d="M12 7v5l3.500 2"/>',about:'<circle cx="12" cy="12" r="8.500"/><path d="M12 11v5.500M12 7.700v.01"/>'};
 const icon=k=>k?`<i class="ico"><svg viewBox="0 0 24 24">${IC[k]}</svg></i>`:'';
 const row=(a,t,s,end,ico='',cls='')=>`<div data-r><button class="${cls}" data-a="${esc(a)}">${ico}<span>${esc(t)}${s?`<small>${esc(s)}</small>`:''}</span>${end||''}</button></div>`;
 const CHEV='<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg>';
@@ -798,56 +835,56 @@ function carryRow(k){
  if(k==='OK'){const v=[...d.parentNode.querySelectorAll('[data-a^="ro:"]')].map(b=>b.dataset.a.slice(3));S.rows=rowOrder().map(q=>v.includes(q)?null:q);let i=0;S.rows=S.rows.map(q=>q===null?v[i++]:q);save()}
  const f='ro:'+rowUp.k;rowUp=null;draw();settings(f)}
 /* Quick settings, for when Google's own panel is gone with its home app. Each screen lists where it can be, best first, because every maker puts it somewhere else. Only the ones this TV has are shown. */
-const PAGES={
+const PAGES={...SPORT,
  main:['Launcher settings',()=>head('Home screen')+link('sg','Suggestions',S.sgOn?'On':'Off','sg')+link('apps','Apps',hidden().length?`${hidden().length} hidden`:'','apps')+link('cw','Continue watching',S.cwOn?names(onUsers())||'No profiles on':'Off','cw')+link('inp','Inputs',S.inOn?'On':'Off','inp')+link('rows','Row order',(k=>k?`${rowName(k)[0]} first`:'')(rowsOn()[0]),'order')+
-  head('General')+tog('t:h24','24-hour clock','',S.h24,icon('clock'))+row('home','Home button',N.homeOn()?'Opens this launcher':'Still opens Google TV',CHEV,icon('home'))+link('acc','Accounts','Plex and Seerr','acc')+link('about','About Homy TV','Version '+VERSION,'about')],
+  head('General')+pick('lang','Language','',LANGS[LANG],icon('lang'))+tog('t:h24','24-hour clock','',S.h24,icon('clock'))+row('home','Home button',N.homeOn()?'Opens this launcher':'Still opens Google TV',CHEV,icon('home'))+link('acc','Accounts','Plex and Seerr','acc')+link('about','About Homy TV','Version '+VERSION,'about')],
  cw:['Continue watching',()=>tog('t:cwOn','Show on home screen','',S.cwOn)+(S.cwOn?link('users','Profiles',names(onUsers())||'None on')+link('libs','Libraries','Choose what fills the rows')+pick('t:cwPoster','Card style','',S.cwPoster?'Posters':'Title cards')+size('cw')+pick('t:cwPlay','OK on a title',S.cwPlay?'Starts where you left off':'Plex shows its page, ready to resume',S.cwPlay?'Play':'Open page'):'')],
  rows:['Row order',()=>note('Press OK on a row, then move it up or down.')+rowsOn().map(k=>{const[t,n,i]=rowName(k);return row('ro:'+k,t,n,GRIP,i)}).join('')],
  users:['Profiles',()=>note('Each profile you turn on gets its own row.')+S.users.map(u=>tog('u:'+u.id,u.name,u.bad?'Needs to sign in again':u.lock&&!u.token?'Asks for a PIN':'',u.on,`<i class="face">${face(u)}</i>`)).join('')],
  libs:['Libraries',()=>!LIB?note('Loading your libraries…')+row('back','Back'):!LIB.length?note('Turn on a profile first.')+row('back','Back'):LIB.map(([u,l])=>(LIB.length>1?head(u.name):'')+(l.map(x=>tog(`lib:${u.id}|${x.id}`,x.name,new Set(l.map(y=>y.from)).size>1?x.from:'',!off(u.id,x.id))).join('')||note('Plex didn’t answer. Go back and try again.')+row('back','Back'))).join('')],
- sg:['Suggestions',()=>tog('t:sgOn','Show on home screen','',S.sgOn)+(S.sgOn?pick('every','Change every','',`${S.every} seconds`)+tog('t:sgLine','Timer line','Fills up until the next suggestion',S.sgLine)+head('From your Plex')+tog('t:newOn','New on Plex','Movies and shows added lately',S.newOn)+tog('t:holOn','Holiday picks','Near the big holidays',S.holOn)+head('From Seerr')+tog('t:forMe','Based on what you watch','Mixed with what’s popular',S.forMe)+tog('t:streamOnly','Streaming only','Leaves out titles only in cinemas',S.streamOnly)+head('Plex and Seerr')+tog('t:qcOn','Québec shows and films','Crave, TOU.TV, illico+ and your Plex',S.qcOn)+tog('t:noAnime','Leave out anime','',S.noAnime):'')],
+ sg:['Suggestions',()=>tog('t:sgOn','Show on home screen','',S.sgOn)+(S.sgOn?pick('every','Change every','',`${S.every} seconds`)+pick('fq','New suggestions','Games always show on their day',FREQ[freq()])+tog('t:sgLine','Timer line','Fills up until the next suggestion',S.sgLine)+head('Sport')+link('sport','Sport',S.spOn?S.teams.map(t=>t.name).join(', ')||'No teams yet':'Off','sport')+head('From your Plex')+tog('t:newOn','New on Plex','Movies and shows added lately',S.newOn)+tog('t:holOn','Holiday picks','Near the big holidays',S.holOn)+head('From Seerr')+tog('t:forMe','Based on what you watch','Mixed with what’s popular',S.forMe)+tog('t:streamOnly','Streaming only','Leaves out titles only in cinemas',S.streamOnly)+head('Plex and Seerr')+tog('t:qcOn','Québec shows and films','Crave, TOU.TV, illico+ and your Plex',S.qcOn)+tog('t:noAnime','Leave out anime','',S.noAnime):'')],
  apps:['Apps',()=>size('app')+pick('lab','App labels','',LABS[labs()])+link('hid','Hidden items',hidden().length?`${hidden().length} hidden`:'None')+note('To move or hide an app, hold OK on it on the home screen.')],
  inp:['Inputs',()=>tog('t:inOn','Show on home screen','',S.inOn)+(S.inOn?size('inp')+note('To rename or hide an input, hold OK on it on the home screen.'):'')],
  hid:['Hidden items',()=>{const h=hidden();return h.length?note('Choose one to put it back on the home screen.')+h.map(x=>row('unhide:'+x.id,x.label,'','<em>Show</em>')).join(''):note('Nothing is hidden.')+row('back','Back')}],
- about:['About Homy TV',()=>`<div class="abt"><img src="logo.png" alt=""><b>Homy TV</b><i>Version ${esc(VERSION)}</i><i>${new Date(BUILT+'T12:00').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'})}</i></div>`+row('back','Back')],
+ about:['About Homy TV',()=>`<div class="abt"><img src="logo.png" alt=""><b>Homy TV</b><i>Version ${esc(VERSION)}</i><i>${new Date(BUILT+'T12:00').toLocaleDateString(LANG==='fr'?'fr-CA':'en-US',{month:'long',day:'numeric',year:'numeric'})}</i></div>`+row('back','Back')],
  acc:['Accounts',()=>row('setup','Plex',S.users.find(u=>u.mine)?.name||(S.token?'Connected':'Not connected'),CHEV)+row('seerr','Seerr',seerrNote||S.seerr||'Not connected',CHEV)+note('Choosing Plex runs the setup again. Your choices are kept.')]};
 let page='main',trail=[],drawn='';
 /* Draws the current page. f is the row to land on. */
 function settings(f){
- const[t,b]=PAGES[page],up=trail.length?PAGES[trail[trail.length-1]][0]:'',old=$('#set .side'),y=old&&drawn===page?old.scrollTop:0;
+ const is=k=>typeof k==='function'?k():k,b=PAGES[page][1],t=is(PAGES[page][0]),up=trail.length?is(PAGES[trail[trail.length-1]][0]):'',old=$('#set .side'),y=old&&drawn===page?old.scrollTop:0;
  show('set',`<div class="side"><div class="hd">${up?`<small>${esc(up)}</small>`:''}<h2>${esc(t)}</h2></div><div class="bdy">${b()}</div></div>`);
  const side=$('#set .side');side.scrollTop=y;const e=f&&[...side.querySelectorAll('button')].find(b=>b.dataset.a===f);if(e)go(e);
  if(drawn!==page){const d=settings.back?-1:1;$('#set .bdy').animate([{opacity:0,transform:`translateX(${1.6*d}em)`},{opacity:1,transform:'none'}],{duration:200,easing:'cubic-bezier(.2,.8,.2,1)'})}
  settings.back=false;drawn=page}
 function openPage(p){trail.push(page);page=p;settings();if(p==='libs')loadLibs()}
-function upPage(){const was=page;page=trail.pop();settings.back=true;settings('pg:'+was);if(was==='libs')refresh(true)}
+function upPage(){const was=page;page=trail.pop();settings.back=true;settings(was==='tms'?'lgp:'+lgOpen:was==='tmd'?'tmp:'+tmOpen:'pg:'+was);if(was==='libs')refresh(true)}
 async function loadLibs(){LIB=null;const us=onUsers(),l=await Promise.all(us.map(libraries));LIB=us.map((u,i)=>[u,l[i]]);if(page==='libs'&&stack.includes('set'))settings()}
 let LIB=null;
 /* SeerrTV opens a title from seerrtv://movie/<TMDB id> or seerrtv://tv/<TMDB id>. A version that doesn't know these links just opens. */
 const SEERRTV='app.seerrtv';
-const detail=(f=0)=>show('det',`<div class="art">${item.big?`<img src="${esc(item.big)}" alt="">`:''}</div><div class="info"><h2>${esc(item.t)}</h2><p>${esc(item.s)}${item.req?' • Requested':''}</p><p class="long">${esc(item.d)}</p><div class="btns" data-r>${item.req?'':item.tv?'<button data-a="req:1">Request season 1</button><button data-a="req:all">Request all seasons</button>':'<button data-a="req:film">Request film</button>'}${APPS.some(a=>a.id===SEERRTV)?'<button data-a="see">See on Seerr</button>':''}<button data-a="no">Not interested</button><button data-a="back">Back</button></div></div>`,f);
+const detail=(f=0)=>show('det',`<div class="art">${item.big?`<img src="${esc(item.big)}" alt="">`:''}</div><div class="info"><h2 data-u>${esc(item.t)}</h2><p data-u>${esc(Tdots(item.s+(item.req?' • Requested':'')))}</p><p class="long" data-u>${esc(item.d)}</p><div class="btns" data-r>${item.req?'':item.tv?'<button data-a="req:1">Request season 1</button><button data-a="req:all">Request all seasons</button>':'<button data-a="req:film">Request film</button>'}${APPS.some(a=>a.id===SEERRTV)?'<button data-a="see">See on Seerr</button>':''}<button data-a="no">Not interested</button><button data-a="back">Back</button></div></div>`,f);
 function menu(){
  if(stack.length)return;const id=lastId==='slide'?slide()?.id:lastId;if(!id)return;mid=id;
- const x=find(id),a=APPS.find(a=>a.id===id),h=INS.find(a=>a.id===id),box=(t,b)=>show('menu',`<div class="side"><div class="hd"><h2>${esc(t)}</h2></div><div class="bdy">${b}</div></div>`);
+ const x=find(id),a=APPS.find(a=>a.id===id),h=INS.find(a=>a.id===id),box=(t,b)=>show('menu',`<div class="side"><div class="hd"><h2 data-u>${esc(t)}</h2></div><div class="bdy">${b}</div></div>`);
  if(h)box(h.label,line('nm','Name','Shown on the card',S.name[id]||h.label)+line('hide','Hide from home'));
  else if(a)box(a.label,line('open','Open')+line('mv','Move')+line('ico','Change icon')+line('hide','Hide from home')+line('info','App info'));
- else if(x)box(x.t,id[0]==='p'?line('mplex','Watch in Plex')+line('mno','Not interested'):id[0]==='c'?line('mplex','Open in Plex')+line('mrow','Move this row')+line('gone','Remove from continue watching'):line('mdet','Details and request')+line('mno','Not interested'))}
+ else if(x)box(x.t,x.game?(gameButton(x.game)?line('gw',gameButton(x.game)):'')+line('mno','Hide this game'):id[0]==='p'?line('mplex','Watch in Plex')+line('mno','Not interested'):id[0]==='c'?line('mplex','Open in Plex')+line('mrow','Move this row')+line('gone','Remove from continue watching'):line('mdet','Details and request')+line('mno','Not interested'))}
 /* Plex's own links, which change with its versions. Since 2026.19 Plex ignores plex://server://, and only its home page showed.
    page opens the title's page, also after Plex has asked who is watching. A show or season needs tv/ in it. An episode or a film doesn't. */
 const plexPage=(sid,key,show)=>`plex://libraries/${encodeURIComponent(sid)}/unmatched/${show?'tv/':''}${encodeURIComponent('/library/metadata/'+key)}`;
 // The position is `offset`, in seconds: Plex ignores viewOffset here, and starts from the beginning without one.
 const plexPlay=(sid,key,min)=>`plex://watch/video?uri=${encodeURIComponent(`server://${sid}/com.plexapp.plugins.library/library/metadata/${key}`)}${min>0?'&offset='+Math.floor(min*60):''}`;
 function openPlex(x,play){
- const u=S.users.find(u=>u.id===x.u);N.toast(`${x.t}: choose ${u?u.name:'your profile'} in Plex`);
+ const u=S.users.find(u=>u.id===x.u);N.toast(T(`${x.t}: choose ${u?u.name:'your profile'} in Plex`));
  N.plex(play?plexPlay(x.sid,x.key,x.at):plexPage(x.sid,x.key,x.plex&&x.tv))}
 
 /* ---- app icons ---- */
 function iconMenu(f=0){
  const a=APPS.find(a=>a.id===mid);if(!a)return drop();
  const grid=(t,l)=>{let h=`<h3>${t}</h3>`;for(let i=0;i<l.length;i+=5)h+=`<div class="g5" data-r>${l.slice(i,i+5).join('')}</div>`;return h},
-  one=(k,p,n)=>`<button class="app" data-a="${esc(k)}">${p}<span class="lab">${esc(n)}</span></button>`,
+  one=(k,p,n)=>`<button class="app" data-a="${esc(k)}">${p}<span class="lab" data-u>${esc(n)}</span></button>`,
   there=APPS.filter(x=>x.id!==mid&&(x.banner||x.icon)).sort((x,y)=>x.label.localeCompare(y.label));
- show('ico',`<div class="wide"><div class="hd"><small>Change icon</small><h2>${esc(a.label)}</h2></div><div class="bdy"><div class="btns" data-r><button data-a="isend">Use my own picture</button>${S.icon[mid]?'<button data-a="iorig">Back to the original icon</button>':''}</div>${grid('Well-known apps',LOGOS.map(l=>one('ib:'+l[0],logoPic(l),l[1])))}${there.length?grid('Apps on this TV',there.map(x=>one('ia:'+x.id,appPic(x),x.label))):''}</div></div>`,f)}
+ show('ico',`<div class="wide"><div class="hd"><small>Change icon</small><h2 data-u>${esc(a.label)}</h2></div><div class="bdy"><div class="btns" data-r><button data-a="isend">Use my own picture</button>${S.icon[mid]?'<button data-a="iorig">Back to the original icon</button>':''}</div>${grid('Well-known apps',LOGOS.map(l=>one('ib:'+l[0],logoPic(l),l[1])))}${there.length?grid('Apps on this TV',there.map(x=>one('ia:'+x.id,appPic(x),x.label))):''}</div></div>`,f)}
 function setIcon(v,say){
  const was=S.icon[mid],file=was&&(was.f||was.i);S.icon={...S.icon};if(v)S.icon[mid]=v;else delete S.icon[mid];lost.delete(mid);save();
  if(file)X.iconDrop(file);sending(false);drop();draw(mid);toast(say)}
@@ -856,7 +893,7 @@ let sendT=0;
 function sending(on){
  clearTimeout(sendT);X.iconPageEnd();if(!on)return;
  const a=APPS.find(a=>a.id===mid),u=X.iconPage(a.label);if(!u)return toast('Connect the TV to your home network first');
- show('snd',`<div class="two"><div><h2>Use your own picture</h2><p>Scan the QR code with your phone, then choose a picture. Your phone must be on the same Wi‑Fi as the TV.</p><p>You can also open this address in a browser:</p><p class="big">${esc(u.replace('http://',''))}</p><div class="btns" data-r><button data-a="back">Back</button></div></div><div class="qr">${qr(u)}</div></div>`);
+ show('snd',`<div class="two"><div><h2>Use your own picture</h2><p>Scan the QR code with your phone, then choose a picture. Your phone must be on the same Wi‑Fi as the TV.</p><p>You can also open this address in a browser:</p><p class="big">${esc(u.replace('http://',''))}</p><div class="btns" data-r><button data-a="back">Back</button></div></div><div class="qr">${qr(u+(LANG==='fr'?'#fr':''))}</div></div>`);
  sendT=setTimeout(()=>stack.includes('snd')&&back(),6e5)}
 window.onIcon=f=>{if(stack.includes('snd'))setIcon({f},'New icon saved');else X.iconDrop(f)};
 
@@ -877,14 +914,14 @@ step=n;const me=polling=n===1?Date.now():0;
   show('setup',`<div><div class="two"><div><h2>Connect your Plex account</h2><p>Scan the QR code with your phone’s camera, then sign in to Plex. You can also go to plex.tv/link and enter this code.</p><div id="code">····</div><p id="note"></p></div><div id="qr"></div></div><div class="btns" data-r><button data-a="su:code">New code</button>${S.token?'<button data-a="su:2">Keep current account</button>':''}<button data-a="su:3">Skip Plex</button></div></div>`,S.token?1:0);
   // Two codes: a short one to type, and a long one that the QR code carries, so scanning leaves nothing to type.
   const[p,q]=(await Promise.all(['','?strong=true'].map(x=>http('POST',TV+'/pins'+x,PH())))).map(r=>r.json());if(polling!==me)return;
-  if(!p||!p.code){$('#note').textContent='Plex can’t be reached. Check the TV’s internet connection, then choose New code.';return}
-  $('#code').textContent=p.code;$('#note').textContent='Waiting for you to link it…';
+  if(!p||!p.code){$('#note').textContent=T('Plex can’t be reached. Check the TV’s internet connection, then choose New code.');return}
+  $('#code').textContent=p.code;$('#note').textContent=T('Waiting for you to link it…');
   $('#qr').innerHTML=qr(q&&q.code?`https://app.plex.tv/auth#?clientID=${encodeURIComponent(DEV)}&code=${encodeURIComponent(q.code)}&context%5Bdevice%5D%5Bproduct%5D=Homy%20TV`:'https://plex.tv/link');$('#qr').style.visibility='visible';
   const ids=[p,q].filter(x=>x&&x.id).map(x=>x.id);
   for(let i=0;i<400&&polling===me;i++){await new Promise(r=>setTimeout(r,2500));if(polling!==me)return;
    const t=(await Promise.all(ids.map(i=>http('GET',`${TV}/pins/${i}`,PH())))).map(r=>r.json()?.authToken).find(Boolean);
    if(t&&polling===me){polling=0;if(t!==S.token){S.token=t;S.own=null;ownAt=0;S.users=[];S.cache.cw={};cookie=''}save();return setup(2)}}
-  if(polling===me)$('#note').textContent='That code has expired. Choose New code.';return}
+  if(polling===me)$('#note').textContent=T('That code has expired. Choose New code.');return}
  if(n===2){
   if(!S.users.length||f===0){show('setup','<div><h2>Loading your Plex profiles…</h2><div class="btns" data-r><button data-a="su:1">Back</button></div></div>');
    if(!await loadUsers()){if(step===2)show('setup','<div><h2>Your Plex profiles didn’t load</h2><p>Check the TV’s internet connection and try again.</p><div class="btns" data-r><button data-a="su:2">Try again</button><button data-a="su:1">Sign in again</button></div></div>');return}
@@ -906,7 +943,14 @@ async function act(el,dir=0){
  else if(a==='pg')openPage(v);
  else if(a==='ro')pickUp(v);
  else if(a==='mrow'){const u=find(mid).u;drop();page='rows';trail=['main'];drawn='';pickUp(u)}
- else if(a==='slide'){item=slide();if(item)item.plex?openPlex(item):detail()}
+ else if(a==='slide'){item=slide();if(item)item.game?watchGame(item.game):item.plex?openPlex(item):detail()}
+ else if(a==='gw'){const x=find(mid);drop();draw();if(x)watchGame(x.game)}
+ else if(a==='lgp')openLeague(v);
+ else if(a==='tm')flipTeam(v);
+ else if(a==='tmp'){tmOpen=v;openPage('tmd')}
+ else if(a==='tmx')dropTeam();
+ else if(a==='lang'){const o=Object.keys(LANGS),n=o.indexOf(LANG),to=o[dir?Math.max(0,Math.min(o.length-1,n+dir)):(n+1)%o.length];if(to===LANG)return;
+  S.lang=to;useLang();S.cache.sgAt=0;save();draw();heroSig='';hero();settings('lang');renameTeams();refresh(true)}
  else if(a==='who')go($('#pr button'));
  else if(a==='add')setup(S.token?2:1);
  else if(a==='jump'){const x=cws(id.slice(2))[0];x?go(byId(x.id)):toast('Nothing to continue for this profile')}
@@ -919,10 +963,11 @@ async function act(el,dir=0){
  else if(a==='plex')openPlex(find(id),S.cwPlay);
  else if(a==='back')back();
  else if(a==='nm'){const n=await ask('Name for this input',S.name[mid]||'');if(n!==null){if(n)S.name[mid]=n;else delete S.name[mid];save();drop();draw(mid)}}
- else if(a==='t'){S[v]=!S[v];save();clock();sizes();draw();if(v==='sgLine')hero();settings('t:'+v);if(/streamOnly|forMe|noAnime|newOn|holOn|qcOn/.test(v)){S.cache.sgAt=0;toast('Updating suggestions…');for(let i=0;busy&&i<60;i++)await new Promise(r=>setTimeout(r,500));refresh(true)}else if(v==='sgOn'||v==='cwOn')refresh(true)}
+ else if(a==='t'){S[v]=!S[v];save();clock();sizes();draw();if(v==='sgLine')hero();if(v==='spOn'){heroSig='';hero();refreshGames(true)}settings('t:'+v);if(/streamOnly|forMe|noAnime|newOn|holOn|qcOn/.test(v)){S.cache.sgAt=0;toast('Updating suggestions…');for(let i=0;busy&&i<60;i++)await new Promise(r=>setTimeout(r,500));refresh(true)}else if(v==='sgOn'||v==='cwOn')refresh(true)}
  else if(a==='z'){const n=S.size[v]??1;S.size={...S.size,[v]:dir?Math.max(0,Math.min(3,n+dir)):(n+1)%4};save();sizes();settings('z:'+v)}
  else if(a==='lab'){const o=Object.keys(LABS),n=o.indexOf(labs());S.appLab=o[dir?Math.max(0,Math.min(2,n+dir)):(n+1)%3];save();draw();settings('lab')}
  else if(a==='every'){const o=[4,6,8,12,20],n=o.indexOf(S.every);S.every=o[dir?Math.max(0,Math.min(o.length-1,n+dir)):(n+1)%o.length];idle=0;save();settings('every')}
+ else if(a==='fq'){const o=Object.keys(FREQ).map(Number),n=o.indexOf(freq());S.sgFreq=o[dir?Math.max(0,Math.min(o.length-1,n+dir)):(n+1)%o.length];save();settings('fq')}
  else if(a==='lib'){const i=v.indexOf('|'),u=v.slice(0,i),l=v.slice(i+1),o=S.off[u]||[];S.off={...S.off,[u]:o.includes(l)?o.filter(x=>x!==l):[...o,l]};S.cache.sgAt=0;save();html='';settings(el.dataset.a)}
  else if(a==='u'){const u=S.users.find(u=>u.id===v);if(u.on&&!u.bad)u.on=false;else if(!await turnOn(u))return;save();draw();settings('u:'+v);refresh(true)}
  else if(a==='seerr'){if(await seerrUrl()&&stack.includes('set')){draw();settings('seerr')}}
@@ -968,7 +1013,7 @@ window.press=k=>moving?carry(k):rowUp?carryRow(k):k==='OK'?cur&&act(cur):k==='Ba
 /* Coming back with Home, Android first shows a picture of the home screen, because the page itself needs a moment (see Cover.java).
    The picture is taken whenever the home screen is at its top and has been still for a second, and the page returns to the same suggestion, so taking the picture away shows no change. */
 let snapId='',snapSig='',snapWas='';
-const snapNow=()=>`${slide()?.id}|${shown}|${LOGO.plex?1:0}${LOGO.seerr?1:0}|${S.size.app}${S.size.cw}${S.size.inp}|${S.sgLine}|${document.querySelectorAll('#rows img').length}|${[...document.querySelectorAll('#rows img')].filter(i=>i.complete).length}|${html.length}`;
+const snapNow=()=>`${LANG}|${slide()?.id}|${slide()?.game?slide().mark:''}|${shown}|${LOGO.plex?1:0}${LOGO.seerr?1:0}|${S.size.app}${S.size.cw}${S.size.inp}|${S.sgLine}|${document.querySelectorAll('#rows img').length}|${[...document.querySelectorAll('#rows img')].filter(i=>i.complete).length}|${html.length}`;
 setInterval(()=>{
  if(!window.Extra||!Extra.shoot||!visible||!S.setup||stack.length||moving||cur!==$('#pad button')||performance.now()-pressedAt<1200||$('#toast').classList.contains('show')||$('#home').className||$('#bd').children.length>1){snapWas='';return}
  const s=snapNow();if(s!==snapWas){snapWas=s;return}if(s===snapSig)return;
@@ -984,7 +1029,7 @@ async function uncover(){if(!window.Extra||!Extra.ready)return;await Promise.rac
 window.onHome=()=>{if(moving)carry('OK');if(rowUp)carryRow('OK');idle=0;if(visible){si=0;heroSig=''}else{swift=true;const i=sgs().findIndex(x=>x.id===snapId);if(i>=0)si=i;setTimeout(uncover)}if(!S.setup){if(step===4&&N.homeOn())setupHome();return}polling=0;drop();home()};
 /* Anything that takes time waits until the home screen is up and still. */
 let calm=0;
-window.onShow=()=>{visible=true;idle=0;clock();setTimeout(uncover);clearTimeout(calm);calm=setTimeout(()=>{loadInputs();redraw();refresh()},1500);if(step===4&&stack.includes('setup'))setupHome();else if(stack.includes('set')&&cur?.dataset.a==='home')settings('home')};
+window.onShow=()=>{visible=true;setTimeout(scores,300);idle=0;clock();setTimeout(uncover);clearTimeout(calm);calm=setTimeout(()=>{loadInputs();redraw();refresh()},1500);if(step===4&&stack.includes('setup'))setupHome();else if(stack.includes('set')&&cur?.dataset.a==='home')settings('home')};
 window.onHide=()=>{clockAt();visible=false;clearTimeout(calm);if(stack.includes('snd'))back()};
 window.onApps=()=>loadApps();
 /* When the TV starts, the home screen can be up before the network is. Everything that couldn't load is fetched as soon as it is there. */
@@ -996,6 +1041,7 @@ document.addEventListener('error',e=>{const i=e.target;if(i.tagName!=='IMG'||!i.
  const n=i._try=(i._try||0)+1;if(n<7&&/^http/.test(i.src))setTimeout(()=>{if(i.isConnected){const u=i.src;i.src='';i.src=u}},[1,3,6,15,40,90][n-1]*1000)},true);
 document.addEventListener('load',e=>{if(e.target._try)e.target.style.visibility=''},true);
 const clock=()=>$('#clk').textContent=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit',hour12:!S.h24}).replace(/\s*[ap]\.?\s?m\.?/i,'');
+for(const k in S.cache.loc||{})if(Date.now()-S.cache.loc[k].at>2592e6)delete S.cache.loc[k];
 for(const k in S.cache.facts||{})if(Date.now()-S.cache.facts[k].at>864e5)delete S.cache.facts[k];
 if(S.cache.v!==17){S.cache.v=17;delete S.cache.fame;delete S.cache.facts;S.cache.sgAt=0}sizes();clock();setInterval(clock,5000);setInterval(()=>visible&&!stack.length&&refresh(true),6e5);
 loadLogos();loadInputs();draw();loadApps().then(()=>{if(!S.setup)return;/* Continue watching can be drawn before the apps are known. Start at the top anyway, unless someone is already moving around. */if(!stack.length&&cur&&(pressedAt<0||cur.closest('#ic')))home();refresh(true)});if(!S.setup)setup(1);

@@ -10,6 +10,7 @@ import android.content.SharedPreferences;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageInstaller;
 import android.content.pm.PackageManager;
+import android.content.pm.ResolveInfo;
 import android.net.Uri;
 import android.os.Build;
 import android.os.Bundle;
@@ -62,7 +63,11 @@ public class Update extends BroadcastReceiver {
         if (app != null) return;
         app = c.getApplicationContext();
         ((Application) app).registerActivityLifecycleCallbacks(new Application.ActivityLifecycleCallbacks() {
-            @Override public void onActivityStarted(Activity a) { if (a instanceof Main) shown++; }
+            @Override public void onActivityStarted(Activity a) {
+                if (!(a instanceof Main)) return;
+                shown++;
+                prefs(app).edit().remove("reopen").apply();
+            }
             @Override public void onActivityStopped(Activity a) { if (a instanceof Main) shown--; }
             @Override public void onActivityCreated(Activity a, Bundle b) {}
             @Override public void onActivityResumed(Activity a) {}
@@ -80,7 +85,7 @@ public class Update extends BroadcastReceiver {
                 ui.postDelayed(this, 10 * MINUTE);
             }
         }, MINUTE);
-        // Android closes the app when it is allowed to install apps, so the update that asked for it goes on from here.
+        // Android closes the app when it is allowed to install apps, so what asked for it goes on from here.
         waitForLeave();
     }
 
@@ -202,10 +207,27 @@ public class Update extends BroadcastReceiver {
         }
     }
 
+    /** Whether Homy TV may install apps. If not, the TV's screen for that opens, and the home screen comes back once it is allowed. */
+    static boolean allow(Context c) {
+        if (allowed(c) || !ask(c)) return true;
+        await(c, false);
+        return false;
+    }
+
+    private static void await(Context c, boolean go) {
+        boolean waiting = prefs(c).getLong("wait", 0) != 0;
+        prefs(c).edit().putLong("wait", System.currentTimeMillis()).putBoolean("go", go).commit();
+        if (!waiting && app != null) ui.post(new Runnable() {
+            @Override public void run() { waitForLeave(); }
+        });
+    }
+
     /** Opens the TV's screen where Homy TV can be allowed to install apps. */
-    static boolean ask(Context c) {
+    private static boolean ask(Context c) {
         for (Uri u : new Uri[] {Uri.parse("package:" + c.getPackageName()), null}) try {
-            c.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", u).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+            c.startActivity(new Intent("android.settings.MANAGE_UNKNOWN_APP_SOURCES", u)
+                // NO_HISTORY: the list closes once the home screen is back, so it can't show again while Homy TV is being replaced.
+                .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK | Intent.FLAG_ACTIVITY_NO_HISTORY));
             return true;
         } catch (Throwable e) {
             Log.w("TVHome", "update", e);
@@ -220,8 +242,13 @@ public class Update extends BroadcastReceiver {
             prefs(app).edit().remove("wait").apply();
             if (st.equals("allow")) st = "";
         } else if (allowed(app)) {
-            prefs(app).edit().remove("wait").apply();
-            start(app, true);
+            prefs(app).edit().remove("wait").commit();
+            // Away from the TV's list of apps: another press there would change some other app.
+            home(app);
+            if (prefs(app).getBoolean("go", false)) ui.postDelayed(new Runnable() {
+                @Override public void run() { start(app, true, true); }
+            }, 2500);
+            else if (st.equals("allow")) st = "";
         } else ui.postDelayed(new Runnable() {
             @Override public void run() { waitForLeave(); }
         }, 1000);
@@ -229,23 +256,23 @@ public class Update extends BroadcastReceiver {
 
     /* ---- installing ---- */
 
-    /** c is the screen it was asked from, or the app. */
-    static synchronized void start(final Context c, final boolean hand) {
+    static void start(Context c, boolean hand) { start(c, hand, hand && shown > 0); }
+
+    /** c is the screen it was asked from, or the app. back: open the home screen again afterwards. */
+    private static synchronized void start(final Context c, final boolean hand, boolean back) {
         if (busy() || found(c).length() == 0) return;
         err = "";
         if (hand && !allowed(c) && ask(c)) {
             st = "allow";
-            boolean waiting = prefs(c).getLong("wait", 0) != 0;
-            prefs(c).edit().putLong("wait", System.currentTimeMillis()).commit();
+            await(c, true);
             say(c, "Turn on Homy TV here, so it can update itself");
-            if (!waiting && app != null) waitForLeave();
             return;
         }
         byHand = hand;
         pct = 0;
         st = "down";
         // Whoever was on the home screen comes back to it.
-        prefs(c).edit().putLong("reopen", hand && shown > 0 ? System.currentTimeMillis() : 0).commit();
+        prefs(c).edit().putLong("reopen", back ? System.currentTimeMillis() : 0).putLong("tell", hand ? System.currentTimeMillis() : 0).commit();
         final Context a = c.getApplicationContext();
         new Thread("update") {
             @Override public void run() {
@@ -360,15 +387,40 @@ public class Update extends BroadcastReceiver {
 
     private static void replaced(Context c) {
         new File(c.getCacheDir(), "update.apk").delete();
-        long at = prefs(c).getLong("reopen", 0), now = System.currentTimeMillis();
-        prefs(c).edit().remove("reopen").remove("skip").apply();
-        if (now - at > 5 * MINUTE || now < at) return;
-        Words.fr = "fr".equals(settings(c).optString("lang"));
-        c.startActivity(new Intent(c, Main.class).setAction(Intent.ACTION_MAIN).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
-        Toast.makeText(c, Words.t("Homy TV is up to date") + " (" + version(c) + ")", Toast.LENGTH_LONG).show();
+        // The home screen may already be back by itself. Then "reopen" is gone.
+        boolean back = recent(c, "reopen"), tell = recent(c, "tell");
+        prefs(c).edit().remove("skip").remove("tell").apply();
+        begin(c);
+        if (tell) {
+            Words.fr = "fr".equals(settings(c).optString("lang"));
+            Toast.makeText(c, Words.t("Homy TV is up to date") + " (" + version(c) + ")", Toast.LENGTH_LONG).show();
+        }
+        if (!back) return;
+        home(app);
+        // Android may only let this app open a screen once the Homy TV button is running again.
+        for (int s = 2; s <= 6; s += 2) ui.postDelayed(new Runnable() {
+            @Override public void run() { if (shown <= 0 && prefs(app).contains("reopen")) home(app); }
+        }, s * 1000);
+    }
+
+    private static boolean recent(Context c, String key) {
+        long since = System.currentTimeMillis() - prefs(c).getLong(key, 0);
+        return since >= 0 && since < 5 * MINUTE;
     }
 
     /* ---- small things ---- */
+
+    /** Opens the home screen the way Android does for the Home button. By its name, Android would keep it apart from the home app and open a second one later. */
+    private static void home(Context c) {
+        try {
+            Intent i = new Intent(Intent.ACTION_MAIN).addCategory(Intent.CATEGORY_HOME);
+            ResolveInfo r = c.getPackageManager().resolveActivity(i, PackageManager.MATCH_DEFAULT_ONLY);
+            if (r == null || !c.getPackageName().equals(r.activityInfo.packageName)) i = new Intent(c, Main.class).setAction(Intent.ACTION_MAIN);
+            c.startActivity(i.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK));
+        } catch (Throwable e) {
+            Log.w("TVHome", "update", e);
+        }
+    }
 
     private static void fail(String what, Throwable e) {
         err = what;

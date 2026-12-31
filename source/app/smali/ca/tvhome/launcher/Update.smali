@@ -38,7 +38,7 @@
     .locals 2
 
     .prologue
-    .line 38
+    .line 39
     new-instance v0, Landroid/os/Handler;
 
     invoke-static {}, Landroid/os/Looper;->getMainLooper()Landroid/os/Looper;
@@ -49,7 +49,7 @@
 
     sput-object v0, Lca/tvhome/launcher/Update;->ui:Landroid/os/Handler;
 
-    .line 43
+    .line 44
     const-string v0, ""
 
     sput-object v0, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
@@ -69,17 +69,27 @@
     .locals 0
 
     .prologue
-    .line 34
+    .line 35
     invoke-direct {p0}, Landroid/content/BroadcastReceiver;-><init>()V
 
     return-void
+.end method
+
+.method static synthetic access$000()I
+    .locals 1
+
+    .prologue
+    .line 35
+    sget v0, Lca/tvhome/launcher/Update;->shown:I
+
+    return v0
 .end method
 
 .method static synthetic access$008()I
     .locals 2
 
     .prologue
-    .line 34
+    .line 35
     sget v0, Lca/tvhome/launcher/Update;->shown:I
 
     add-int/lit8 v1, v0, 0x1
@@ -93,7 +103,7 @@
     .locals 2
 
     .prologue
-    .line 34
+    .line 35
     sget v0, Lca/tvhome/launcher/Update;->shown:I
 
     add-int/lit8 v1, v0, -0x1
@@ -103,21 +113,31 @@
     return v0
 .end method
 
-.method static synthetic access$100()V
-    .locals 0
-
-    .prologue
-    .line 34
-    invoke-static {}, Lca/tvhome/launcher/Update;->tick()V
-
-    return-void
-.end method
-
-.method static synthetic access$1000()Z
+.method static synthetic access$100()Landroid/content/Context;
     .locals 1
 
     .prologue
-    .line 34
+    .line 35
+    sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1000()Ljava/lang/String;
+    .locals 1
+
+    .prologue
+    .line 35
+    sget-object v0, Lca/tvhome/launcher/Update;->err:Ljava/lang/String;
+
+    return-object v0
+.end method
+
+.method static synthetic access$1100()Z
+    .locals 1
+
+    .prologue
+    .line 35
     invoke-static {}, Lca/tvhome/launcher/Update;->busy()Z
 
     move-result v0
@@ -125,11 +145,11 @@
     return v0
 .end method
 
-.method static synthetic access$1100()Z
+.method static synthetic access$1200()Z
     .locals 1
 
     .prologue
-    .line 34
+    .line 35
     invoke-static {}, Lca/tvhome/launcher/Update;->due()Z
 
     move-result v0
@@ -137,17 +157,27 @@
     return v0
 .end method
 
-.method static synthetic access$1200()V
+.method static synthetic access$1300()V
     .locals 0
 
     .prologue
-    .line 34
+    .line 35
     invoke-static {}, Lca/tvhome/launcher/Update;->waitForLeave()V
 
     return-void
 .end method
 
-.method static synthetic access$1300(Landroid/content/Context;)Ljava/io/File;
+.method static synthetic access$1400(Landroid/content/Context;ZZ)V
+    .locals 0
+
+    .prologue
+    .line 35
+    invoke-static {p0, p1, p2}, Lca/tvhome/launcher/Update;->start(Landroid/content/Context;ZZ)V
+
+    return-void
+.end method
+
+.method static synthetic access$1500(Landroid/content/Context;)Ljava/io/File;
     .locals 1
     .annotation system Ldalvik/annotation/Throws;
         value = {
@@ -156,7 +186,7 @@
     .end annotation
 
     .prologue
-    .line 34
+    .line 35
     invoke-static {p0}, Lca/tvhome/launcher/Update;->download(Landroid/content/Context;)Ljava/io/File;
 
     move-result-object v0
@@ -164,7 +194,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$1400(Landroid/content/Context;Ljava/io/File;)V
+.method static synthetic access$1600(Landroid/content/Context;Ljava/io/File;)V
     .locals 0
     .annotation system Ldalvik/annotation/Throws;
         value = {
@@ -173,33 +203,65 @@
     .end annotation
 
     .prologue
-    .line 34
+    .line 35
     invoke-static {p0, p1}, Lca/tvhome/launcher/Update;->install(Landroid/content/Context;Ljava/io/File;)V
 
     return-void
 .end method
 
-.method static synthetic access$1500(Landroid/content/Context;)V
+.method static synthetic access$1700(Landroid/content/Context;)V
     .locals 0
 
     .prologue
-    .line 34
+    .line 35
     invoke-static {p0}, Lca/tvhome/launcher/Update;->skip(Landroid/content/Context;)V
 
     return-void
 .end method
 
-.method static synthetic access$200()Landroid/os/Handler;
+.method static synthetic access$1800(Landroid/content/Context;)V
+    .locals 0
+
+    .prologue
+    .line 35
+    invoke-static {p0}, Lca/tvhome/launcher/Update;->home(Landroid/content/Context;)V
+
+    return-void
+.end method
+
+.method static synthetic access$200(Landroid/content/Context;)Landroid/content/SharedPreferences;
     .locals 1
 
     .prologue
-    .line 34
+    .line 35
+    invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method static synthetic access$300()V
+    .locals 0
+
+    .prologue
+    .line 35
+    invoke-static {}, Lca/tvhome/launcher/Update;->tick()V
+
+    return-void
+.end method
+
+.method static synthetic access$400()Landroid/os/Handler;
+    .locals 1
+
+    .prologue
+    .line 35
     sget-object v0, Lca/tvhome/launcher/Update;->ui:Landroid/os/Handler;
 
     return-object v0
 .end method
 
-.method static synthetic access$300(Ljava/lang/String;)Ljava/net/HttpURLConnection;
+.method static synthetic access$500(Ljava/lang/String;)Ljava/net/HttpURLConnection;
     .locals 1
     .annotation system Ldalvik/annotation/Throws;
         value = {
@@ -208,7 +270,7 @@
     .end annotation
 
     .prologue
-    .line 34
+    .line 35
     invoke-static {p0}, Lca/tvhome/launcher/Update;->connect(Ljava/lang/String;)Ljava/net/HttpURLConnection;
 
     move-result-object v0
@@ -216,7 +278,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$400(Ljava/net/HttpURLConnection;)Ljava/lang/String;
+.method static synthetic access$600(Ljava/net/HttpURLConnection;)Ljava/lang/String;
     .locals 1
     .annotation system Ldalvik/annotation/Throws;
         value = {
@@ -225,7 +287,7 @@
     .end annotation
 
     .prologue
-    .line 34
+    .line 35
     invoke-static {p0}, Lca/tvhome/launcher/Update;->text(Ljava/net/HttpURLConnection;)Ljava/lang/String;
 
     move-result-object v0
@@ -233,7 +295,7 @@
     return-object v0
 .end method
 
-.method static synthetic access$500(Landroid/content/Context;Lorg/json/JSONObject;)V
+.method static synthetic access$700(Landroid/content/Context;Lorg/json/JSONObject;)V
     .locals 0
     .annotation system Ldalvik/annotation/Throws;
         value = {
@@ -242,50 +304,63 @@
     .end annotation
 
     .prologue
-    .line 34
+    .line 35
     invoke-static {p0, p1}, Lca/tvhome/launcher/Update;->read(Landroid/content/Context;Lorg/json/JSONObject;)V
 
     return-void
 .end method
 
-.method static synthetic access$600(Ljava/lang/String;Ljava/lang/Throwable;)V
+.method static synthetic access$800(Ljava/lang/String;Ljava/lang/Throwable;)V
     .locals 0
 
     .prologue
-    .line 34
+    .line 35
     invoke-static {p0, p1}, Lca/tvhome/launcher/Update;->fail(Ljava/lang/String;Ljava/lang/Throwable;)V
 
     return-void
 .end method
 
-.method static synthetic access$702(Ljava/lang/String;)Ljava/lang/String;
+.method static synthetic access$902(Ljava/lang/String;)Ljava/lang/String;
     .locals 0
 
     .prologue
-    .line 34
+    .line 35
     sput-object p0, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
 
     return-object p0
 .end method
 
-.method static synthetic access$800()Landroid/content/Context;
-    .locals 1
+.method static allow(Landroid/content/Context;)Z
+    .locals 2
 
     .prologue
-    .line 34
-    sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
+    const/4 v0, 0x0
 
-    return-object v0
-.end method
+    .line 212
+    invoke-static {p0}, Lca/tvhome/launcher/Update;->allowed(Landroid/content/Context;)Z
 
-.method static synthetic access$900()Ljava/lang/String;
-    .locals 1
+    move-result v1
 
-    .prologue
-    .line 34
-    sget-object v0, Lca/tvhome/launcher/Update;->err:Ljava/lang/String;
+    if-nez v1, :cond_0
 
-    return-object v0
+    invoke-static {p0}, Lca/tvhome/launcher/Update;->ask(Landroid/content/Context;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    :cond_0
+    const/4 v0, 0x1
+
+    .line 214
+    :goto_0
+    return v0
+
+    .line 213
+    :cond_1
+    invoke-static {p0, v0}, Lca/tvhome/launcher/Update;->await(Landroid/content/Context;Z)V
+
+    goto :goto_0
 .end method
 
 .method static allowed(Landroid/content/Context;)Z
@@ -294,7 +369,7 @@
     .prologue
     const/4 v1, 0x1
 
-    .line 197
+    .line 202
     sget v0, Landroid/os/Build$VERSION;->SDK_INT:I
 
     const/16 v2, 0x1a
@@ -303,11 +378,11 @@
 
     move v0, v1
 
-    .line 201
+    .line 206
     :goto_0
     return v0
 
-    .line 199
+    .line 204
     :cond_0
     :try_start_0
     const-class v0, Landroid/content/pm/PackageManager;
@@ -344,17 +419,17 @@
 
     goto :goto_0
 
-    .line 200
+    .line 205
     :catch_0
     move-exception v0
 
     move v0, v1
 
-    .line 201
+    .line 206
     goto :goto_0
 .end method
 
-.method static ask(Landroid/content/Context;)Z
+.method private static ask(Landroid/content/Context;)Z
     .locals 8
 
     .prologue
@@ -362,7 +437,7 @@
 
     const/4 v1, 0x0
 
-    .line 207
+    .line 227
     const/4 v2, 0x2
 
     new-array v4, v2, [Landroid/net/Uri;
@@ -408,7 +483,7 @@
 
     aget-object v2, v4, v3
 
-    .line 208
+    .line 228
     :try_start_0
     new-instance v6, Landroid/content/Intent;
 
@@ -416,32 +491,34 @@
 
     invoke-direct {v6, v7, v2}, Landroid/content/Intent;-><init>(Ljava/lang/String;Landroid/net/Uri;)V
 
-    const/high16 v2, 0x10000000
+    const/high16 v2, 0x50000000
 
+    .line 230
     invoke-virtual {v6, v2}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
 
     move-result-object v2
 
+    .line 228
     invoke-virtual {p0, v2}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 213
+    .line 235
     :goto_1
     return v0
 
-    .line 210
+    .line 232
     :catch_0
     move-exception v2
 
-    .line 211
+    .line 233
     const-string v6, "TVHome"
 
     const-string v7, "update"
 
     invoke-static {v6, v7, v2}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 207
+    .line 227
     add-int/lit8 v2, v3, 0x1
 
     move v3, v2
@@ -451,24 +528,101 @@
     :cond_0
     move v0, v1
 
-    .line 213
+    .line 235
     goto :goto_1
+.end method
+
+.method private static await(Landroid/content/Context;Z)V
+    .locals 6
+
+    .prologue
+    const-wide/16 v2, 0x0
+
+    .line 218
+    invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "wait"
+
+    invoke-interface {v0, v1, v2, v3}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+
+    move-result-wide v0
+
+    cmp-long v0, v0, v2
+
+    if-eqz v0, :cond_1
+
+    const/4 v0, 0x1
+
+    .line 219
+    :goto_0
+    invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    const-string v2, "wait"
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v4
+
+    invoke-interface {v1, v2, v4, v5}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    const-string v2, "go"
+
+    invoke-interface {v1, v2, p1}, Landroid/content/SharedPreferences$Editor;->putBoolean(Ljava/lang/String;Z)Landroid/content/SharedPreferences$Editor;
+
+    move-result-object v1
+
+    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
+
+    .line 220
+    if-nez v0, :cond_0
+
+    sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
+
+    if-eqz v0, :cond_0
+
+    sget-object v0, Lca/tvhome/launcher/Update;->ui:Landroid/os/Handler;
+
+    new-instance v1, Lca/tvhome/launcher/Update$4;
+
+    invoke-direct {v1}, Lca/tvhome/launcher/Update$4;-><init>()V
+
+    invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
+
+    .line 223
+    :cond_0
+    return-void
+
+    .line 218
+    :cond_1
+    const/4 v0, 0x0
+
+    goto :goto_0
 .end method
 
 .method static begin(Landroid/content/Context;)V
     .locals 4
 
     .prologue
-    .line 62
+    .line 63
     sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
 
     if-eqz v0, :cond_0
 
-    .line 85
+    .line 90
     :goto_0
     return-void
 
-    .line 63
+    .line 64
     :cond_0
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
@@ -476,7 +630,7 @@
 
     sput-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
 
-    .line 64
+    .line 65
     sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
 
     check-cast v0, Landroid/app/Application;
@@ -487,7 +641,7 @@
 
     invoke-virtual {v0, v1}, Landroid/app/Application;->registerActivityLifecycleCallbacks(Landroid/app/Application$ActivityLifecycleCallbacks;)V
 
-    .line 73
+    .line 78
     sget-object v0, Lca/tvhome/launcher/Update;->ui:Landroid/os/Handler;
 
     new-instance v1, Lca/tvhome/launcher/Update$2;
@@ -498,7 +652,7 @@
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    .line 84
+    .line 89
     invoke-static {}, Lca/tvhome/launcher/Update;->waitForLeave()V
 
     goto :goto_0
@@ -508,7 +662,7 @@
     .locals 2
 
     .prologue
-    .line 101
+    .line 106
     sget-object v0, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
 
     const-string v1, "check"
@@ -555,7 +709,7 @@
     .locals 4
 
     .prologue
-    .line 104
+    .line 109
     const-class v1, Lca/tvhome/launcher/Update;
 
     monitor-enter v1
@@ -569,46 +723,46 @@
 
     if-eqz v0, :cond_0
 
-    .line 126
+    .line 131
     :goto_0
     monitor-exit v1
 
     return-void
 
-    .line 105
+    .line 110
     :cond_0
     :try_start_1
     const-string v0, "check"
 
     sput-object v0, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
 
-    .line 106
+    .line 111
     const-string v0, ""
 
     sput-object v0, Lca/tvhome/launcher/Update;->err:Ljava/lang/String;
 
-    .line 107
+    .line 112
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v2
 
     sput-wide v2, Lca/tvhome/launcher/Update;->tried:J
 
-    .line 108
+    .line 113
     new-instance v0, Lca/tvhome/launcher/Update$3;
 
     const-string v2, "update-check"
 
     invoke-direct {v0, v2, p0}, Lca/tvhome/launcher/Update$3;-><init>(Ljava/lang/String;Landroid/content/Context;)V
 
-    .line 125
+    .line 130
     invoke-virtual {v0}, Lca/tvhome/launcher/Update$3;->start()V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     goto :goto_0
 
-    .line 104
+    .line 109
     :catchall_0
     move-exception v0
 
@@ -626,7 +780,7 @@
     .end annotation
 
     .prologue
-    .line 386
+    .line 438
     new-instance v0, Ljava/net/URL;
 
     invoke-direct {v0, p0}, Ljava/net/URL;-><init>(Ljava/lang/String;)V
@@ -637,29 +791,29 @@
 
     check-cast v0, Ljava/net/HttpURLConnection;
 
-    .line 387
+    .line 439
     const/16 v1, 0x3a98
 
     invoke-virtual {v0, v1}, Ljava/net/HttpURLConnection;->setConnectTimeout(I)V
 
-    .line 388
+    .line 440
     const/16 v1, 0x4e20
 
     invoke-virtual {v0, v1}, Ljava/net/HttpURLConnection;->setReadTimeout(I)V
 
-    .line 389
+    .line 441
     const/4 v1, 0x0
 
     invoke-virtual {v0, v1}, Ljava/net/HttpURLConnection;->setUseCaches(Z)V
 
-    .line 390
+    .line 442
     const-string v1, "User-Agent"
 
     const-string v2, "HomyTV"
 
     invoke-virtual {v0, v1, v2}, Ljava/net/HttpURLConnection;->setRequestProperty(Ljava/lang/String;Ljava/lang/String;)V
 
-    .line 391
+    .line 443
     return-object v0
 .end method
 
@@ -672,12 +826,12 @@
     .end annotation
 
     .prologue
-    .line 268
+    .line 295
     invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v1
 
-    .line 269
+    .line 296
     new-instance v2, Ljava/io/File;
 
     invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
@@ -688,7 +842,7 @@
 
     invoke-direct {v2, v0, v3}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 270
+    .line 297
     const-string v0, "size"
 
     const/4 v3, 0x0
@@ -699,14 +853,14 @@
 
     const/4 v0, 0x0
 
-    .line 271
+    .line 298
     const-string v4, "SHA-256"
 
     invoke-static {v4}, Ljava/security/MessageDigest;->getInstance(Ljava/lang/String;)Ljava/security/MessageDigest;
 
     move-result-object v4
 
-    .line 272
+    .line 299
     const-string v5, "url"
 
     const-string v6, ""
@@ -719,7 +873,7 @@
 
     move-result-object v5
 
-    .line 273
+    .line 300
     invoke-virtual {v5}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v6
@@ -756,24 +910,24 @@
 
     throw v0
 
-    .line 274
+    .line 301
     :cond_0
     invoke-virtual {v5}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v6
 
-    .line 275
+    .line 302
     new-instance v7, Ljava/io/FileOutputStream;
 
     invoke-direct {v7, v2}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 277
+    .line 304
     const/16 v8, 0x4000
 
     :try_start_0
     new-array v8, v8, [B
 
-    .line 278
+    .line 305
     :cond_1
     :goto_0
     invoke-virtual {v6, v8}, Ljava/io/InputStream;->read([B)I
@@ -782,17 +936,17 @@
 
     if-lez v9, :cond_3
 
-    .line 279
+    .line 306
     const/4 v10, 0x0
 
     invoke-virtual {v7, v8, v10, v9}, Ljava/io/OutputStream;->write([BII)V
 
-    .line 280
+    .line 307
     const/4 v10, 0x0
 
     invoke-virtual {v4, v8, v10, v9}, Ljava/security/MessageDigest;->update([BII)V
 
-    .line 281
+    .line 308
     add-int/2addr v0, v9
 
     const/high16 v9, 0x6400000
@@ -809,22 +963,22 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 285
+    .line 312
     :catchall_0
     move-exception v0
 
     invoke-virtual {v7}, Ljava/io/OutputStream;->close()V
 
-    .line 286
+    .line 313
     invoke-virtual {v6}, Ljava/io/InputStream;->close()V
 
-    .line 287
+    .line 314
     invoke-virtual {v5}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 288
+    .line 315
     throw v0
 
-    .line 282
+    .line 309
     :cond_2
     if-lez v3, :cond_1
 
@@ -853,17 +1007,17 @@
 
     goto :goto_0
 
-    .line 285
+    .line 312
     :cond_3
     invoke-virtual {v7}, Ljava/io/OutputStream;->close()V
 
-    .line 286
+    .line 313
     invoke-virtual {v6}, Ljava/io/InputStream;->close()V
 
-    .line 287
+    .line 314
     invoke-virtual {v5}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 289
+    .line 316
     if-lez v3, :cond_4
 
     if-eq v0, v3, :cond_4
@@ -902,7 +1056,7 @@
 
     throw v1
 
-    .line 290
+    .line 317
     :cond_4
     const-string v0, "sum"
 
@@ -912,7 +1066,7 @@
 
     move-result-object v1
 
-    .line 291
+    .line 318
     const-string v0, "sha256:"
 
     invoke-virtual {v1, v0}, Ljava/lang/String;->startsWith(Ljava/lang/String;)Z
@@ -921,14 +1075,14 @@
 
     if-eqz v0, :cond_6
 
-    .line 292
+    .line 319
     new-instance v3, Ljava/lang/StringBuilder;
 
     const-string v0, "sha256:"
 
     invoke-direct {v3, v0}, Ljava/lang/StringBuilder;-><init>(Ljava/lang/String;)V
 
-    .line 293
+    .line 320
     invoke-virtual {v4}, Ljava/security/MessageDigest;->digest()[B
 
     move-result-object v4
@@ -966,7 +1120,7 @@
 
     goto :goto_1
 
-    .line 294
+    .line 321
     :cond_5
     invoke-virtual {v3}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -986,7 +1140,7 @@
 
     throw v0
 
-    .line 296
+    .line 323
     :cond_6
     return-object v2
 .end method
@@ -995,14 +1149,14 @@
     .locals 4
 
     .prologue
-    .line 96
+    .line 101
     sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
 
     invoke-static {v0}, Lca/tvhome/launcher/Update;->found(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 97
+    .line 102
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v1
@@ -1035,7 +1189,7 @@
 
     sget-object v1, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
 
-    .line 98
+    .line 103
     invoke-static {v1}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v1
@@ -1070,11 +1224,11 @@
 
     const/4 v0, 0x1
 
-    .line 97
+    .line 102
     :goto_0
     return v0
 
-    .line 98
+    .line 103
     :cond_0
     const/4 v0, 0x0
 
@@ -1085,17 +1239,17 @@
     .locals 3
 
     .prologue
-    .line 374
+    .line 426
     sput-object p0, Lca/tvhome/launcher/Update;->err:Ljava/lang/String;
 
-    .line 375
+    .line 427
     invoke-static {p1}, Ljava/lang/String;->valueOf(Ljava/lang/Object;)Ljava/lang/String;
 
     move-result-object v0
 
     sput-object v0, Lca/tvhome/launcher/Update;->msg:Ljava/lang/String;
 
-    .line 376
+    .line 428
     const-string v0, "TVHome"
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1118,7 +1272,7 @@
 
     invoke-static {v0, v1, p1}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 377
+    .line 429
     return-void
 .end method
 
@@ -1126,7 +1280,7 @@
     .locals 3
 
     .prologue
-    .line 155
+    .line 160
     invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -1139,7 +1293,7 @@
 
     move-result-object v0
 
-    .line 156
+    .line 161
     invoke-static {p0}, Lca/tvhome/launcher/Update;->version(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v1
@@ -1159,6 +1313,95 @@
     goto :goto_0
 .end method
 
+.method private static home(Landroid/content/Context;)V
+    .locals 3
+
+    .prologue
+    .line 416
+    :try_start_0
+    new-instance v0, Landroid/content/Intent;
+
+    const-string v1, "android.intent.action.MAIN"
+
+    invoke-direct {v0, v1}, Landroid/content/Intent;-><init>(Ljava/lang/String;)V
+
+    const-string v1, "android.intent.category.HOME"
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addCategory(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v0
+
+    .line 417
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
+
+    move-result-object v1
+
+    const/high16 v2, 0x10000
+
+    invoke-virtual {v1, v0, v2}, Landroid/content/pm/PackageManager;->resolveActivity(Landroid/content/Intent;I)Landroid/content/pm/ResolveInfo;
+
+    move-result-object v1
+
+    .line 418
+    if-eqz v1, :cond_0
+
+    invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
+
+    move-result-object v2
+
+    iget-object v1, v1, Landroid/content/pm/ResolveInfo;->activityInfo:Landroid/content/pm/ActivityInfo;
+
+    iget-object v1, v1, Landroid/content/pm/ActivityInfo;->packageName:Ljava/lang/String;
+
+    invoke-virtual {v2, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    if-nez v1, :cond_1
+
+    :cond_0
+    new-instance v0, Landroid/content/Intent;
+
+    const-class v1, Lca/tvhome/launcher/Main;
+
+    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+
+    const-string v1, "android.intent.action.MAIN"
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+
+    move-result-object v0
+
+    .line 419
+    :cond_1
+    const/high16 v1, 0x10000000
+
+    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+
+    move-result-object v0
+
+    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    :try_end_0
+    .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
+
+    .line 423
+    :goto_0
+    return-void
+
+    .line 420
+    :catch_0
+    move-exception v0
+
+    .line 421
+    const-string v1, "TVHome"
+
+    const-string v2, "update"
+
+    invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
+
+    goto :goto_0
+.end method
+
 .method private static install(Landroid/content/Context;Ljava/io/File;)V
     .locals 10
     .annotation system Ldalvik/annotation/Throws;
@@ -1172,7 +1415,7 @@
 
     const/4 v6, 0x0
 
-    .line 300
+    .line 327
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
     move-result-object v0
@@ -1185,7 +1428,7 @@
 
     move-result-object v0
 
-    .line 301
+    .line 328
     if-eqz v0, :cond_0
 
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
@@ -1209,7 +1452,7 @@
 
     throw v0
 
-    .line 302
+    .line 329
     :cond_1
     iget v1, v0, Landroid/content/pm/PackageInfo;->versionCode:I
 
@@ -1263,7 +1506,7 @@
 
     throw v1
 
-    .line 303
+    .line 330
     :cond_2
     const-class v0, Landroid/content/pm/PackageManager;
 
@@ -1287,7 +1530,7 @@
 
     check-cast v0, Landroid/content/pm/PackageInstaller;
 
-    .line 304
+    .line 331
     invoke-virtual {v0}, Landroid/content/pm/PackageInstaller;->getMySessions()Ljava/util/List;
 
     move-result-object v1
@@ -1325,7 +1568,7 @@
 
     goto :goto_0
 
-    .line 305
+    .line 332
     :cond_3
     new-instance v1, Landroid/content/pm/PackageInstaller$SessionParams;
 
@@ -1333,21 +1576,21 @@
 
     invoke-direct {v1, v2}, Landroid/content/pm/PackageInstaller$SessionParams;-><init>(I)V
 
-    .line 306
+    .line 333
     invoke-virtual {p0}, Landroid/content/Context;->getPackageName()Ljava/lang/String;
 
     move-result-object v2
 
     invoke-virtual {v1, v2}, Landroid/content/pm/PackageInstaller$SessionParams;->setAppPackageName(Ljava/lang/String;)V
 
-    .line 307
+    .line 334
     invoke-virtual {p1}, Ljava/io/File;->length()J
 
     move-result-wide v2
 
     invoke-virtual {v1, v2, v3}, Landroid/content/pm/PackageInstaller$SessionParams;->setSize(J)V
 
-    .line 308
+    .line 335
     sget v2, Landroid/os/Build$VERSION;->SDK_INT:I
 
     if-lt v2, v9, :cond_4
@@ -1356,24 +1599,24 @@
 
     invoke-virtual {v1, v2}, Landroid/content/pm/PackageInstaller$SessionParams;->setRequireUserAction(I)V
 
-    .line 309
+    .line 336
     :cond_4
     invoke-virtual {v0, v1}, Landroid/content/pm/PackageInstaller;->createSession(Landroid/content/pm/PackageInstaller$SessionParams;)I
 
     move-result v7
 
-    .line 310
+    .line 337
     invoke-virtual {v0, v7}, Landroid/content/pm/PackageInstaller;->openSession(I)Landroid/content/pm/PackageInstaller$Session;
 
     move-result-object v0
 
-    .line 312
+    .line 339
     :try_start_1
     new-instance v8, Ljava/io/FileInputStream;
 
     invoke-direct {v8, p1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    .line 313
+    .line 340
     const-string v1, "HomyTV.apk"
 
     const-wide/16 v2, 0x0
@@ -1386,12 +1629,12 @@
 
     move-result-object v1
 
-    .line 314
+    .line 341
     const/16 v2, 0x4000
 
     new-array v2, v2, [B
 
-    .line 315
+    .line 342
     :goto_1
     invoke-virtual {v8, v2}, Ljava/io/InputStream;->read([B)I
 
@@ -1407,27 +1650,27 @@
 
     goto :goto_1
 
-    .line 323
+    .line 350
     :catchall_0
     move-exception v1
 
     invoke-virtual {v0}, Landroid/content/pm/PackageInstaller$Session;->close()V
 
-    .line 324
+    .line 351
     throw v1
 
-    .line 316
+    .line 343
     :cond_5
     :try_start_2
     invoke-virtual {v0, v1}, Landroid/content/pm/PackageInstaller$Session;->fsync(Ljava/io/OutputStream;)V
 
-    .line 317
+    .line 344
     invoke-virtual {v1}, Ljava/io/OutputStream;->close()V
 
-    .line 318
+    .line 345
     invoke-virtual {v8}, Ljava/io/InputStream;->close()V
 
-    .line 320
+    .line 347
     new-instance v1, Landroid/content/Intent;
 
     const-class v2, Lca/tvhome/launcher/Update;
@@ -1442,7 +1685,7 @@
 
     const/high16 v3, 0x8000000
 
-    .line 321
+    .line 348
     sget v1, Landroid/os/Build$VERSION;->SDK_INT:I
 
     if-lt v1, v9, :cond_6
@@ -1452,31 +1695,31 @@
     :goto_2
     or-int/2addr v1, v3
 
-    .line 320
+    .line 347
     invoke-static {p0, v7, v2, v1}, Landroid/app/PendingIntent;->getBroadcast(Landroid/content/Context;ILandroid/content/Intent;I)Landroid/app/PendingIntent;
 
     move-result-object v1
 
-    .line 321
+    .line 348
     invoke-virtual {v1}, Landroid/app/PendingIntent;->getIntentSender()Landroid/content/IntentSender;
 
     move-result-object v1
 
-    .line 320
+    .line 347
     invoke-virtual {v0, v1}, Landroid/content/pm/PackageInstaller$Session;->commit(Landroid/content/IntentSender;)V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 323
+    .line 350
     invoke-virtual {v0}, Landroid/content/pm/PackageInstaller$Session;->close()V
 
-    .line 325
+    .line 352
     return-void
 
     :cond_6
     move v1, v6
 
-    .line 321
+    .line 348
     goto :goto_2
 .end method
 
@@ -1484,7 +1727,7 @@
     .locals 3
 
     .prologue
-    .line 171
+    .line 176
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -1502,15 +1745,15 @@
 
     move-result-object v0
 
-    .line 173
+    .line 178
     :goto_0
     return-object v0
 
-    .line 172
+    .line 177
     :catch_0
     move-exception v0
 
-    .line 173
+    .line 178
     new-instance v0, Landroid/content/pm/PackageInfo;
 
     invoke-direct {v0}, Landroid/content/pm/PackageInfo;-><init>()V
@@ -1524,7 +1767,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 160
+    .line 165
     const-string v0, "\\d{1,6}(\\.\\d{1,6}){0,3}"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
@@ -1533,12 +1776,12 @@
 
     if-nez v0, :cond_1
 
-    .line 166
+    .line 171
     :cond_0
     :goto_0
     return v1
 
-    .line 161
+    .line 166
     :cond_1
     const-string v0, "\\."
 
@@ -1554,7 +1797,7 @@
 
     move v0, v1
 
-    .line 162
+    .line 167
     :goto_1
     array-length v2, v4
 
@@ -1566,7 +1809,7 @@
 
     if-ge v0, v2, :cond_0
 
-    .line 163
+    .line 168
     array-length v2, v4
 
     if-ge v0, v2, :cond_2
@@ -1614,7 +1857,7 @@
 
     move-result v3
 
-    .line 164
+    .line 169
     :goto_3
     if-eq v2, v3, :cond_4
 
@@ -1627,7 +1870,7 @@
     :cond_2
     move v2, v1
 
-    .line 163
+    .line 168
     goto :goto_2
 
     :cond_3
@@ -1635,7 +1878,7 @@
 
     goto :goto_3
 
-    .line 162
+    .line 167
     :cond_4
     add-int/lit8 v0, v0, 0x1
 
@@ -1648,7 +1891,7 @@
     .prologue
     const/4 v1, 0x0
 
-    .line 144
+    .line 149
     const-string v0, "\r?\n"
 
     invoke-virtual {p0, v0}, Ljava/lang/String;->split(Ljava/lang/String;)[Ljava/lang/String;
@@ -1664,12 +1907,12 @@
 
     aget-object v4, v2, v0
 
-    .line 145
+    .line 150
     invoke-virtual {v4}, Ljava/lang/String;->trim()Ljava/lang/String;
 
     move-result-object v4
 
-    .line 146
+    .line 151
     invoke-virtual {v4}, Ljava/lang/String;->length()I
 
     move-result v5
@@ -1696,13 +1939,13 @@
 
     if-nez v5, :cond_1
 
-    .line 144
+    .line 149
     :cond_0
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 147
+    .line 152
     :cond_1
     const-string v0, "\\[([^\\]]*)\\]\\([^)]*\\)"
 
@@ -1720,7 +1963,7 @@
 
     move-result-object v0
 
-    .line 148
+    .line 153
     invoke-virtual {v0}, Ljava/lang/String;->length()I
 
     move-result v2
@@ -1757,7 +2000,7 @@
 
     move-result-object v0
 
-    .line 150
+    .line 155
     :cond_2
     :goto_1
     return-object v0
@@ -1772,7 +2015,7 @@
     .locals 2
 
     .prologue
-    .line 48
+    .line 49
     const-string v0, "update"
 
     const/4 v1, 0x0
@@ -1793,7 +2036,7 @@
     .end annotation
 
     .prologue
-    .line 130
+    .line 135
     invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -1818,14 +2061,14 @@
 
     move-result-object v1
 
-    .line 131
+    .line 136
     const-string v0, "assets"
 
     invoke-virtual {p1, v0}, Lorg/json/JSONObject;->optJSONArray(Ljava/lang/String;)Lorg/json/JSONArray;
 
     move-result-object v2
 
-    .line 132
+    .line 137
     const/4 v0, 0x0
 
     :goto_0
@@ -1837,12 +2080,12 @@
 
     if-ge v0, v3, :cond_1
 
-    .line 133
+    .line 138
     invoke-virtual {v2, v0}, Lorg/json/JSONArray;->getJSONObject(I)Lorg/json/JSONObject;
 
     move-result-object v3
 
-    .line 134
+    .line 139
     const-string v4, "name"
 
     invoke-virtual {v3, v4}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
@@ -1861,12 +2104,12 @@
 
     if-nez v4, :cond_0
 
-    .line 132
+    .line 137
     add-int/lit8 v0, v0, 0x1
 
     goto :goto_0
 
-    .line 135
+    .line 140
     :cond_0
     const-string v0, "v"
 
@@ -1904,7 +2147,7 @@
 
     const-string v4, "size"
 
-    .line 136
+    .line 141
     invoke-virtual {v3, v4}, Lorg/json/JSONObject;->optInt(Ljava/lang/String;)I
 
     move-result v4
@@ -1939,19 +2182,62 @@
 
     invoke-interface {v0, v2, v3}, Landroid/content/SharedPreferences$Editor;->putString(Ljava/lang/String;Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
-    .line 139
+    .line 144
     :cond_1
     invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 140
+    .line 145
     return-void
 .end method
 
-.method private static replaced(Landroid/content/Context;)V
-    .locals 8
+.method private static recent(Landroid/content/Context;Ljava/lang/String;)Z
+    .locals 6
 
     .prologue
-    .line 362
+    const-wide/16 v4, 0x0
+
+    .line 407
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v0
+
+    invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v2
+
+    invoke-interface {v2, p1, v4, v5}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
+
+    move-result-wide v2
+
+    sub-long/2addr v0, v2
+
+    .line 408
+    cmp-long v2, v0, v4
+
+    if-ltz v2, :cond_0
+
+    const-wide/32 v2, 0x493e0
+
+    cmp-long v0, v0, v2
+
+    if-gez v0, :cond_0
+
+    const/4 v0, 0x1
+
+    :goto_0
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_0
+.end method
+
+.method private static replaced(Landroid/content/Context;)V
+    .locals 6
+
+    .prologue
+    .line 389
     new-instance v0, Ljava/io/File;
 
     invoke-virtual {p0}, Landroid/content/Context;->getCacheDir()Ljava/io/File;
@@ -1964,151 +2250,149 @@
 
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 363
-    invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    .line 391
+    const-string v0, "reopen"
 
-    move-result-object v0
-
-    const-string v1, "reopen"
-
-    const-wide/16 v2, 0x0
-
-    invoke-interface {v0, v1, v2, v3}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
-
-    move-result-wide v0
-
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v2
-
-    .line 364
-    invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
-
-    move-result-object v4
-
-    invoke-interface {v4}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v4
-
-    const-string v5, "reopen"
-
-    invoke-interface {v4, v5}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v4
-
-    const-string v5, "skip"
-
-    invoke-interface {v4, v5}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v4
-
-    invoke-interface {v4}, Landroid/content/SharedPreferences$Editor;->apply()V
-
-    .line 365
-    sub-long v4, v2, v0
-
-    const-wide/32 v6, 0x493e0
-
-    cmp-long v4, v4, v6
-
-    if-gtz v4, :cond_0
-
-    cmp-long v0, v2, v0
-
-    if-gez v0, :cond_1
-
-    .line 369
-    :cond_0
-    :goto_0
-    return-void
-
-    .line 366
-    :cond_1
-    const-string v0, "fr"
-
-    invoke-static {p0}, Lca/tvhome/launcher/Update;->settings(Landroid/content/Context;)Lorg/json/JSONObject;
-
-    move-result-object v1
-
-    const-string v2, "lang"
-
-    invoke-virtual {v1, v2}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
-
-    move-result-object v1
-
-    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+    invoke-static {p0, v0}, Lca/tvhome/launcher/Update;->recent(Landroid/content/Context;Ljava/lang/String;)Z
 
     move-result v0
 
-    sput-boolean v0, Lca/tvhome/launcher/Words;->fr:Z
+    const-string v1, "tell"
 
-    .line 367
-    new-instance v0, Landroid/content/Intent;
+    invoke-static {p0, v1}, Lca/tvhome/launcher/Update;->recent(Landroid/content/Context;Ljava/lang/String;)Z
 
-    const-class v1, Lca/tvhome/launcher/Main;
+    move-result v1
 
-    invoke-direct {v0, p0, v1}, Landroid/content/Intent;-><init>(Landroid/content/Context;Ljava/lang/Class;)V
+    .line 392
+    invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
-    const-string v1, "android.intent.action.MAIN"
+    move-result-object v2
 
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->setAction(Ljava/lang/String;)Landroid/content/Intent;
+    invoke-interface {v2}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
-    move-result-object v0
+    move-result-object v2
 
-    const/high16 v1, 0x10000000
+    const-string v3, "skip"
 
-    invoke-virtual {v0, v1}, Landroid/content/Intent;->addFlags(I)Landroid/content/Intent;
+    invoke-interface {v2, v3}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
-    move-result-object v0
+    move-result-object v2
 
-    invoke-virtual {p0, v0}, Landroid/content/Context;->startActivity(Landroid/content/Intent;)V
+    const-string v3, "tell"
 
-    .line 368
-    new-instance v0, Ljava/lang/StringBuilder;
+    invoke-interface {v2, v3}, Landroid/content/SharedPreferences$Editor;->remove(Ljava/lang/String;)Landroid/content/SharedPreferences$Editor;
 
-    invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
+    move-result-object v2
 
-    const-string v1, "Homy TV is up to date"
+    invoke-interface {v2}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    invoke-static {v1}, Lca/tvhome/launcher/Words;->t(Ljava/lang/String;)Ljava/lang/String;
+    .line 393
+    invoke-static {p0}, Lca/tvhome/launcher/Update;->begin(Landroid/content/Context;)V
+
+    .line 394
+    if-eqz v1, :cond_0
+
+    .line 395
+    const-string v1, "fr"
+
+    invoke-static {p0}, Lca/tvhome/launcher/Update;->settings(Landroid/content/Context;)Lorg/json/JSONObject;
+
+    move-result-object v2
+
+    const-string v3, "lang"
+
+    invoke-virtual {v2, v3}, Lorg/json/JSONObject;->optString(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v1
+
+    sput-boolean v1, Lca/tvhome/launcher/Words;->fr:Z
+
+    .line 396
+    new-instance v1, Ljava/lang/StringBuilder;
+
+    invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
+
+    const-string v2, "Homy TV is up to date"
+
+    invoke-static {v2}, Lca/tvhome/launcher/Words;->t(Ljava/lang/String;)Ljava/lang/String;
+
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v2, " ("
 
-    move-result-object v0
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, " ("
-
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
-
-    move-result-object v0
+    move-result-object v1
 
     invoke-static {p0}, Lca/tvhome/launcher/Update;->version(Landroid/content/Context;)Ljava/lang/String;
 
+    move-result-object v2
+
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+
     move-result-object v1
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    const-string v2, ")"
 
-    move-result-object v0
+    invoke-virtual {v1, v2}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
 
-    const-string v1, ")"
+    move-result-object v1
 
-    invoke-virtual {v0, v1}, Ljava/lang/StringBuilder;->append(Ljava/lang/String;)Ljava/lang/StringBuilder;
+    invoke-virtual {v1}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
-    move-result-object v0
+    move-result-object v1
 
-    invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
+    const/4 v2, 0x1
 
-    move-result-object v0
+    invoke-static {p0, v1, v2}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
 
-    const/4 v1, 0x1
+    move-result-object v1
 
-    invoke-static {p0, v0, v1}, Landroid/widget/Toast;->makeText(Landroid/content/Context;Ljava/lang/CharSequence;I)Landroid/widget/Toast;
+    invoke-virtual {v1}, Landroid/widget/Toast;->show()V
 
-    move-result-object v0
+    .line 398
+    :cond_0
+    if-nez v0, :cond_2
 
-    invoke-virtual {v0}, Landroid/widget/Toast;->show()V
+    .line 404
+    :cond_1
+    return-void
+
+    .line 399
+    :cond_2
+    sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
+
+    invoke-static {v0}, Lca/tvhome/launcher/Update;->home(Landroid/content/Context;)V
+
+    .line 401
+    const/4 v0, 0x2
+
+    :goto_0
+    const/4 v1, 0x6
+
+    if-gt v0, v1, :cond_1
+
+    sget-object v1, Lca/tvhome/launcher/Update;->ui:Landroid/os/Handler;
+
+    new-instance v2, Lca/tvhome/launcher/Update$8;
+
+    invoke-direct {v2}, Lca/tvhome/launcher/Update$8;-><init>()V
+
+    mul-int/lit16 v3, v0, 0x3e8
+
+    int-to-long v4, v3
+
+    invoke-virtual {v1, v2, v4, v5}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
+
+    add-int/lit8 v0, v0, 0x2
 
     goto :goto_0
 .end method
@@ -2124,7 +2408,7 @@
     .prologue
     const/4 v3, 0x0
 
-    .line 338
+    .line 365
     const-string v0, "android.content.pm.extra.STATUS"
 
     const/4 v1, 0x1
@@ -2133,31 +2417,31 @@
 
     move-result v1
 
-    .line 339
+    .line 366
     if-nez v1, :cond_1
 
-    .line 356
+    .line 383
     :cond_0
     :goto_0
     return-void
 
-    .line 340
+    .line 367
     :cond_1
     const/4 v0, -0x1
 
     if-ne v1, v0, :cond_3
 
-    .line 341
+    .line 368
     sget-boolean v0, Lca/tvhome/launcher/Update;->byHand:Z
 
     if-eqz v0, :cond_2
 
-    .line 342
+    .line 369
     const-string v0, "confirm"
 
     sput-object v0, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
 
-    .line 343
+    .line 370
     const-string v0, "android.intent.extra.INTENT"
 
     invoke-virtual {p1, v0}, Landroid/content/Intent;->getParcelableExtra(Ljava/lang/String;)Landroid/os/Parcelable;
@@ -2176,16 +2460,16 @@
 
     goto :goto_0
 
-    .line 347
+    .line 374
     :cond_2
     invoke-static {p0}, Lca/tvhome/launcher/Update;->skip(Landroid/content/Context;)V
 
-    .line 348
+    .line 375
     const-string v0, ""
 
     sput-object v0, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
 
-    .line 349
+    .line 376
     const-class v0, Landroid/content/pm/PackageManager;
 
     const-string v1, "getPackageInstaller"
@@ -2218,25 +2502,25 @@
 
     goto :goto_0
 
-    .line 352
+    .line 379
     :cond_3
     const-string v0, ""
 
     sput-object v0, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
 
-    .line 353
+    .line 380
     const/4 v0, 0x3
 
     if-eq v1, v0, :cond_0
 
-    .line 354
+    .line 381
     sget-boolean v0, Lca/tvhome/launcher/Update;->byHand:Z
 
     if-nez v0, :cond_4
 
     invoke-static {p0}, Lca/tvhome/launcher/Update;->skip(Landroid/content/Context;)V
 
-    .line 355
+    .line 382
     :cond_4
     const/4 v0, 0x2
 
@@ -2300,16 +2584,16 @@
     .locals 2
 
     .prologue
-    .line 380
+    .line 432
     sget-object v0, Lca/tvhome/launcher/Update;->ui:Landroid/os/Handler;
 
-    new-instance v1, Lca/tvhome/launcher/Update$6;
+    new-instance v1, Lca/tvhome/launcher/Update$9;
 
-    invoke-direct {v1, p0, p1}, Lca/tvhome/launcher/Update$6;-><init>(Landroid/content/Context;Ljava/lang/String;)V
+    invoke-direct {v1, p0, p1}, Lca/tvhome/launcher/Update$9;-><init>(Landroid/content/Context;Ljava/lang/String;)V
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 383
+    .line 435
     return-void
 .end method
 
@@ -2317,7 +2601,7 @@
     .locals 4
 
     .prologue
-    .line 52
+    .line 53
     :try_start_0
     new-instance v0, Lorg/json/JSONObject;
 
@@ -2341,15 +2625,15 @@
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 54
+    .line 55
     :goto_0
     return-object v0
 
-    .line 53
+    .line 54
     :catch_0
     move-exception v0
 
-    .line 54
+    .line 55
     new-instance v0, Lorg/json/JSONObject;
 
     invoke-direct {v0}, Lorg/json/JSONObject;-><init>()V
@@ -2361,7 +2645,7 @@
     .locals 5
 
     .prologue
-    .line 359
+    .line 386
     invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v0
@@ -2393,224 +2677,210 @@
     return-void
 .end method
 
-.method static declared-synchronized start(Landroid/content/Context;Z)V
-    .locals 8
+.method static start(Landroid/content/Context;Z)V
+    .locals 1
 
     .prologue
-    const/4 v2, 0x0
+    .line 259
+    if-eqz p1, :cond_0
 
+    sget v0, Lca/tvhome/launcher/Update;->shown:I
+
+    if-lez v0, :cond_0
+
+    const/4 v0, 0x1
+
+    :goto_0
+    invoke-static {p0, p1, v0}, Lca/tvhome/launcher/Update;->start(Landroid/content/Context;ZZ)V
+
+    return-void
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_0
+.end method
+
+.method private static declared-synchronized start(Landroid/content/Context;ZZ)V
+    .locals 7
+
+    .prologue
     const-wide/16 v0, 0x0
 
-    .line 234
-    const-class v3, Lca/tvhome/launcher/Update;
+    .line 263
+    const-class v4, Lca/tvhome/launcher/Update;
 
-    monitor-enter v3
+    monitor-enter v4
 
     :try_start_0
     invoke-static {}, Lca/tvhome/launcher/Update;->busy()Z
 
-    move-result v4
+    move-result v2
 
-    if-nez v4, :cond_0
+    if-nez v2, :cond_0
 
     invoke-static {p0}, Lca/tvhome/launcher/Update;->found(Landroid/content/Context;)Ljava/lang/String;
 
-    move-result-object v4
+    move-result-object v2
 
-    invoke-virtual {v4}, Ljava/lang/String;->length()I
+    invoke-virtual {v2}, Ljava/lang/String;->length()I
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    move-result v4
+    move-result v2
 
-    if-nez v4, :cond_1
+    if-nez v2, :cond_1
 
-    .line 265
+    .line 292
     :cond_0
     :goto_0
-    monitor-exit v3
+    monitor-exit v4
 
     return-void
 
-    .line 235
+    .line 264
     :cond_1
     :try_start_1
-    const-string v4, ""
+    const-string v2, ""
 
-    sput-object v4, Lca/tvhome/launcher/Update;->err:Ljava/lang/String;
+    sput-object v2, Lca/tvhome/launcher/Update;->err:Ljava/lang/String;
 
-    .line 236
-    if-eqz p1, :cond_3
+    .line 265
+    if-eqz p1, :cond_2
 
     invoke-static {p0}, Lca/tvhome/launcher/Update;->allowed(Landroid/content/Context;)Z
 
-    move-result v4
+    move-result v2
 
-    if-nez v4, :cond_3
+    if-nez v2, :cond_2
 
     invoke-static {p0}, Lca/tvhome/launcher/Update;->ask(Landroid/content/Context;)Z
 
-    move-result v4
+    move-result v2
 
-    if-eqz v4, :cond_3
+    if-eqz v2, :cond_2
 
-    .line 237
-    const-string v4, "allow"
+    .line 266
+    const-string v0, "allow"
 
-    sput-object v4, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
+    sput-object v0, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
 
-    .line 238
-    invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
-
-    move-result-object v4
-
-    const-string v5, "wait"
-
-    const-wide/16 v6, 0x0
-
-    invoke-interface {v4, v5, v6, v7}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
-
-    move-result-wide v4
-
-    cmp-long v0, v4, v0
-
-    if-eqz v0, :cond_2
-
+    .line 267
     const/4 v0, 0x1
 
-    .line 239
-    :goto_1
-    invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+    invoke-static {p0, v0}, Lca/tvhome/launcher/Update;->await(Landroid/content/Context;Z)V
 
-    move-result-object v1
+    .line 268
+    const-string v0, "Turn on Homy TV here, so it can update itself"
 
-    invoke-interface {v1}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v1
-
-    const-string v2, "wait"
-
-    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
-
-    move-result-wide v4
-
-    invoke-interface {v1, v2, v4, v5}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
-
-    move-result-object v1
-
-    invoke-interface {v1}, Landroid/content/SharedPreferences$Editor;->commit()Z
-
-    .line 240
-    const-string v1, "Turn on Homy TV here, so it can update itself"
-
-    invoke-static {p0, v1}, Lca/tvhome/launcher/Update;->say(Landroid/content/Context;Ljava/lang/String;)V
-
-    .line 241
-    if-nez v0, :cond_0
-
-    sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
-
-    if-eqz v0, :cond_0
-
-    invoke-static {}, Lca/tvhome/launcher/Update;->waitForLeave()V
+    invoke-static {p0, v0}, Lca/tvhome/launcher/Update;->say(Landroid/content/Context;Ljava/lang/String;)V
     :try_end_1
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
     goto :goto_0
 
-    .line 234
+    .line 263
     :catchall_0
     move-exception v0
 
-    monitor-exit v3
+    monitor-exit v4
 
     throw v0
 
+    .line 271
     :cond_2
-    move v0, v2
-
-    .line 238
-    goto :goto_1
-
-    .line 244
-    :cond_3
     :try_start_2
     sput-boolean p1, Lca/tvhome/launcher/Update;->byHand:Z
 
-    .line 245
+    .line 272
     const/4 v2, 0x0
 
     sput v2, Lca/tvhome/launcher/Update;->pct:I
 
-    .line 246
+    .line 273
     const-string v2, "down"
 
     sput-object v2, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
 
-    .line 248
+    .line 275
     invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v2
 
     invoke-interface {v2}, Landroid/content/SharedPreferences;->edit()Landroid/content/SharedPreferences$Editor;
 
+    move-result-object v5
+
+    const-string v6, "reopen"
+
+    if-eqz p2, :cond_4
+
+    invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
+
+    move-result-wide v2
+
+    :goto_1
+    invoke-interface {v5, v6, v2, v3}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
+
     move-result-object v2
 
-    const-string v4, "reopen"
+    const-string v3, "tell"
 
-    if-eqz p1, :cond_4
-
-    sget v5, Lca/tvhome/launcher/Update;->shown:I
-
-    if-lez v5, :cond_4
+    if-eqz p1, :cond_3
 
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
 
-    :cond_4
-    invoke-interface {v2, v4, v0, v1}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
+    :cond_3
+    invoke-interface {v2, v3, v0, v1}, Landroid/content/SharedPreferences$Editor;->putLong(Ljava/lang/String;J)Landroid/content/SharedPreferences$Editor;
 
     move-result-object v0
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 249
+    .line 276
     invoke-virtual {p0}, Landroid/content/Context;->getApplicationContext()Landroid/content/Context;
 
     move-result-object v0
 
-    .line 250
-    new-instance v1, Lca/tvhome/launcher/Update$5;
+    .line 277
+    new-instance v1, Lca/tvhome/launcher/Update$7;
 
     const-string v2, "update"
 
-    invoke-direct {v1, v2, v0, p1}, Lca/tvhome/launcher/Update$5;-><init>(Ljava/lang/String;Landroid/content/Context;Z)V
+    invoke-direct {v1, v2, v0, p1}, Lca/tvhome/launcher/Update$7;-><init>(Ljava/lang/String;Landroid/content/Context;Z)V
 
-    .line 264
-    invoke-virtual {v1}, Lca/tvhome/launcher/Update$5;->start()V
+    .line 291
+    invoke-virtual {v1}, Lca/tvhome/launcher/Update$7;->start()V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    goto/16 :goto_0
+    goto :goto_0
+
+    :cond_4
+    move-wide v2, v0
+
+    .line 275
+    goto :goto_1
 .end method
 
 .method static state(Landroid/content/Context;)Ljava/lang/String;
     .locals 6
 
     .prologue
-    .line 185
+    .line 190
     :try_start_0
     invoke-static {p0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
 
     move-result-object v1
 
-    .line 186
+    .line 191
     invoke-static {p0}, Lca/tvhome/launcher/Update;->found(Landroid/content/Context;)Ljava/lang/String;
 
     move-result-object v0
 
-    .line 187
+    .line 192
     new-instance v2, Lorg/json/JSONObject;
 
     invoke-direct {v2}, Lorg/json/JSONObject;-><init>()V
@@ -2680,7 +2950,7 @@
 
     const-wide/16 v4, 0x0
 
-    .line 188
+    .line 193
     invoke-interface {v1, v3, v4, v5}, Landroid/content/SharedPreferences;->getLong(Ljava/lang/String;J)J
 
     move-result-wide v4
@@ -2708,11 +2978,11 @@
 
     move-result-object v0
 
-    .line 190
+    .line 195
     :goto_2
     return-object v0
 
-    .line 187
+    .line 192
     :cond_0
     const-string v0, ""
     :try_end_0
@@ -2720,17 +2990,17 @@
 
     goto :goto_0
 
-    .line 188
+    .line 193
     :cond_1
     const/4 v0, 0x0
 
     goto :goto_1
 
-    .line 189
+    .line 194
     :catch_0
     move-exception v0
 
-    .line 190
+    .line 195
     const-string v0, "{}"
 
     goto :goto_2
@@ -2745,7 +3015,7 @@
     .end annotation
 
     .prologue
-    .line 395
+    .line 447
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v0
@@ -2782,23 +3052,23 @@
 
     throw v0
 
-    .line 396
+    .line 448
     :cond_0
     invoke-virtual {p0}, Ljava/net/HttpURLConnection;->getInputStream()Ljava/io/InputStream;
 
     move-result-object v0
 
-    .line 397
+    .line 449
     new-instance v1, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 398
+    .line 450
     const/16 v2, 0x2000
 
     new-array v2, v2, [B
 
-    .line 399
+    .line 451
     :goto_0
     invoke-virtual {v0, v2}, Ljava/io/InputStream;->read([B)I
 
@@ -2820,11 +3090,11 @@
 
     goto :goto_0
 
-    .line 400
+    .line 452
     :cond_1
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
-    .line 401
+    .line 453
     const-string v0, "UTF-8"
 
     invoke-virtual {v1, v0}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
@@ -2838,7 +3108,7 @@
     .locals 8
 
     .prologue
-    .line 88
+    .line 93
     invoke-static {}, Ljava/lang/System;->currentTimeMillis()J
 
     move-result-wide v0
@@ -2857,19 +3127,19 @@
 
     move-result-wide v2
 
-    .line 89
+    .line 94
     invoke-static {}, Lca/tvhome/launcher/Update;->busy()Z
 
     move-result v4
 
     if-eqz v4, :cond_1
 
-    .line 92
+    .line 97
     :cond_0
     :goto_0
     return-void
 
-    .line 90
+    .line 95
     :cond_1
     sub-long v4, v0, v2
 
@@ -2907,7 +3177,7 @@
 
     goto :goto_0
 
-    .line 91
+    .line 96
     :cond_4
     invoke-static {}, Lca/tvhome/launcher/Update;->due()Z
 
@@ -2928,14 +3198,14 @@
     .locals 1
 
     .prologue
-    .line 178
+    .line 183
     invoke-static {p0}, Lca/tvhome/launcher/Update;->me(Landroid/content/Context;)Landroid/content/pm/PackageInfo;
 
     move-result-object v0
 
     iget-object v0, v0, Landroid/content/pm/PackageInfo;->versionName:Ljava/lang/String;
 
-    .line 179
+    .line 184
     if-nez v0, :cond_0
 
     const-string v0, "0"
@@ -2950,7 +3220,7 @@
     .prologue
     const-wide/16 v4, 0x0
 
-    .line 217
+    .line 239
     sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
 
     invoke-static {v0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -2967,17 +3237,17 @@
 
     move-result-wide v2
 
-    .line 218
+    .line 240
     cmp-long v4, v0, v4
 
     if-nez v4, :cond_1
 
-    .line 228
+    .line 255
     :cond_0
     :goto_0
     return-void
 
-    .line 219
+    .line 241
     :cond_1
     sub-long v4, v2, v0
 
@@ -2991,7 +3261,7 @@
 
     if-gez v0, :cond_3
 
-    .line 220
+    .line 242
     :cond_2
     sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
 
@@ -3011,7 +3281,7 @@
 
     invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
 
-    .line 221
+    .line 243
     sget-object v0, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
 
     const-string v1, "allow"
@@ -3028,7 +3298,7 @@
 
     goto :goto_0
 
-    .line 222
+    .line 244
     :cond_3
     sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
 
@@ -3036,9 +3306,9 @@
 
     move-result v0
 
-    if-eqz v0, :cond_4
+    if-eqz v0, :cond_5
 
-    .line 223
+    .line 245
     sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
 
     invoke-static {v0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
@@ -3055,30 +3325,73 @@
 
     move-result-object v0
 
-    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->apply()V
+    invoke-interface {v0}, Landroid/content/SharedPreferences$Editor;->commit()Z
 
-    .line 224
+    .line 247
     sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
 
-    const/4 v1, 0x1
+    invoke-static {v0}, Lca/tvhome/launcher/Update;->home(Landroid/content/Context;)V
 
-    invoke-static {v0, v1}, Lca/tvhome/launcher/Update;->start(Landroid/content/Context;Z)V
+    .line 248
+    sget-object v0, Lca/tvhome/launcher/Update;->app:Landroid/content/Context;
+
+    invoke-static {v0}, Lca/tvhome/launcher/Update;->prefs(Landroid/content/Context;)Landroid/content/SharedPreferences;
+
+    move-result-object v0
+
+    const-string v1, "go"
+
+    const/4 v2, 0x0
+
+    invoke-interface {v0, v1, v2}, Landroid/content/SharedPreferences;->getBoolean(Ljava/lang/String;Z)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_4
+
+    sget-object v0, Lca/tvhome/launcher/Update;->ui:Landroid/os/Handler;
+
+    new-instance v1, Lca/tvhome/launcher/Update$5;
+
+    invoke-direct {v1}, Lca/tvhome/launcher/Update$5;-><init>()V
+
+    const-wide/16 v2, 0x9c4
+
+    invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
     goto :goto_0
 
-    .line 225
+    .line 251
     :cond_4
+    sget-object v0, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
+
+    const-string v1, "allow"
+
+    invoke-virtual {v0, v1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
+
+    move-result v0
+
+    if-eqz v0, :cond_0
+
+    const-string v0, ""
+
+    sput-object v0, Lca/tvhome/launcher/Update;->st:Ljava/lang/String;
+
+    goto :goto_0
+
+    .line 252
+    :cond_5
     sget-object v0, Lca/tvhome/launcher/Update;->ui:Landroid/os/Handler;
 
-    new-instance v1, Lca/tvhome/launcher/Update$4;
+    new-instance v1, Lca/tvhome/launcher/Update$6;
 
-    invoke-direct {v1}, Lca/tvhome/launcher/Update$4;-><init>()V
+    invoke-direct {v1}, Lca/tvhome/launcher/Update$6;-><init>()V
 
     const-wide/16 v2, 0x3e8
 
     invoke-virtual {v0, v1, v2, v3}, Landroid/os/Handler;->postDelayed(Ljava/lang/Runnable;J)Z
 
-    goto :goto_0
+    goto/16 :goto_0
 .end method
 
 
@@ -3087,7 +3400,7 @@
     .locals 3
 
     .prologue
-    .line 329
+    .line 356
     :try_start_0
     const-string v0, "android.intent.action.MY_PACKAGE_REPLACED"
 
@@ -3103,12 +3416,12 @@
 
     invoke-static {p1}, Lca/tvhome/launcher/Update;->replaced(Landroid/content/Context;)V
 
-    .line 334
+    .line 361
     :cond_0
     :goto_0
     return-void
 
-    .line 330
+    .line 357
     :cond_1
     const-string v0, "result"
 
@@ -3128,11 +3441,11 @@
 
     goto :goto_0
 
-    .line 331
+    .line 358
     :catch_0
     move-exception v0
 
-    .line 332
+    .line 359
     const-string v1, "TVHome"
 
     const-string v2, "update"

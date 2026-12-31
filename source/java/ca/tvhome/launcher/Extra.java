@@ -133,7 +133,7 @@ public class Extra {
     @JavascriptInterface public void updateStart() { Update.start(main, true); }
 
     /** For automatic updates Android has to allow Homy TV to install apps. False when that screen had to be opened. */
-    @JavascriptInterface public boolean updateAllow() { return Update.allowed(main) || !Update.ask(main); }
+    @JavascriptInterface public boolean updateAllow() { return Update.allow(main); }
 
     /* ---- your own icons ---- */
 

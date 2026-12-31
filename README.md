@@ -48,7 +48,7 @@ You need a TV or box with Android TV or Google TV (Android 7 or later). Homy TV 
 
 1. Install **Downloader** from the Play Store on the TV.
 2. In the TV's settings, allow Downloader to install unknown apps.
-3. In Downloader, enter the address of `HomyTV-1.20.0.apk` from the [latest release](../../releases/latest), then choose **Install**.
+3. In Downloader, enter the address of `HomyTV-1.20.2.apk` from the [latest release](../../releases/latest), then choose **Install**.
 
 You can also send the APK from a phone or computer with **Send Files to TV**, then open it with a file manager on the TV.
 
@@ -58,18 +58,18 @@ Turn on ADB debugging on the TV, then run these commands from the folder with th
 
 ```sh
 adb connect <TV address>
-adb install -r HomyTV-1.20.0.apk
+adb install -r HomyTV-1.20.2.apk
 ```
 
 Open Homy TV and follow the setup. The last step opens the TV's accessibility settings. Turn on **Homy TV button** there, so that the remote's **Home** button opens Homy TV.
 
 ## Update
 
-From version 1.20.0, Homy TV looks for a new [release](../../releases) every six hours. When there is one, it shows in quick settings, at the top of Launcher settings, and in **About Homy TV**. Choose it to update. Your settings are kept.
+From version 1.20.2, Homy TV looks for a new [release](../../releases) every six hours. When there is one, it shows in quick settings, at the top of Launcher settings, and in **About Homy TV**. Choose it to update. Your settings are kept.
 
 The first time, the TV asks you to allow Homy TV to install apps. To have new versions installed while you're not on the home screen, turn on **Update automatically** in Launcher settings, under **Updates**. This needs Android 12 or later. Older versions ask you to confirm each update.
 
-A release counts when it is the latest one, its tag is a version number such as `v1.20.0`, and an APK is attached. Android only installs it if it has a higher version code and is signed with the same key.
+A release counts when it is the latest one, its tag is a version number such as `v1.20.2`, and an APK is attached. Android only installs it if it has a higher version code and is signed with the same key.
 
 ## Replace Google's home screen
 
@@ -100,10 +100,10 @@ adb shell cmd role add-role-holder --user 0 android.app.role.HOME com.google.and
 You need JDK 11 or later, Bash, and curl. On Windows, use Git Bash.
 
 ```sh
-bash build.sh 59 1.20.1
+bash build.sh 63 1.20.3
 ```
 
-The two values are the version code, which must go up with every release, and the version name. The script downloads [Apktool](https://apktool.org) and [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer), then writes `HomyTV-1.20.1.apk`. After a change in `source/java`, run `bash source/java/build.sh` first. It also needs `zip`.
+The two values are the version code, which must go up with every release, and the version name. The script downloads [Apktool](https://apktool.org) and [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer), then writes `HomyTV-1.20.3.apk`. After a change in `source/java`, run `bash source/java/build.sh` first. It also needs `zip`.
 
 The first build makes a signing key in `signing/`. Git ignores that folder. Android only installs an update signed with the same key as the installed app.
 

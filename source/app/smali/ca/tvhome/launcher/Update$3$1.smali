@@ -26,7 +26,7 @@
     .locals 0
 
     .prologue
-    .line 121
+    .line 126
     iput-object p1, p0, Lca/tvhome/launcher/Update$3$1;->this$0:Lca/tvhome/launcher/Update$3;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,14 +40,14 @@
     .locals 2
 
     .prologue
-    .line 122
-    invoke-static {}, Lca/tvhome/launcher/Update;->access$800()Landroid/content/Context;
+    .line 127
+    invoke-static {}, Lca/tvhome/launcher/Update;->access$100()Landroid/content/Context;
 
     move-result-object v0
 
     if-eqz v0, :cond_0
 
-    invoke-static {}, Lca/tvhome/launcher/Update;->access$900()Ljava/lang/String;
+    invoke-static {}, Lca/tvhome/launcher/Update;->access$1000()Ljava/lang/String;
 
     move-result-object v0
 
@@ -57,19 +57,19 @@
 
     if-nez v0, :cond_0
 
-    invoke-static {}, Lca/tvhome/launcher/Update;->access$1000()Z
+    invoke-static {}, Lca/tvhome/launcher/Update;->access$1100()Z
 
     move-result v0
 
     if-nez v0, :cond_0
 
-    invoke-static {}, Lca/tvhome/launcher/Update;->access$1100()Z
+    invoke-static {}, Lca/tvhome/launcher/Update;->access$1200()Z
 
     move-result v0
 
     if-eqz v0, :cond_0
 
-    invoke-static {}, Lca/tvhome/launcher/Update;->access$800()Landroid/content/Context;
+    invoke-static {}, Lca/tvhome/launcher/Update;->access$100()Landroid/content/Context;
 
     move-result-object v0
 

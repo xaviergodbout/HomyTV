@@ -23,7 +23,7 @@
     .locals 0
 
     .prologue
-    .line 108
+    .line 113
     iput-object p2, p0, Lca/tvhome/launcher/Update$3;->val$c:Landroid/content/Context;
 
     invoke-direct {p0, p1}, Ljava/lang/Thread;-><init>(Ljava/lang/String;)V
@@ -37,15 +37,15 @@
     .locals 3
 
     .prologue
-    .line 111
+    .line 116
     :try_start_0
     const-string v0, "https://api.github.com/repos/xaviergodbout/HomyTV/releases/latest"
 
-    invoke-static {v0}, Lca/tvhome/launcher/Update;->access$300(Ljava/lang/String;)Ljava/net/HttpURLConnection;
+    invoke-static {v0}, Lca/tvhome/launcher/Update;->access$500(Ljava/lang/String;)Ljava/net/HttpURLConnection;
 
     move-result-object v1
 
-    .line 113
+    .line 118
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->getResponseCode()I
 
     move-result v0
@@ -56,30 +56,30 @@
 
     const-string v0, "{}"
 
-    .line 114
+    .line 119
     :goto_0
     invoke-virtual {v1}, Ljava/net/HttpURLConnection;->disconnect()V
 
-    .line 115
+    .line 120
     iget-object v1, p0, Lca/tvhome/launcher/Update$3;->val$c:Landroid/content/Context;
 
     new-instance v2, Lorg/json/JSONObject;
 
     invoke-direct {v2, v0}, Lorg/json/JSONObject;-><init>(Ljava/lang/String;)V
 
-    invoke-static {v1, v2}, Lca/tvhome/launcher/Update;->access$500(Landroid/content/Context;Lorg/json/JSONObject;)V
+    invoke-static {v1, v2}, Lca/tvhome/launcher/Update;->access$700(Landroid/content/Context;Lorg/json/JSONObject;)V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 119
+    .line 124
     const-string v0, ""
 
-    invoke-static {v0}, Lca/tvhome/launcher/Update;->access$702(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lca/tvhome/launcher/Update;->access$902(Ljava/lang/String;)Ljava/lang/String;
 
-    .line 121
+    .line 126
     :goto_1
-    invoke-static {}, Lca/tvhome/launcher/Update;->access$200()Landroid/os/Handler;
+    invoke-static {}, Lca/tvhome/launcher/Update;->access$400()Landroid/os/Handler;
 
     move-result-object v0
 
@@ -89,13 +89,13 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 124
+    .line 129
     return-void
 
-    .line 113
+    .line 118
     :cond_0
     :try_start_1
-    invoke-static {v1}, Lca/tvhome/launcher/Update;->access$400(Ljava/net/HttpURLConnection;)Ljava/lang/String;
+    invoke-static {v1}, Lca/tvhome/launcher/Update;->access$600(Ljava/net/HttpURLConnection;)Ljava/lang/String;
     :try_end_1
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_0
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
@@ -104,22 +104,22 @@
 
     goto :goto_0
 
-    .line 116
+    .line 121
     :catch_0
     move-exception v0
 
-    .line 117
+    .line 122
     :try_start_2
     const-string v1, "check"
 
-    invoke-static {v1, v0}, Lca/tvhome/launcher/Update;->access$600(Ljava/lang/String;Ljava/lang/Throwable;)V
+    invoke-static {v1, v0}, Lca/tvhome/launcher/Update;->access$800(Ljava/lang/String;Ljava/lang/Throwable;)V
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 119
+    .line 124
     const-string v0, ""
 
-    invoke-static {v0}, Lca/tvhome/launcher/Update;->access$702(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v0}, Lca/tvhome/launcher/Update;->access$902(Ljava/lang/String;)Ljava/lang/String;
 
     goto :goto_1
 
@@ -128,8 +128,8 @@
 
     const-string v1, ""
 
-    invoke-static {v1}, Lca/tvhome/launcher/Update;->access$702(Ljava/lang/String;)Ljava/lang/String;
+    invoke-static {v1}, Lca/tvhome/launcher/Update;->access$902(Ljava/lang/String;)Ljava/lang/String;
 
-    .line 120
+    .line 125
     throw v0
 .end method

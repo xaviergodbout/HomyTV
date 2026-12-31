@@ -8,7 +8,7 @@
 
 # annotations
 .annotation system Ldalvik/annotation/EnclosingMethod;
-    value = Lca/tvhome/launcher/Update;->waitForLeave()V
+    value = Lca/tvhome/launcher/Update;->await(Landroid/content/Context;Z)V
 .end annotation
 
 .annotation system Ldalvik/annotation/InnerClass;
@@ -22,7 +22,7 @@
     .locals 0
 
     .prologue
-    .line 225
+    .line 220
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     return-void
@@ -34,8 +34,8 @@
     .locals 0
 
     .prologue
-    .line 226
-    invoke-static {}, Lca/tvhome/launcher/Update;->access$1200()V
+    .line 221
+    invoke-static {}, Lca/tvhome/launcher/Update;->access$1300()V
 
     return-void
 .end method

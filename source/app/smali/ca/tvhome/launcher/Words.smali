@@ -15,7 +15,7 @@
 
     .prologue
     .line 7
-    const/16 v0, 0x16
+    const/16 v0, 0x1a
 
     new-array v0, v0, [Ljava/lang/String;
 
@@ -141,11 +141,35 @@
 
     const/16 v1, 0x14
 
-    const-string v2, "Cancel"
+    const-string v2, "Turn on Homy TV here, so it can update itself"
 
     aput-object v2, v0, v1
 
     const/16 v1, 0x15
+
+    const-string v2, "Activez Homy TV ici pour qu\u2019il puisse se mettre \u00e0 jour"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x16
+
+    const-string v2, "Homy TV is up to date"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x17
+
+    const-string v2, "Homy TV est \u00e0 jour"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x18
+
+    const-string v2, "Cancel"
+
+    aput-object v2, v0, v1
+
+    const/16 v1, 0x19
 
     const-string v2, "Annuler"
 
@@ -170,7 +194,7 @@
     .locals 2
 
     .prologue
-    .line 22
+    .line 24
     sget-boolean v0, Lca/tvhome/launcher/Words;->fr:Z
 
     if-eqz v0, :cond_0
@@ -200,11 +224,11 @@
 
     aget-object p0, v1, v0
 
-    .line 23
+    .line 25
     :cond_0
     return-object p0
 
-    .line 22
+    .line 24
     :cond_1
     add-int/lit8 v0, v0, 0x2
 

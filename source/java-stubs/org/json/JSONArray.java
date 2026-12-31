@@ -1,1 +1,1 @@
-package org.json; /** Only for compiling. */ public class JSONArray { public JSONArray put(Object o) { return this; } }
+package org.json; /** Only for compiling. */ public class JSONArray { public JSONArray put(Object o) { return this; } public int length() { return 0; } public JSONObject getJSONObject(int i) throws JSONException { return null; } }

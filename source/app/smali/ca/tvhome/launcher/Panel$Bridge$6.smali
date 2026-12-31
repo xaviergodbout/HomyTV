@@ -26,7 +26,7 @@
     .locals 0
 
     .prologue
-    .line 228
+    .line 234
     iput-object p1, p0, Lca/tvhome/launcher/Panel$Bridge$6;->this$0:Lca/tvhome/launcher/Panel$Bridge;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .locals 0
 
     .prologue
-    .line 229
+    .line 235
     invoke-virtual {p1}, Lca/tvhome/launcher/Panel;->finish()V
 
     return-void

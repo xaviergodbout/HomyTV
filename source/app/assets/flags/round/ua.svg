@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="720" viewBox="0 0 512 512"><clipPath id="round"><circle cx="256" cy="256" r="254"/></clipPath><g clip-path="url(#round)">
+  <g fill-rule="evenodd" stroke-width="1pt">
+    <path fill="gold" d="M0 0h512v512H0z"/>
+    <path fill="#0057b8" d="M0 0h512v256H0z"/>
+  </g>
+</g><circle cx="256" cy="256" r="252" fill="none" stroke="#fff" stroke-opacity=".45" stroke-width="6"/></svg>

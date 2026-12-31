@@ -26,7 +26,7 @@
     .locals 0
 
     .prologue
-    .line 105
+    .line 108
     iput-object p1, p0, Lca/tvhome/launcher/Extra$2;->this$0:Lca/tvhome/launcher/Extra;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .locals 1
 
     .prologue
-    .line 106
+    .line 109
     iget-object v0, p0, Lca/tvhome/launcher/Extra$2;->this$0:Lca/tvhome/launcher/Extra;
 
     invoke-static {v0}, Lca/tvhome/launcher/Extra;->access$000(Lca/tvhome/launcher/Extra;)Lca/tvhome/launcher/Main;

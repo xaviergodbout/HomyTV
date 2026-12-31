@@ -15,6 +15,8 @@ final class Words {
         "App info can't be opened", "Impossible d’ouvrir les infos de l’application",
         "This TV can’t open that screen", "Ce téléviseur ne peut pas ouvrir cet écran",
         "That didn’t work on this TV", "Cela n’a pas fonctionné sur ce téléviseur",
+        "Turn on Homy TV here, so it can update itself", "Activez Homy TV ici pour qu’il puisse se mettre à jour",
+        "Homy TV is up to date", "Homy TV est à jour",
         "Cancel", "Annuler"
     };
 

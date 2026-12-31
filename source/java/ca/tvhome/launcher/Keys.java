@@ -14,6 +14,7 @@ class Keys {
     /** Called when Android starts the Homy TV button. While Google's home app is on, Android sends no keys here. */
     static void start(AccessibilityService s) {
         try {
+            Update.begin(s);
             AccessibilityServiceInfo i = s.getServiceInfo();
             if (i == null || googleHome(s)) return;
             i.flags |= 32; // FLAG_REQUEST_FILTER_KEY_EVENTS

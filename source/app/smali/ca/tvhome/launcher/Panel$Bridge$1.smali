@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 194
+    .line 196
     iput-object p1, p0, Lca/tvhome/launcher/Panel$Bridge$1;->this$0:Lca/tvhome/launcher/Panel$Bridge;
 
     iput-object p2, p0, Lca/tvhome/launcher/Panel$Bridge$1;->val$id:Ljava/lang/String;
@@ -49,7 +49,7 @@
     .locals 3
 
     .prologue
-    .line 195
+    .line 197
     new-instance v0, Landroid/content/Intent;
 
     const-string v1, "android.intent.action.VIEW"

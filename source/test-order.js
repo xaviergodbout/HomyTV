@@ -23,7 +23,7 @@ await p.evaluate(()=>{S.users[1].on=false;draw();S.users[1].on=true;draw()});R('
 await p.evaluate(()=>{go(byId('c:u1:s:2'));press('Menu')});await p.waitForTimeout(250);R('hold OK offers it',await p.evaluate(()=>$('#menu').innerText.includes('Move this row')));await p.evaluate(()=>act({dataset:{a:'mrow'}}));await p.waitForTimeout(250);await k('ArrowUp','ArrowUp','ArrowUp','ArrowUp','OK','Back','Back');R('and moves that row',await rows()==='Me,Sam,Inputs,Your apps,Kid',await rows());
 R('back on the home screen',await p.evaluate(()=>!stack.length));
 await p.close();p=await open();R('kept after a restart',await rows()==='Me,Sam,Inputs,Your apps,Kid',await rows());R('other settings kept',await p.evaluate(()=>S.cwPoster&&S.token==='T'&&S.users.length===3));
-await p.evaluate(()=>{backup()});R('in the backup',await p.evaluate(()=>JSON.parse(bk).prefs.rows?.join())==='u1,u2,inp,apps,u3');
+await p.evaluate(()=>{backup()});R('in the backup',await p.evaluate(()=>JSON.parse(bk).prefs.rows?.join())==='u1,sport,u2,inp,apps,u3',await p.evaluate(()=>JSON.parse(bk).prefs.rows));
 await p.evaluate(()=>localStorage.removeItem('s'));await p.close();p=await open({plexFirst:true});R('the old First row setting still counts',await rows()==='Me,Sam,Your apps,Inputs',await rows());
 await p.evaluate(()=>{localStorage.removeItem('s')});await p.close();p=await open({users:[{id:'u1',name:'Me',mine:true,on:true,token:'T'}],rows:['inp','apps']});R('a new profile lands under the apps',await rows()==='Inputs,Your apps,Continue watching Plex',await rows());
 console.log(bad,'bad; errors',errs);await b.close()})()

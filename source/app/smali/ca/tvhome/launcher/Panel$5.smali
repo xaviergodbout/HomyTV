@@ -31,7 +31,7 @@
     .end annotation
 
     .prologue
-    .line 237
+    .line 243
     iput-object p1, p0, Lca/tvhome/launcher/Panel$5;->val$d:Lca/tvhome/launcher/Panel$Do;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -45,19 +45,19 @@
     .locals 4
 
     .prologue
-    .line 239
+    .line 245
     invoke-static {}, Lca/tvhome/launcher/Panel;->access$300()Lca/tvhome/launcher/Panel;
 
     move-result-object v1
 
-    .line 240
+    .line 246
     if-nez v1, :cond_0
 
-    .line 247
+    .line 253
     :goto_0
     return-void
 
-    .line 242
+    .line 248
     :cond_0
     :try_start_0
     iget-object v0, p0, Lca/tvhome/launcher/Panel$5;->val$d:Lca/tvhome/launcher/Panel$Do;
@@ -68,18 +68,18 @@
 
     goto :goto_0
 
-    .line 243
+    .line 249
     :catch_0
     move-exception v0
 
-    .line 244
+    .line 250
     const-string v2, "TVHome"
 
     const-string v3, "panel"
 
     invoke-static {v2, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 245
+    .line 251
     const-string v0, "That didn\u2019t work on this TV"
 
     invoke-static {v1, v0}, Lca/tvhome/launcher/Panel;->access$700(Lca/tvhome/launcher/Panel;Ljava/lang/String;)V

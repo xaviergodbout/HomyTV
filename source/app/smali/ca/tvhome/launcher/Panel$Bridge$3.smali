@@ -26,7 +26,7 @@
     .locals 0
 
     .prologue
-    .line 208
+    .line 210
     iput-object p1, p0, Lca/tvhome/launcher/Panel$Bridge$3;->this$0:Lca/tvhome/launcher/Panel$Bridge;
 
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
@@ -40,7 +40,7 @@
     .locals 0
 
     .prologue
-    .line 209
+    .line 211
     invoke-static {p1}, Lca/tvhome/launcher/Screens;->saver(Landroid/app/Activity;)V
 
     return-void

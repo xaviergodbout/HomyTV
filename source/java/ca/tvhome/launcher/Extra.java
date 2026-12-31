@@ -36,7 +36,10 @@ public class Extra {
     private String key = "", label = "";
     private int wrong;
 
-    Extra(Main m) { main = m; }
+    Extra(Main m) {
+        main = m;
+        Update.begin(m);
+    }
 
     private File dir() {
         File f = main.getExternalFilesDir("icons");
@@ -120,6 +123,17 @@ public class Extra {
     @JavascriptInterface public void clockAt(int x, int y, int w, int h, float size, float middle, float line, int color, String pattern, boolean seen) { Cover.clock(x, y, w, h, size, middle, line, color, pattern, seen); }
 
     @JavascriptInterface public void ready() { Cover.ready(); }
+
+    /* ---- updates, see Update ---- */
+
+    @JavascriptInterface public String update() { return Update.state(main); }
+
+    @JavascriptInterface public void updateCheck() { Update.check(main.getApplicationContext()); }
+
+    @JavascriptInterface public void updateStart() { Update.start(main, true); }
+
+    /** For automatic updates Android has to allow Homy TV to install apps. False when that screen had to be opened. */
+    @JavascriptInterface public boolean updateAllow() { return Update.allowed(main) || !Update.ask(main); }
 
     /* ---- your own icons ---- */
 

@@ -23,7 +23,7 @@
     .locals 0
 
     .prologue
-    .line 171
+    .line 173
     invoke-direct {p0}, Ljava/lang/Object;-><init>()V
 
     iput-object p1, p0, Lca/tvhome/launcher/Panel$Bridge;->app:Landroid/content/Context;
@@ -39,7 +39,7 @@
     .end annotation
 
     .prologue
-    .line 219
+    .line 225
     invoke-static {}, Lca/tvhome/launcher/Notes;->clear()V
 
     return-void
@@ -51,14 +51,14 @@
     .end annotation
 
     .prologue
-    .line 228
+    .line 234
     new-instance v0, Lca/tvhome/launcher/Panel$Bridge$6;
 
     invoke-direct {v0, p0}, Lca/tvhome/launcher/Panel$Bridge$6;-><init>(Lca/tvhome/launcher/Panel$Bridge;)V
 
     invoke-static {v0}, Lca/tvhome/launcher/Panel;->access$600(Lca/tvhome/launcher/Panel$Do;)V
 
-    .line 231
+    .line 237
     return-void
 .end method
 
@@ -68,14 +68,14 @@
     .end annotation
 
     .prologue
-    .line 194
+    .line 196
     new-instance v0, Lca/tvhome/launcher/Panel$Bridge$1;
 
     invoke-direct {v0, p0, p1}, Lca/tvhome/launcher/Panel$Bridge$1;-><init>(Lca/tvhome/launcher/Panel$Bridge;Ljava/lang/String;)V
 
     invoke-static {v0}, Lca/tvhome/launcher/Panel;->access$600(Lca/tvhome/launcher/Panel$Do;)V
 
-    .line 197
+    .line 199
     return-void
 .end method
 
@@ -85,12 +85,12 @@
     .end annotation
 
     .prologue
-    .line 181
+    .line 183
     new-instance v2, Lorg/json/JSONArray;
 
     invoke-direct {v2}, Lorg/json/JSONArray;-><init>()V
 
-    .line 183
+    .line 185
     :try_start_0
     iget-object v0, p0, Lca/tvhome/launcher/Panel$Bridge;->app:Landroid/content/Context;
 
@@ -102,7 +102,7 @@
 
     check-cast v0, Landroid/media/tv/TvInputManager;
 
-    .line 184
+    .line 186
     if-eqz v0, :cond_1
 
     invoke-virtual {v0}, Landroid/media/tv/TvInputManager;->getTvInputList()Ljava/util/List;
@@ -127,7 +127,7 @@
 
     check-cast v1, Landroid/media/tv/TvInputInfo;
 
-    .line 185
+    .line 187
     invoke-virtual {v1}, Landroid/media/tv/TvInputInfo;->isPassthroughInput()Z
 
     move-result v4
@@ -140,7 +140,7 @@
 
     if-nez v4, :cond_0
 
-    .line 186
+    .line 188
     new-instance v4, Lorg/json/JSONObject;
 
     invoke-direct {v4}, Lorg/json/JSONObject;-><init>()V
@@ -191,18 +191,18 @@
 
     goto :goto_0
 
-    .line 187
+    .line 189
     :catch_0
     move-exception v0
 
-    .line 188
+    .line 190
     const-string v1, "TVHome"
 
     const-string v3, "inputs"
 
     invoke-static {v1, v3, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 190
+    .line 192
     :cond_1
     invoke-virtual {v2}, Ljava/lang/Object;->toString()Ljava/lang/String;
 
@@ -217,7 +217,7 @@
     .end annotation
 
     .prologue
-    .line 176
+    .line 178
     iget-object v0, p0, Lca/tvhome/launcher/Panel$Bridge;->app:Landroid/content/Context;
 
     invoke-static {v0}, Lca/tvhome/launcher/Panel;->network(Landroid/content/Context;)Ljava/lang/String;
@@ -233,14 +233,14 @@
     .end annotation
 
     .prologue
-    .line 214
+    .line 216
     new-instance v0, Lca/tvhome/launcher/Panel$Bridge$4;
 
     invoke-direct {v0, p0, p1}, Lca/tvhome/launcher/Panel$Bridge$4;-><init>(Lca/tvhome/launcher/Panel$Bridge;Ljava/lang/String;)V
 
     invoke-static {v0}, Lca/tvhome/launcher/Panel;->access$600(Lca/tvhome/launcher/Panel$Do;)V
 
-    .line 217
+    .line 219
     return-void
 .end method
 
@@ -250,7 +250,7 @@
     .end annotation
 
     .prologue
-    .line 178
+    .line 180
     iget-object v0, p0, Lca/tvhome/launcher/Panel$Bridge;->app:Landroid/content/Context;
 
     invoke-static {v0}, Lca/tvhome/launcher/Notes;->list(Landroid/content/Context;)Ljava/lang/String;
@@ -266,14 +266,14 @@
     .end annotation
 
     .prologue
-    .line 200
+    .line 202
     new-instance v0, Lca/tvhome/launcher/Panel$Bridge$2;
 
     invoke-direct {v0, p0, p1}, Lca/tvhome/launcher/Panel$Bridge$2;-><init>(Lca/tvhome/launcher/Panel$Bridge;Ljava/lang/String;)V
 
     invoke-static {v0}, Lca/tvhome/launcher/Panel;->access$600(Lca/tvhome/launcher/Panel$Do;)V
 
-    .line 205
+    .line 207
     return-void
 .end method
 
@@ -283,7 +283,7 @@
     .end annotation
 
     .prologue
-    .line 174
+    .line 176
     iget-object v0, p0, Lca/tvhome/launcher/Panel$Bridge;->app:Landroid/content/Context;
 
     const-string v1, "home"
@@ -311,14 +311,14 @@
     .end annotation
 
     .prologue
-    .line 208
+    .line 210
     new-instance v0, Lca/tvhome/launcher/Panel$Bridge$3;
 
     invoke-direct {v0, p0}, Lca/tvhome/launcher/Panel$Bridge$3;-><init>(Lca/tvhome/launcher/Panel$Bridge;)V
 
     invoke-static {v0}, Lca/tvhome/launcher/Panel;->access$600(Lca/tvhome/launcher/Panel$Do;)V
 
-    .line 211
+    .line 213
     return-void
 .end method
 
@@ -328,13 +328,45 @@
     .end annotation
 
     .prologue
-    .line 222
+    .line 228
     new-instance v0, Lca/tvhome/launcher/Panel$Bridge$5;
 
     invoke-direct {v0, p0, p1}, Lca/tvhome/launcher/Panel$Bridge$5;-><init>(Lca/tvhome/launcher/Panel$Bridge;Ljava/lang/String;)V
 
     invoke-static {v0}, Lca/tvhome/launcher/Panel;->access$600(Lca/tvhome/launcher/Panel$Do;)V
 
-    .line 225
+    .line 231
+    return-void
+.end method
+
+.method public update()Ljava/lang/String;
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    .prologue
+    .line 221
+    iget-object v0, p0, Lca/tvhome/launcher/Panel$Bridge;->app:Landroid/content/Context;
+
+    invoke-static {v0}, Lca/tvhome/launcher/Update;->state(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public updateStart()V
+    .locals 2
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    .prologue
+    .line 223
+    iget-object v0, p0, Lca/tvhome/launcher/Panel$Bridge;->app:Landroid/content/Context;
+
+    const/4 v1, 0x1
+
+    invoke-static {v0, v1}, Lca/tvhome/launcher/Update;->start(Landroid/content/Context;Z)V
+
     return-void
 .end method

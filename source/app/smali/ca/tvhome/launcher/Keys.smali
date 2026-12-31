@@ -22,7 +22,7 @@
 
     const/4 v1, 0x0
 
-    .line 44
+    .line 45
     const/4 v2, 0x2
 
     new-array v3, v2, [Ljava/lang/String;
@@ -44,7 +44,7 @@
 
     aget-object v5, v3, v2
 
-    .line 45
+    .line 46
     :try_start_0
     invoke-virtual {p0}, Landroid/content/Context;->getPackageManager()Landroid/content/pm/PackageManager;
 
@@ -62,15 +62,15 @@
 
     if-eqz v5, :cond_0
 
-    .line 47
+    .line 48
     :goto_1
     return v0
 
-    .line 46
+    .line 47
     :catch_0
     move-exception v5
 
-    .line 44
+    .line 45
     :cond_0
     add-int/lit8 v2, v2, 0x1
 
@@ -79,7 +79,7 @@
     :cond_1
     move v0, v1
 
-    .line 47
+    .line 48
     goto :goto_1
 .end method
 
@@ -87,7 +87,7 @@
     .locals 3
 
     .prologue
-    .line 28
+    .line 29
     invoke-static {p1}, Lca/tvhome/launcher/Keys;->settings(Landroid/view/KeyEvent;)Z
 
     move-result v0
@@ -103,11 +103,11 @@
     :cond_0
     const/4 v0, 0x0
 
-    .line 34
+    .line 35
     :goto_0
     return v0
 
-    .line 29
+    .line 30
     :cond_1
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
 
@@ -121,24 +121,24 @@
 
     if-nez v0, :cond_2
 
-    .line 30
+    .line 31
     :try_start_0
     invoke-static {p0}, Lca/tvhome/launcher/Panel;->toggle(Landroid/content/Context;)V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 34
+    .line 35
     :cond_2
     :goto_1
     const/4 v0, 0x1
 
     goto :goto_0
 
-    .line 31
+    .line 32
     :catch_0
     move-exception v0
 
-    .line 32
+    .line 33
     const-string v1, "TVHome"
 
     const-string v2, "keys"
@@ -152,7 +152,7 @@
     .locals 3
 
     .prologue
-    .line 39
+    .line 40
     invoke-virtual {p0}, Landroid/view/KeyEvent;->getKeyCode()I
 
     move-result v0
@@ -161,7 +161,7 @@
 
     move-result v1
 
-    .line 40
+    .line 41
     const/16 v2, 0xb0
 
     if-eq v0, v2, :cond_0
@@ -198,11 +198,14 @@
     .prologue
     .line 17
     :try_start_0
+    invoke-static {p0}, Lca/tvhome/launcher/Update;->begin(Landroid/content/Context;)V
+
+    .line 18
     invoke-virtual {p0}, Landroid/accessibilityservice/AccessibilityService;->getServiceInfo()Landroid/accessibilityservice/AccessibilityServiceInfo;
 
     move-result-object v0
 
-    .line 18
+    .line 19
     if-eqz v0, :cond_0
 
     invoke-static {p0}, Lca/tvhome/launcher/Keys;->googleHome(Landroid/content/Context;)Z
@@ -211,12 +214,12 @@
 
     if-eqz v1, :cond_1
 
-    .line 24
+    .line 25
     :cond_0
     :goto_0
     return-void
 
-    .line 19
+    .line 20
     :cond_1
     iget v1, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags:I
 
@@ -224,18 +227,18 @@
 
     iput v1, v0, Landroid/accessibilityservice/AccessibilityServiceInfo;->flags:I
 
-    .line 20
+    .line 21
     invoke-virtual {p0, v0}, Landroid/accessibilityservice/AccessibilityService;->setServiceInfo(Landroid/accessibilityservice/AccessibilityServiceInfo;)V
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
     goto :goto_0
 
-    .line 21
+    .line 22
     :catch_0
     move-exception v0
 
-    .line 22
+    .line 23
     const-string v1, "TVHome"
 
     const-string v2, "keys"

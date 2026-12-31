@@ -184,7 +184,7 @@
     .locals 2
 
     .prologue
-    .line 149
+    .line 151
     sget-object v0, Lca/tvhome/launcher/Panel;->web:Landroid/webkit/WebView;
 
     if-eqz v0, :cond_0
@@ -295,7 +295,7 @@
     .locals 3
 
     .prologue
-    .line 255
+    .line 261
     const-string v0, "connectivity"
 
     invoke-virtual {p0, v0}, Landroid/content/Context;->getSystemService(Ljava/lang/String;)Ljava/lang/Object;
@@ -308,7 +308,7 @@
 
     move-result-object v0
 
-    .line 256
+    .line 262
     if-eqz v0, :cond_0
 
     invoke-virtual {v0}, Landroid/net/NetworkInfo;->isConnected()Z
@@ -355,6 +355,26 @@
     goto :goto_0
 .end method
 
+.method static open()Z
+    .locals 1
+
+    .prologue
+    .line 149
+    sget-object v0, Lca/tvhome/launcher/Panel;->live:Lca/tvhome/launcher/Panel;
+
+    if-eqz v0, :cond_0
+
+    const/4 v0, 0x1
+
+    :goto_0
+    return v0
+
+    :cond_0
+    const/4 v0, 0x0
+
+    goto :goto_0
+.end method
+
 .method static prepare(Landroid/content/Context;)V
     .locals 6
 
@@ -383,7 +403,7 @@
     .locals 2
 
     .prologue
-    .line 237
+    .line 243
     sget-object v0, Lca/tvhome/launcher/Panel;->ui:Landroid/os/Handler;
 
     new-instance v1, Lca/tvhome/launcher/Panel$5;
@@ -392,7 +412,7 @@
 
     invoke-virtual {v0, v1}, Landroid/os/Handler;->post(Ljava/lang/Runnable;)Z
 
-    .line 249
+    .line 255
     return-void
 .end method
 
@@ -400,7 +420,7 @@
     .locals 2
 
     .prologue
-    .line 251
+    .line 257
     invoke-static {p1}, Lca/tvhome/launcher/Words;->t(Ljava/lang/String;)Ljava/lang/String;
 
     move-result-object v0
@@ -470,27 +490,27 @@
     .locals 3
 
     .prologue
-    .line 153
+    .line 155
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getKeyCode()I
 
     move-result v0
 
     sparse-switch v0, :sswitch_data_0
 
-    .line 160
+    .line 162
     invoke-super {p0, p1}, Landroid/app/Activity;->dispatchKeyEvent(Landroid/view/KeyEvent;)Z
 
     move-result v0
 
-    .line 164
+    .line 166
     :goto_0
     return v0
 
-    .line 154
+    .line 156
     :sswitch_0
     const-string v0, "ArrowLeft"
 
-    .line 162
+    .line 164
     :goto_1
     const-string v1, "Arrow"
 
@@ -498,7 +518,7 @@
 
     move-result v1
 
-    .line 163
+    .line 165
     invoke-virtual {p1}, Landroid/view/KeyEvent;->getAction()I
 
     move-result v2
@@ -540,43 +560,43 @@
 
     invoke-static {v0}, Lca/tvhome/launcher/Panel;->js(Ljava/lang/String;)V
 
-    .line 164
+    .line 166
     :cond_1
     const/4 v0, 0x1
 
     goto :goto_0
 
-    .line 155
+    .line 157
     :sswitch_1
     const-string v0, "ArrowRight"
 
     goto :goto_1
 
-    .line 156
+    .line 158
     :sswitch_2
     const-string v0, "ArrowUp"
 
     goto :goto_1
 
-    .line 157
+    .line 159
     :sswitch_3
     const-string v0, "ArrowDown"
 
     goto :goto_1
 
-    .line 158
+    .line 160
     :sswitch_4
     const-string v0, "OK"
 
     goto :goto_1
 
-    .line 159
+    .line 161
     :sswitch_5
     const-string v0, "Back"
 
     goto :goto_1
 
-    .line 153
+    .line 155
     nop
 
     :sswitch_data_0

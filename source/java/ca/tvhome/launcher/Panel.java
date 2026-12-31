@@ -146,6 +146,8 @@ public class Panel extends Activity {
         super.onDestroy();
     }
 
+    static boolean open() { return live != null; }
+
     private static void js(String s) { if (web != null) web.evaluateJavascript(s, null); }
 
     @Override public boolean dispatchKeyEvent(KeyEvent e) {
@@ -215,6 +217,10 @@ public class Panel extends Activity {
                 @Override public void with(Panel p) { if (Notes.open(p, key)) p.finish(); }
             });
         }
+
+        @JavascriptInterface public String update() { return Update.state(app); }
+
+        @JavascriptInterface public void updateStart() { Update.start(app, true); }
 
         @JavascriptInterface public void clear(String key) { Notes.clear(); }
 

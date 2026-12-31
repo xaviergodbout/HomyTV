@@ -33,7 +33,7 @@
     .end annotation
 
     .prologue
-    .line 214
+    .line 216
     iput-object p1, p0, Lca/tvhome/launcher/Panel$Bridge$4;->this$0:Lca/tvhome/launcher/Panel$Bridge;
 
     iput-object p2, p0, Lca/tvhome/launcher/Panel$Bridge$4;->val$key:Ljava/lang/String;
@@ -49,7 +49,7 @@
     .locals 1
 
     .prologue
-    .line 215
+    .line 217
     iget-object v0, p0, Lca/tvhome/launcher/Panel$Bridge$4;->val$key:Ljava/lang/String;
 
     invoke-static {p1, v0}, Lca/tvhome/launcher/Notes;->open(Landroid/app/Activity;Ljava/lang/String;)Z

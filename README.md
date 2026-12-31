@@ -13,7 +13,10 @@
 - Put your apps in your own order. Hold **OK** on an app to move it, hide it, or change its icon, even to a picture from your phone.
 - Continue watching from Plex, with a row for each profile you turn on. Choose whether OK opens the title in Plex or plays it where you left off.
 - Get suggestions: the biggest releases of the month, movies and shows that are new on your Plex, and picks from Seerr based on what you watch.
-- Follow your teams in the NHL, LHJMQ, PWHL, NFL, MLB and NBA. On game day, the matchup comes first, with the live score once it starts.
+- Follow your teams in the NHL, LHJMQ, PWHL, NFL, MLB, NBA and IIHF World Juniors. On game day, the matchup comes first, with the live score once it starts.
+- See today's games in their own row, for the leagues or teams you choose.
+- Show the weather beside the clock, from [Open-Meteo](https://open-meteo.com).
+- Update Homy TV from the TV, by hand or automatically.
 - Open your inputs, with your own names for them.
 - Use it in English or French.
 - Choose the order of the rows, the size of the cards, posters or title cards, and when app labels show.
@@ -45,7 +48,7 @@ You need a TV or box with Android TV or Google TV (Android 7 or later). Homy TV 
 
 1. Install **Downloader** from the Play Store on the TV.
 2. In the TV's settings, allow Downloader to install unknown apps.
-3. In Downloader, enter the address of `HomyTV-1.16.3.apk` from the [latest release](../../releases/latest), then choose **Install**.
+3. In Downloader, enter the address of `HomyTV-1.20.0.apk` from the [latest release](../../releases/latest), then choose **Install**.
 
 You can also send the APK from a phone or computer with **Send Files to TV**, then open it with a file manager on the TV.
 
@@ -55,10 +58,18 @@ Turn on ADB debugging on the TV, then run these commands from the folder with th
 
 ```sh
 adb connect <TV address>
-adb install -r HomyTV-1.16.3.apk
+adb install -r HomyTV-1.20.0.apk
 ```
 
 Open Homy TV and follow the setup. The last step opens the TV's accessibility settings. Turn on **Homy TV button** there, so that the remote's **Home** button opens Homy TV.
+
+## Update
+
+From version 1.20.0, Homy TV looks for a new [release](../../releases) every six hours. When there is one, it shows in quick settings, at the top of Launcher settings, and in **About Homy TV**. Choose it to update. Your settings are kept.
+
+The first time, the TV asks you to allow Homy TV to install apps. To have new versions installed while you're not on the home screen, turn on **Update automatically** in Launcher settings, under **Updates**. This needs Android 12 or later. Older versions ask you to confirm each update.
+
+A release counts when it is the latest one, its tag is a version number such as `v1.20.0`, and an APK is attached. Android only installs it if it has a higher version code and is signed with the same key.
 
 ## Replace Google's home screen
 
@@ -89,10 +100,10 @@ adb shell cmd role add-role-holder --user 0 android.app.role.HOME com.google.and
 You need JDK 11 or later, Bash, and curl. On Windows, use Git Bash.
 
 ```sh
-bash build.sh 51 1.16.4
+bash build.sh 59 1.20.1
 ```
 
-The two values are the version code, which must go up with every release, and the version name. The script downloads [Apktool](https://apktool.org) and [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer), then writes `HomyTV-1.16.4.apk`. After a change in `source/java`, run `bash source/java/build.sh` first. It also needs `zip`.
+The two values are the version code, which must go up with every release, and the version name. The script downloads [Apktool](https://apktool.org) and [uber-apk-signer](https://github.com/patrickfav/uber-apk-signer), then writes `HomyTV-1.20.1.apk`. After a change in `source/java`, run `bash source/java/build.sh` first. It also needs `zip`.
 
 The first build makes a signing key in `signing/`. Git ignores that folder. Android only installs an update signed with the same key as the installed app.
 
@@ -106,7 +117,7 @@ node source/test-panel.js
 
 ## Credits
 
-The app logos come from [Simple Icons](https://github.com/simple-icons/simple-icons), [SVG Logos](https://github.com/gilbarbara/logos), [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons), and [Custom Brand Icons](https://github.com/elax46/custom-brand-icons), and belong to their owners. The QR codes are made with [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator).
+The app logos come from [Simple Icons](https://github.com/simple-icons/simple-icons), [SVG Logos](https://github.com/gilbarbara/logos), [Dashboard Icons](https://github.com/homarr-labs/dashboard-icons), and [Custom Brand Icons](https://github.com/elax46/custom-brand-icons), and belong to their owners. The flags come from [flag-icons](https://github.com/lipis/flag-icons). The QR codes are made with [QR Code Generator](https://github.com/kazuhikoarase/qrcode-generator).
 
 This app was generated with [Claude](https://claude.com/claude-code).
 
@@ -114,4 +125,4 @@ This project is not affiliated with Google, Plex, or Seerr.
 
 ## License
 
-[The Unlicense](./LICENSE), except for the bundled font, icons, and QR code generator, which keep their own [licenses](./licenses).
+[The Unlicense](./LICENSE), except for the bundled font, icons, flags, and QR code generator, which keep their own [licenses](./licenses).

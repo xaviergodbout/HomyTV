@@ -34,7 +34,7 @@ p=await open();R('no teams, no requests',!(await p.evaluate(()=>urls.some(u=>/nh
 // adding a team by remote
 await p.evaluate(()=>act({dataset:{a:'set'}}));await p.evaluate(()=>openPage('sg'));await p.tick();await p.screenshot({path:OUT+'1-suggestions.png'});
 R('Suggestions has Sport',await p.evaluate(()=>$('#set [data-a="pg:sport"]').innerText.replace(/\s+/g,' '))==='Sport No teams yet');
-await p.evaluate(()=>{go($('#set [data-a="pg:sport"]'))});await p.k('OK','ArrowDown','OK');R('six leagues',await p.evaluate(()=>[...document.querySelectorAll('#set [data-a^="lgp:"]')].map(b=>b.dataset.a.slice(4)).join())==='nhl,lhjmq,pwhl,nfl,mlb,nba');
+await p.evaluate(()=>{go($('#set [data-a="pg:sport"]'))});await p.k('OK','ArrowDown','OK');R('seven leagues',await p.evaluate(()=>[...document.querySelectorAll('#set [data-a^="lgp:"]')].map(b=>b.dataset.a.slice(4)).join())==='nhl,iihf,lhjmq,pwhl,nfl,mlb,nba');
 await p.k('OK');R('teams of the NHL by name',await p.evaluate(()=>[...document.querySelectorAll('#set [data-a^="tm:"]')].map(b=>b.innerText.trim()).join())==='Boston Bruins,Columbus Blue Jackets,Montréal Canadiens');
 await p.k('ArrowDown','ArrowDown','OK');await p.tick();await p.screenshot({path:OUT+'2-teams.png'});R('team is followed',await p.evaluate(()=>S.teams.map(teamKey).join())==='nhl:MTL');R('selection stays on it',await p.evaluate(()=>cur.dataset.a)==='tm:MTL');
 await p.k('Back');R('back lands on the league',await p.evaluate(()=>cur.dataset.a)==='lgp:nhl');await p.k('Back');await p.screenshot({path:OUT+'3-sport.png'});R('listed with its game',await p.evaluate(()=>$('#set [data-a="tmp:nhl:MTL"]').innerText.replace(/\s+/g,' '))==='Montréal Canadiens NHL • Tonight, 7:00 PM',await p.evaluate(()=>$('#set').innerText));

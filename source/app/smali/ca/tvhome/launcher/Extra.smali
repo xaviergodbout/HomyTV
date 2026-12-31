@@ -40,9 +40,13 @@
 
     iput-object v0, p0, Lca/tvhome/launcher/Extra;->label:Ljava/lang/String;
 
-    .line 39
+    .line 40
     iput-object p1, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
 
+    .line 41
+    invoke-static {p1}, Lca/tvhome/launcher/Update;->begin(Landroid/content/Context;)V
+
+    .line 42
     return-void
 .end method
 
@@ -75,10 +79,10 @@
     .end annotation
 
     .prologue
-    .line 166
+    .line 180
     const/4 v2, 0x0
 
-    .line 167
+    .line 181
     invoke-static {}, Ljava/net/NetworkInterface;->getNetworkInterfaces()Ljava/util/Enumeration;
 
     move-result-object v0
@@ -106,7 +110,7 @@
 
     check-cast v1, Ljava/net/NetworkInterface;
 
-    .line 168
+    .line 182
     invoke-virtual {v1}, Ljava/net/NetworkInterface;->isUp()Z
 
     move-result v0
@@ -125,7 +129,7 @@
 
     if-nez v0, :cond_0
 
-    .line 169
+    .line 183
     invoke-virtual {v1}, Ljava/net/NetworkInterface;->getInetAddresses()Ljava/util/Enumeration;
 
     move-result-object v0
@@ -151,7 +155,7 @@
 
     check-cast v0, Ljava/net/InetAddress;
 
-    .line 170
+    .line 184
     instance-of v5, v0, Ljava/net/Inet4Address;
 
     if-eqz v5, :cond_3
@@ -182,7 +186,7 @@
 
     goto :goto_0
 
-    .line 172
+    .line 186
     :cond_2
     return-object v2
 
@@ -196,7 +200,7 @@
     .locals 3
 
     .prologue
-    .line 42
+    .line 45
     iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
 
     const-string v1, "icons"
@@ -205,7 +209,7 @@
 
     move-result-object v0
 
-    .line 43
+    .line 46
     if-nez v0, :cond_0
 
     new-instance v0, Ljava/io/File;
@@ -220,11 +224,11 @@
 
     invoke-direct {v0, v1, v2}, Ljava/io/File;-><init>(Ljava/io/File;Ljava/lang/String;)V
 
-    .line 44
+    .line 47
     :cond_0
     invoke-virtual {v0}, Ljava/io/File;->mkdirs()Z
 
-    .line 45
+    .line 48
     return-object v0
 .end method
 
@@ -232,7 +236,7 @@
     .locals 2
 
     .prologue
-    .line 50
+    .line 53
     if-eqz p1, :cond_0
 
     const-string v0, "[A-Za-z0-9._-]{1,120}"
@@ -277,12 +281,12 @@
     .end annotation
 
     .prologue
-    .line 231
+    .line 245
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 232
+    .line 246
     :cond_0
     :goto_0
     invoke-virtual {p0}, Ljava/io/InputStream;->read()I
@@ -322,7 +326,7 @@
 
     goto :goto_0
 
-    .line 233
+    .line 247
     :cond_2
     invoke-virtual {v0}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -340,7 +344,7 @@
     .end annotation
 
     .prologue
-    .line 222
+    .line 236
     iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
 
     invoke-virtual {v0}, Lca/tvhome/launcher/Main;->getAssets()Landroid/content/res/AssetManager;
@@ -353,17 +357,17 @@
 
     move-result-object v0
 
-    .line 223
+    .line 237
     new-instance v1, Ljava/io/ByteArrayOutputStream;
 
     invoke-direct {v1}, Ljava/io/ByteArrayOutputStream;-><init>()V
 
-    .line 224
+    .line 238
     const/16 v2, 0x2000
 
     new-array v2, v2, [B
 
-    .line 225
+    .line 239
     :goto_0
     invoke-virtual {v0, v2}, Ljava/io/InputStream;->read([B)I
 
@@ -377,11 +381,11 @@
 
     goto :goto_0
 
-    .line 226
+    .line 240
     :cond_0
     invoke-virtual {v0}, Ljava/io/InputStream;->close()V
 
-    .line 227
+    .line 241
     const-string v0, "UTF-8"
 
     invoke-virtual {v1, v0}, Ljava/io/ByteArrayOutputStream;->toString(Ljava/lang/String;)Ljava/lang/String;
@@ -434,28 +438,28 @@
 
     const/4 v3, 0x1
 
-    .line 205
+    .line 219
     new-array v0, p2, [B
 
-    .line 206
+    .line 220
     new-instance v1, Ljava/io/DataInputStream;
 
     invoke-direct {v1, p1}, Ljava/io/DataInputStream;-><init>(Ljava/io/InputStream;)V
 
     invoke-virtual {v1, v0}, Ljava/io/DataInputStream;->readFully([B)V
 
-    .line 207
+    .line 221
     new-instance v1, Landroid/graphics/BitmapFactory$Options;
 
     invoke-direct {v1}, Landroid/graphics/BitmapFactory$Options;-><init>()V
 
-    .line 208
+    .line 222
     iput-boolean v3, v1, Landroid/graphics/BitmapFactory$Options;->inJustDecodeBounds:Z
 
-    .line 209
+    .line 223
     invoke-static {v0, v4, p2, v1}, Landroid/graphics/BitmapFactory;->decodeByteArray([BIILandroid/graphics/BitmapFactory$Options;)Landroid/graphics/Bitmap;
 
-    .line 210
+    .line 224
     iget v2, v1, Landroid/graphics/BitmapFactory$Options;->outWidth:I
 
     if-lt v2, v3, :cond_0
@@ -475,24 +479,24 @@
     :cond_0
     const-string v0, ""
 
-    .line 218
+    .line 232
     :goto_0
     return-object v0
 
-    .line 211
+    .line 225
     :cond_1
     invoke-static {v0, v4, p2}, Landroid/graphics/BitmapFactory;->decodeByteArray([BII)Landroid/graphics/Bitmap;
 
     move-result-object v0
 
-    .line 212
+    .line 226
     if-nez v0, :cond_2
 
     const-string v0, ""
 
     goto :goto_0
 
-    .line 213
+    .line 227
     :cond_2
     invoke-virtual {v0}, Landroid/graphics/Bitmap;->getWidth()I
 
@@ -511,7 +515,7 @@
 
     move-result-object v0
 
-    .line 214
+    .line 228
     :cond_4
     new-instance v1, Ljava/lang/StringBuilder;
 
@@ -541,7 +545,7 @@
 
     move-result-object v1
 
-    .line 215
+    .line 229
     new-instance v2, Ljava/io/FileOutputStream;
 
     new-instance v3, Ljava/io/File;
@@ -554,19 +558,19 @@
 
     invoke-direct {v2, v3}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 216
+    .line 230
     sget-object v3, Landroid/graphics/Bitmap$CompressFormat;->PNG:Landroid/graphics/Bitmap$CompressFormat;
 
     const/16 v4, 0x64
 
     invoke-virtual {v0, v3, v4, v2}, Landroid/graphics/Bitmap;->compress(Landroid/graphics/Bitmap$CompressFormat;ILjava/io/OutputStream;)Z
 
-    .line 217
+    .line 231
     invoke-virtual {v2}, Ljava/io/OutputStream;->close()V
 
     move-object v0, v1
 
-    .line 218
+    .line 232
     goto :goto_0
 .end method
 
@@ -579,12 +583,12 @@
     .end annotation
 
     .prologue
-    .line 237
+    .line 251
     invoke-virtual {p0}, Ljava/net/Socket;->getOutputStream()Ljava/io/OutputStream;
 
     move-result-object v0
 
-    .line 238
+    .line 252
     new-instance v1, Ljava/lang/StringBuilder;
 
     invoke-direct {v1}, Ljava/lang/StringBuilder;-><init>()V
@@ -633,21 +637,21 @@
 
     const-string v2, "UTF-8"
 
-    .line 239
+    .line 253
     invoke-virtual {v1, v2}, Ljava/lang/String;->getBytes(Ljava/lang/String;)[B
 
     move-result-object v1
 
-    .line 238
+    .line 252
     invoke-virtual {v0, v1}, Ljava/io/OutputStream;->write([B)V
 
-    .line 240
+    .line 254
     invoke-virtual {v0, p3}, Ljava/io/OutputStream;->write([B)V
 
-    .line 241
+    .line 255
     invoke-virtual {v0}, Ljava/io/OutputStream;->flush()V
 
-    .line 242
+    .line 256
     return-void
 .end method
 
@@ -659,13 +663,13 @@
 
     const/4 v0, 0x0
 
-    .line 177
+    .line 191
     const/16 v1, 0x3a98
 
     :try_start_0
     invoke-virtual {p2, v1}, Ljava/net/Socket;->setSoTimeout(I)V
 
-    .line 178
+    .line 192
     new-instance v1, Ljava/io/BufferedInputStream;
 
     invoke-virtual {p2}, Ljava/net/Socket;->getInputStream()Ljava/io/InputStream;
@@ -674,7 +678,7 @@
 
     invoke-direct {v1, v2}, Ljava/io/BufferedInputStream;-><init>(Ljava/io/InputStream;)V
 
-    .line 179
+    .line 193
     invoke-static {v1}, Lca/tvhome/launcher/Extra;->line(Ljava/io/InputStream;)Ljava/lang/String;
 
     move-result-object v2
@@ -685,7 +689,7 @@
 
     move-result-object v2
 
-    .line 181
+    .line 195
     :cond_0
     :goto_0
     invoke-static {v1}, Lca/tvhome/launcher/Extra;->line(Ljava/io/InputStream;)Ljava/lang/String;
@@ -698,7 +702,7 @@
 
     if-lez v4, :cond_1
 
-    .line 182
+    .line 196
     invoke-virtual {v3}, Ljava/lang/String;->toLowerCase()Ljava/lang/String;
 
     move-result-object v4
@@ -727,7 +731,7 @@
 
     goto :goto_0
 
-    .line 183
+    .line 197
     :cond_1
     array-length v3, v2
 
@@ -771,7 +775,7 @@
 
     if-eqz v3, :cond_5
 
-    .line 185
+    .line 199
     :cond_2
     array-length v0, v2
 
@@ -801,7 +805,7 @@
 
     invoke-virtual {p1}, Ljava/net/ServerSocket;->close()V
 
-    .line 186
+    .line 200
     :cond_3
     const-string v0, "404 Not Found"
 
@@ -820,7 +824,7 @@
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 200
+    .line 214
     :cond_4
     :goto_1
     :try_start_1
@@ -828,11 +832,11 @@
     :try_end_1
     .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_2
 
-    .line 202
+    .line 216
     :goto_2
     return-void
 
-    .line 187
+    .line 201
     :cond_5
     const/4 v3, 0x0
 
@@ -847,7 +851,7 @@
 
     if-eqz v3, :cond_6
 
-    .line 188
+    .line 202
     const-string v0, "200 OK"
 
     const-string v1, "text/html; charset=utf-8"
@@ -869,11 +873,11 @@
 
     goto :goto_1
 
-    .line 197
+    .line 211
     :catch_0
     move-exception v0
 
-    .line 198
+    .line 212
     :try_start_3
     const-string v1, "TVHome"
 
@@ -883,7 +887,7 @@
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
-    .line 200
+    .line 214
     :try_start_4
     invoke-virtual {p2}, Ljava/net/Socket;->close()V
     :try_end_4
@@ -896,7 +900,7 @@
 
     goto :goto_2
 
-    .line 189
+    .line 203
     :cond_6
     const/4 v3, 0x0
 
@@ -911,7 +915,7 @@
 
     if-eqz v2, :cond_a
 
-    .line 190
+    .line 204
     if-lez v0, :cond_7
 
     const/high16 v2, 0x800000
@@ -924,7 +928,7 @@
 
     move-object v2, v0
 
-    .line 191
+    .line 205
     :goto_3
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
@@ -956,17 +960,17 @@
 
     invoke-static {p2, v1, v3, v0}, Lca/tvhome/launcher/Extra;->send(Ljava/net/Socket;Ljava/lang/String;Ljava/lang/String;[B)V
 
-    .line 192
+    .line 206
     invoke-virtual {v2}, Ljava/lang/String;->length()I
 
     move-result v0
 
     if-lez v0, :cond_4
 
-    .line 193
+    .line 207
     invoke-virtual {p1}, Ljava/net/ServerSocket;->close()V
 
-    .line 194
+    .line 208
     iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
 
     new-instance v1, Ljava/lang/StringBuilder;
@@ -1000,7 +1004,7 @@
 
     goto/16 :goto_1
 
-    .line 200
+    .line 214
     :catchall_0
     move-exception v0
 
@@ -1009,11 +1013,11 @@
     :try_end_6
     .catch Ljava/io/IOException; {:try_start_6 .. :try_end_6} :catch_3
 
-    .line 201
+    .line 215
     :goto_6
     throw v0
 
-    .line 190
+    .line 204
     :cond_7
     :try_start_7
     const-string v0, ""
@@ -1022,7 +1026,7 @@
 
     goto :goto_3
 
-    .line 191
+    .line 205
     :cond_8
     const-string v0, "400 Bad Request"
 
@@ -1035,7 +1039,7 @@
 
     goto :goto_5
 
-    .line 196
+    .line 210
     :cond_a
     const-string v0, "405 Method Not Allowed"
 
@@ -1052,7 +1056,7 @@
 
     goto/16 :goto_1
 
-    .line 200
+    .line 214
     :catch_2
     move-exception v0
 
@@ -1072,7 +1076,7 @@
     .end annotation
 
     .prologue
-    .line 120
+    .line 123
     invoke-static/range {p1 .. p10}, Lca/tvhome/launcher/Cover;->clock(IIIIFFFILjava/lang/String;Z)V
 
     return-void
@@ -1084,7 +1088,7 @@
     .end annotation
 
     .prologue
-    .line 96
+    .line 99
     iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
 
     invoke-static {v0}, Lca/tvhome/launcher/Keys;->googleHome(Landroid/content/Context;)Z
@@ -1100,7 +1104,7 @@
     .end annotation
 
     .prologue
-    .line 63
+    .line 66
     :try_start_0
     new-instance v0, Ljava/io/File;
 
@@ -1134,7 +1138,7 @@
 
     move-result-object v0
 
-    .line 64
+    .line 67
     invoke-virtual {v1}, Ljava/io/File;->getParentFile()Ljava/io/File;
 
     move-result-object v2
@@ -1147,11 +1151,11 @@
 
     const-string v0, ""
 
-    .line 75
+    .line 78
     :goto_0
     return-object v0
 
-    .line 65
+    .line 68
     :cond_0
     new-instance v0, Ljava/lang/StringBuilder;
 
@@ -1181,12 +1185,12 @@
 
     move-result-object v0
 
-    .line 66
+    .line 69
     new-instance v2, Ljava/io/FileInputStream;
 
     invoke-direct {v2, v1}, Ljava/io/FileInputStream;-><init>(Ljava/io/File;)V
 
-    .line 67
+    .line 70
     new-instance v1, Ljava/io/FileOutputStream;
 
     new-instance v3, Ljava/io/File;
@@ -1199,12 +1203,12 @@
 
     invoke-direct {v1, v3}, Ljava/io/FileOutputStream;-><init>(Ljava/io/File;)V
 
-    .line 68
+    .line 71
     const/16 v3, 0x4000
 
     new-array v3, v3, [B
 
-    .line 69
+    .line 72
     :goto_1
     invoke-virtual {v2, v3}, Ljava/io/InputStream;->read([B)I
 
@@ -1220,28 +1224,28 @@
 
     goto :goto_1
 
-    .line 73
+    .line 76
     :catch_0
     move-exception v0
 
-    .line 74
+    .line 77
     const-string v1, "TVHome"
 
     const-string v2, "icon copy"
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 75
+    .line 78
     const-string v0, ""
 
     goto :goto_0
 
-    .line 70
+    .line 73
     :cond_1
     :try_start_1
     invoke-virtual {v2}, Ljava/io/InputStream;->close()V
 
-    .line 71
+    .line 74
     invoke-virtual {v1}, Ljava/io/OutputStream;->close()V
     :try_end_1
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_0
@@ -1255,7 +1259,7 @@
     .end annotation
 
     .prologue
-    .line 53
+    .line 56
     new-instance v0, Ljava/lang/StringBuilder;
 
     invoke-direct {v0}, Ljava/lang/StringBuilder;-><init>()V
@@ -1295,17 +1299,17 @@
     .end annotation
 
     .prologue
-    .line 56
+    .line 59
     invoke-direct {p0, p1}, Lca/tvhome/launcher/Extra;->icon(Ljava/lang/String;)Ljava/io/File;
 
     move-result-object v0
 
-    .line 57
+    .line 60
     if-eqz v0, :cond_0
 
     invoke-virtual {v0}, Ljava/io/File;->delete()Z
 
-    .line 58
+    .line 61
     :cond_0
     return-void
 .end method
@@ -1320,7 +1324,7 @@
 
     const/4 v0, 0x0
 
-    .line 128
+    .line 142
     monitor-enter p0
 
     :try_start_0
@@ -1328,13 +1332,13 @@
     :try_end_0
     .catchall {:try_start_0 .. :try_end_0} :catchall_0
 
-    .line 130
+    .line 144
     :try_start_1
     invoke-static {}, Lca/tvhome/launcher/Extra;->address()Ljava/net/InetAddress;
 
     move-result-object v1
 
-    .line 131
+    .line 145
     if-nez v1, :cond_0
 
     const-string v0, ""
@@ -1342,28 +1346,28 @@
     .catch Ljava/lang/Throwable; {:try_start_1 .. :try_end_1} :catch_0
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 156
+    .line 170
     :goto_0
     monitor-exit p0
 
     return-object v0
 
-    .line 132
+    .line 146
     :cond_0
     :try_start_2
     const-string v2, "abcdefghjkmnpqrstuvwxyz23456789"
 
-    .line 133
+    .line 147
     new-instance v3, Ljava/security/SecureRandom;
 
     invoke-direct {v3}, Ljava/security/SecureRandom;-><init>()V
 
-    .line 134
+    .line 148
     new-instance v4, Ljava/lang/StringBuilder;
 
     invoke-direct {v4}, Ljava/lang/StringBuilder;-><init>()V
 
-    .line 135
+    .line 149
     :goto_1
     if-ge v0, v6, :cond_1
 
@@ -1385,7 +1389,7 @@
 
     goto :goto_1
 
-    .line 136
+    .line 150
     :cond_1
     invoke-virtual {v4}, Ljava/lang/StringBuilder;->toString()Ljava/lang/String;
 
@@ -1393,15 +1397,15 @@
 
     iput-object v0, p0, Lca/tvhome/launcher/Extra;->key:Ljava/lang/String;
 
-    .line 137
+    .line 151
     iput-object p1, p0, Lca/tvhome/launcher/Extra;->label:Ljava/lang/String;
 
-    .line 138
+    .line 152
     const/4 v0, 0x0
 
     iput v0, p0, Lca/tvhome/launcher/Extra;->wrong:I
 
-    .line 139
+    .line 153
     new-instance v0, Ljava/net/ServerSocket;
 
     const/4 v2, 0x0
@@ -1410,20 +1414,20 @@
 
     invoke-direct {v0, v2, v3, v1}, Ljava/net/ServerSocket;-><init>(IILjava/net/InetAddress;)V
 
-    .line 140
+    .line 154
     iput-object v0, p0, Lca/tvhome/launcher/Extra;->server:Ljava/net/ServerSocket;
 
-    .line 141
+    .line 155
     new-instance v2, Lca/tvhome/launcher/Extra$4;
 
     const-string v3, "icons"
 
     invoke-direct {v2, p0, v3, v0}, Lca/tvhome/launcher/Extra$4;-><init>(Lca/tvhome/launcher/Extra;Ljava/lang/String;Ljava/net/ServerSocket;)V
 
-    .line 152
+    .line 166
     invoke-virtual {v2}, Lca/tvhome/launcher/Extra$4;->start()V
 
-    .line 153
+    .line 167
     new-instance v2, Ljava/lang/StringBuilder;
 
     invoke-direct {v2}, Ljava/lang/StringBuilder;-><init>()V
@@ -1477,11 +1481,11 @@
 
     goto :goto_0
 
-    .line 154
+    .line 168
     :catch_0
     move-exception v0
 
-    .line 155
+    .line 169
     :try_start_3
     const-string v1, "TVHome"
 
@@ -1489,14 +1493,14 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 156
+    .line 170
     const-string v0, ""
     :try_end_3
     .catchall {:try_start_3 .. :try_end_3} :catchall_0
 
     goto :goto_0
 
-    .line 128
+    .line 142
     :catchall_0
     move-exception v0
 
@@ -1511,7 +1515,7 @@
     .end annotation
 
     .prologue
-    .line 161
+    .line 175
     monitor-enter p0
 
     :try_start_0
@@ -1529,7 +1533,7 @@
     .catch Ljava/io/IOException; {:try_start_1 .. :try_end_1} :catch_0
     .catchall {:try_start_1 .. :try_end_1} :catchall_0
 
-    .line 162
+    .line 176
     :cond_0
     :goto_0
     const/4 v0, 0x0
@@ -1539,12 +1543,12 @@
     :try_end_2
     .catchall {:try_start_2 .. :try_end_2} :catchall_0
 
-    .line 163
+    .line 177
     monitor-exit p0
 
     return-void
 
-    .line 161
+    .line 175
     :catchall_0
     move-exception v0
 
@@ -1564,7 +1568,7 @@
     .end annotation
 
     .prologue
-    .line 91
+    .line 94
     const-string v0, "fr"
 
     invoke-virtual {v0, p1}, Ljava/lang/String;->equals(Ljava/lang/Object;)Z
@@ -1582,7 +1586,7 @@
     .end annotation
 
     .prologue
-    .line 82
+    .line 85
     :try_start_0
     iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
 
@@ -1610,18 +1614,18 @@
     :try_end_0
     .catch Ljava/lang/Throwable; {:try_start_0 .. :try_end_0} :catch_0
 
-    .line 83
+    .line 86
     const/4 v0, 0x1
 
-    .line 86
+    .line 89
     :goto_0
     return v0
 
-    .line 84
+    .line 87
     :catch_0
     move-exception v0
 
-    .line 85
+    .line 88
     const-string v1, "TVHome"
 
     new-instance v2, Ljava/lang/StringBuilder;
@@ -1644,7 +1648,7 @@
 
     invoke-static {v1, v2, v0}, Landroid/util/Log;->w(Ljava/lang/String;Ljava/lang/String;Ljava/lang/Throwable;)I
 
-    .line 86
+    .line 89
     const/4 v0, 0x0
 
     goto :goto_0
@@ -1656,7 +1660,7 @@
     .end annotation
 
     .prologue
-    .line 99
+    .line 102
     iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
 
     new-instance v1, Lca/tvhome/launcher/Extra$1;
@@ -1665,7 +1669,7 @@
 
     invoke-virtual {v0, v1}, Lca/tvhome/launcher/Main;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 102
+    .line 105
     return-void
 .end method
 
@@ -1675,7 +1679,7 @@
     .end annotation
 
     .prologue
-    .line 122
+    .line 125
     invoke-static {}, Lca/tvhome/launcher/Cover;->ready()V
 
     return-void
@@ -1687,7 +1691,7 @@
     .end annotation
 
     .prologue
-    .line 105
+    .line 108
     iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
 
     new-instance v1, Lca/tvhome/launcher/Extra$2;
@@ -1696,7 +1700,7 @@
 
     invoke-virtual {v0, v1}, Lca/tvhome/launcher/Main;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 108
+    .line 111
     return-void
 .end method
 
@@ -1706,7 +1710,7 @@
     .end annotation
 
     .prologue
-    .line 118
+    .line 121
     iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
 
     invoke-static {v0}, Lca/tvhome/launcher/Cover;->shootTop(Lca/tvhome/launcher/Main;)V
@@ -1720,7 +1724,7 @@
     .end annotation
 
     .prologue
-    .line 112
+    .line 115
     iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
 
     new-instance v1, Lca/tvhome/launcher/Extra$3;
@@ -1729,6 +1733,91 @@
 
     invoke-virtual {v0, v1}, Lca/tvhome/launcher/Main;->runOnUiThread(Ljava/lang/Runnable;)V
 
-    .line 115
+    .line 118
+    return-void
+.end method
+
+.method public update()Ljava/lang/String;
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    .prologue
+    .line 129
+    iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
+
+    invoke-static {v0}, Lca/tvhome/launcher/Update;->state(Landroid/content/Context;)Ljava/lang/String;
+
+    move-result-object v0
+
+    return-object v0
+.end method
+
+.method public updateAllow()Z
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    .prologue
+    .line 136
+    iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
+
+    invoke-static {v0}, Lca/tvhome/launcher/Update;->allowed(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_0
+
+    iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
+
+    invoke-static {v0}, Lca/tvhome/launcher/Update;->ask(Landroid/content/Context;)Z
+
+    move-result v0
+
+    if-nez v0, :cond_1
+
+    :cond_0
+    const/4 v0, 0x1
+
+    :goto_0
+    return v0
+
+    :cond_1
+    const/4 v0, 0x0
+
+    goto :goto_0
+.end method
+
+.method public updateCheck()V
+    .locals 1
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    .prologue
+    .line 131
+    iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
+
+    invoke-virtual {v0}, Lca/tvhome/launcher/Main;->getApplicationContext()Landroid/content/Context;
+
+    move-result-object v0
+
+    invoke-static {v0}, Lca/tvhome/launcher/Update;->check(Landroid/content/Context;)V
+
+    return-void
+.end method
+
+.method public updateStart()V
+    .locals 2
+    .annotation runtime Landroid/webkit/JavascriptInterface;
+    .end annotation
+
+    .prologue
+    .line 133
+    iget-object v0, p0, Lca/tvhome/launcher/Extra;->main:Lca/tvhome/launcher/Main;
+
+    const/4 v1, 0x1
+
+    invoke-static {v0, v1}, Lca/tvhome/launcher/Update;->start(Landroid/content/Context;Z)V
+
     return-void
 .end method
